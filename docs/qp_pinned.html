@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>QP-Pinned Extensions (IBGDA) &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=2572fa48"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'qp_pinned';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/qp_pinned.html" />
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Utility Routines" href="utility.html" />
+    <link rel="prev" title="Memory Ordering" href="memory_ordering.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/qp_pinned.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>QP-Pinned Extensions (IBGDA)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-putmem-qp">ISHMEMX_PUTMEM_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417ishmemx_putmem_qpPvPKv6size_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E28ishmemx_putmem_work_group_qpvPvPKv6size_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-putmem-nbi-qp">ISHMEMX_PUTMEM_NBI_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421ishmemx_putmem_nbi_qpPvPKv6size_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E32ishmemx_putmem_nbi_work_group_qpvPvPKv6size_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_subgroup()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-putmem-signal-qp">ISHMEMX_PUTMEM_SIGNAL_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_signal_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E35ishmemx_putmem_signal_work_group_qpvPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_signal_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-atomic-add-qp-set-qp">ISHMEMX_ATOMIC_ADD_QP / _SET_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ishmemx_int_atomic_add_qpPiiij"><code class="docutils literal notranslate"><span class="pre">ishmemx_int_atomic_add_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426ishmemx_long_atomic_add_qpPllij"><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_add_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ishmemx_long_atomic_fetch_add_qpPllij"><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_fetch_add_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430ishmemx_long_atomic_add_nbi_qpPllij"><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434ishmemx_longlong_atomic_add_nbi_qpPxxij"><code class="docutils literal notranslate"><span class="pre">ishmemx_longlong_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv431ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_int64_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_set_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpvP8uint64_t8uint64_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_set_nbi_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-fence-qp-quiet-qp">ISHMEMX_FENCE_QP / QUIET_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416ishmemx_fence_qpij"><code class="docutils literal notranslate"><span class="pre">ishmemx_fence_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E27ishmemx_fence_work_group_qpviRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_fence_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj"><code class="docutils literal notranslate"><span class="pre">ishmemx_fence_subgroup_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416ishmemx_quiet_qpij"><code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E27ishmemx_quiet_work_group_qpviRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj"><code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_subgroup_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-wait-until-qp">ISHMEMX_WAIT_UNTIL_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_wait_until_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E39ishmemx_uint64_wait_until_work_group_qpvP8uint64_ti8uint64_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_wait_until_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E39ishmemx_signal_wait_until_work_group_qp8uint64_tP8uint64_ti8uint64_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_signal_wait_until_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="qp-pinned-extensions-ibgda">
+<span id="qp-pinned"></span><h1>QP-Pinned Extensions (IBGDA)<a class="headerlink" href="#qp-pinned-extensions-ibgda" title="Link to this heading">#</a></h1>
+<p>When the InfiniBand GPU Direct Async direct-doorbell path is active, the GPU posts work requests for a
+remote PE directly to one of the RC queue pairs (QPs) to that PE.  There are
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_QPS_PER_PE</span></code> QPs per pair of PEs.  The standard routines pick a
+QP round-robin, so two operations to the same PE may travel on different QPs and
+complete in any order; <code class="docutils literal notranslate"><span class="pre">ishmem_fence</span></code> or <code class="docutils literal notranslate"><span class="pre">ishmem_quiet</span></code> orders them.</p>
+<p>The QP-pinned routines take an extra <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> argument and post on QP
+<code class="docutils literal notranslate"><span class="pre">qp_id</span></code> modulo the number of QPs per PE pair (<code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_QPS_PER_PE</span></code>,
+rounded up to a power of two) to the given PE.  Operations posted
+to the same QP of the same PE are delivered in the order they were posted, so a
+payload followed by a flag on the same QP needs no fence between them
+(“flag after payload”).  Operations on different QPs, or to different PEs, are
+not ordered with respect to each other.</p>
+<p>All QP-pinned routines are callable from the <strong>device</strong> only.</p>
+<p>The direct-doorbell path is requested with <code class="docutils literal notranslate"><span class="pre">ISHMEM_IB_ENABLE_IBGDA=1</span></code> (and
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_DIRECT_DOORBELL</span></code>, on by default); requesting it does not make it
+active.  When its conditions are not met, initialization falls back to the
+CPU-assisted mode, with a warning or, in some cases, only a debug message.
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_STRICT=1</span></code> together with an explicit
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_DIRECT_DOORBELL=1</span></code> makes initialization fail when the NIC’s
+doorbell page cannot be set up, but not in every case: it still falls back, for
+example, when the kernel module that maps the doorbell page for the GPU is
+missing (see <code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_BAR_BACKEND</span></code>).  A program that relies on fence-free
+ordering should check for these messages at startup.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The ordering guarantee holds only while the IBGDA direct-doorbell path is
+active.  Otherwise these routines fall back to their QP-agnostic
+counterparts (noted for each routine below), <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> has no effect, and
+operations are ordered only as the standard routines are: use
+<code class="docutils literal notranslate"><span class="pre">ishmemx_fence_qp</span></code> or <code class="docutils literal notranslate"><span class="pre">ishmem_fence</span></code> between a payload and its flag
+when the program must also run without IBGDA.</p>
+<p>On Broadcom (bnxt) NICs, <code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_subgroup</span></code> does not use
+<code class="docutils literal notranslate"><span class="pre">qp_id</span></code>: it posts on a QP chosen round-robin, so a later operation on
+<code class="docutils literal notranslate"><span class="pre">qp_id</span></code> is not ordered after it.  Put a fence between the sub-group put
+and the flag on these NICs, or use <code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_work_group_qp</span></code>,
+which keeps <code class="docutils literal notranslate"><span class="pre">qp_id</span></code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A QP is not exclusive to a caller: work-items that pass the same <code class="docutils literal notranslate"><span class="pre">qp_id</span></code>
+for the same PE share that QP, and the ordering then applies across all of
+their operations on it.</p>
+</div>
+<section id="ishmemx-putmem-qp">
+<h2>ISHMEMX_PUTMEM_QP<a class="headerlink" href="#ishmemx-putmem-qp" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv417ishmemx_putmem_qpPvPKv6size_tij">
+<span id="_CPPv317ishmemx_putmem_qpPvPKv6size_tij"></span><span id="_CPPv217ishmemx_putmem_qpPvPKv6size_tij"></span><span id="ishmemx_putmem_qp__voidP.voidCP.s.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nelems</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417ishmemx_putmem_qpPvPKv6size_tij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E28ishmemx_putmem_work_group_qpvPvPKv6size_tiRK5Groupj">
+<span id="_CPPv3I0E28ishmemx_putmem_work_group_qpPvPKv6size_tiRK5Groupj"></span><span id="_CPPv2I0E28ishmemx_putmem_work_group_qpPvPKv6size_tiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nelems</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E28ishmemx_putmem_work_group_qpvPvPKv6size_tiRK5Groupj" title="ishmemx_putmem_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E28ishmemx_putmem_work_group_qpvPvPKv6size_tiRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dest</strong> – Symmetric address of the destination data object.</p></li>
+<li><p><strong>source</strong> – Local address of the data object containing the data to be copied.</p></li>
+<li><p><strong>nelems</strong> – Number of bytes to copy.</p></li>
+<li><p><strong>pe</strong> – PE number of the remote PE.</p></li>
+<li><p><strong>group</strong> – The SYCL <code class="docutils literal notranslate"><span class="pre">group</span></code> or <code class="docutils literal notranslate"><span class="pre">sub_group</span></code> on which to collectively perform the operation.</p></li>
+<li><p><strong>qp_id</strong> – Selects the QP: <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> modulo the number of QPs per PE pair.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p><strong>Description:</strong>
+Blocking put on the selected QP, as <code class="docutils literal notranslate"><span class="pre">ishmem_putmem</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_work_group</span></code>: returns after the data has been copied out of
+<strong>source</strong>.
+Without the IBGDA direct-doorbell path, a blocking put through the proxy.</p>
+</section>
+<section id="ishmemx-putmem-nbi-qp">
+<h2>ISHMEMX_PUTMEM_NBI_QP<a class="headerlink" href="#ishmemx-putmem-nbi-qp" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv421ishmemx_putmem_nbi_qpPvPKv6size_tij">
+<span id="_CPPv321ishmemx_putmem_nbi_qpPvPKv6size_tij"></span><span id="_CPPv221ishmemx_putmem_nbi_qpPvPKv6size_tij"></span><span id="ishmemx_putmem_nbi_qp__voidP.voidCP.s.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_nbi_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nelems</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421ishmemx_putmem_nbi_qpPvPKv6size_tij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E32ishmemx_putmem_nbi_work_group_qpvPvPKv6size_tiRK5Groupj">
+<span id="_CPPv3I0E32ishmemx_putmem_nbi_work_group_qpPvPKv6size_tiRK5Groupj"></span><span id="_CPPv2I0E32ishmemx_putmem_nbi_work_group_qpPvPKv6size_tiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_nbi_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nelems</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E32ishmemx_putmem_nbi_work_group_qpvPvPKv6size_tiRK5Groupj" title="ishmemx_putmem_nbi_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E32ishmemx_putmem_nbi_work_group_qpvPvPKv6size_tiRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb">
+<span id="_CPPv327ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb"></span><span id="_CPPv227ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb"></span><span id="ishmemx_putmem_nbi_subgroup__voidP.voidCP.s.i.unsigned-i.b.sycl::sub_groupCR.b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_nbi_subgroup</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nbytes</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">active</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">sycl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">sub_group</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">sg</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">force_db</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dest</strong> – Symmetric address of the destination data object.</p></li>
+<li><p><strong>source</strong> – Local address of the data object containing the data to be copied.</p></li>
+<li><p><strong>nelems</strong> – Number of bytes to copy (<strong>nbytes</strong> for the sub-group form, one transfer for the whole sub-group).</p></li>
+<li><p><strong>pe</strong> – PE number of the remote PE.</p></li>
+<li><p><strong>group</strong> – The SYCL <code class="docutils literal notranslate"><span class="pre">group</span></code> or <code class="docutils literal notranslate"><span class="pre">sub_group</span></code> on which to collectively perform the operation.</p></li>
+<li><p><strong>qp_id</strong> – Selects the QP: <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> modulo the number of QPs per PE pair.</p></li>
+<li><p><strong>active</strong> – Sub-group form only: <code class="docutils literal notranslate"><span class="pre">false</span></code> skips the call.  It must have the same value in every lane of <strong>sg</strong>: lanes that skip do not take part in the sub-group barriers the call uses, so mixing values can hang.</p></li>
+<li><p><strong>sg</strong> – Sub-group form only: the sub-group; all of its lanes must call.</p></li>
+<li><p><strong>force_db</strong> – Sub-group form only, rarely needed: the call rings its work requests once it has published them, whatever <code class="docutils literal notranslate"><span class="pre">ISHMEM_IBGDA_DB_BATCH_SIZE</span></code> is; <code class="docutils literal notranslate"><span class="pre">force_db</span></code> also rings when an earlier work request on the QP is still being written, so the call cannot publish its own yet.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p><strong>Description:</strong>
+Non-blocking put on the selected QP, as <code class="docutils literal notranslate"><span class="pre">ishmem_putmem_nbi</span></code>: returns
+immediately; the transfer completes at a later <code class="docutils literal notranslate"><span class="pre">ishmem_quiet</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_pe</span></code> or <code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_qp</span></code> on the same QP.
+<strong>source</strong> must not be modified until then.
+In the sub-group form all lanes of <strong>sg</strong> call with the same arguments and
+build the work requests of that one transfer together.
+Without IBGDA, a QP-agnostic non-blocking put through the host proxy; with IBGDA
+but without the direct-doorbell path, a work request staged for the host proxy
+(issued by lane 0 in the sub-group form).</p>
+</section>
+<section id="ishmemx-putmem-signal-qp">
+<h2>ISHMEMX_PUTMEM_SIGNAL_QP<a class="headerlink" href="#ishmemx-putmem-signal-qp" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv424ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij">
+<span id="_CPPv324ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij"></span><span id="_CPPv224ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij"></span><span id="ishmemx_putmem_signal_qp__voidP.voidCP.s.uint64_tP.uint64_t.i.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_signal_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nelems</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">sig_addr</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">signal</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sig_op</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E35ishmemx_putmem_signal_work_group_qpvPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj">
+<span id="_CPPv3I0E35ishmemx_putmem_signal_work_group_qpPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj"></span><span id="_CPPv2I0E35ishmemx_putmem_signal_work_group_qpPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_putmem_signal_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">source</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nelems</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">sig_addr</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">signal</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sig_op</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E35ishmemx_putmem_signal_work_group_qpvPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj" title="ishmemx_putmem_signal_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E35ishmemx_putmem_signal_work_group_qpvPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sig_addr</strong> – Symmetric address of the signal data object on the remote PE.</p></li>
+<li><p><strong>signal</strong> – The value used to update <strong>sig_addr</strong>.</p></li>
+<li><p><strong>sig_op</strong> – <code class="docutils literal notranslate"><span class="pre">ISHMEM_SIGNAL_SET</span></code> or <code class="docutils literal notranslate"><span class="pre">ISHMEM_SIGNAL_ADD</span></code>.</p></li>
+<li><p><strong>qp_id</strong> – Selects the QP: <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> modulo the number of QPs per PE pair.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>The other parameters are as for <code class="docutils literal notranslate"><span class="pre">ishmem_putmem_signal</span></code>.</p>
+<p><strong>Description:</strong>
+As <code class="docutils literal notranslate"><span class="pre">ishmem_putmem_signal</span></code>, with the data and the signal posted on the
+selected QP.
+To the own PE, or without the IBGDA direct-doorbell path,
+<code class="docutils literal notranslate"><span class="pre">ishmem_putmem_signal</span></code>.</p>
+</section>
+<section id="ishmemx-atomic-add-qp-set-qp">
+<h2>ISHMEMX_ATOMIC_ADD_QP / _SET_QP<a class="headerlink" href="#ishmemx-atomic-add-qp-set-qp" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425ishmemx_int_atomic_add_qpPiiij">
+<span id="_CPPv325ishmemx_int_atomic_add_qpPiiij"></span><span id="_CPPv225ishmemx_int_atomic_add_qpPiiij"></span><span id="ishmemx_int_atomic_add_qp__iP.i.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_int_atomic_add_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425ishmemx_int_atomic_add_qpPiiij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426ishmemx_long_atomic_add_qpPllij">
+<span id="_CPPv326ishmemx_long_atomic_add_qpPllij"></span><span id="_CPPv226ishmemx_long_atomic_add_qpPllij"></span><span id="ishmemx_long_atomic_add_qp__lP.l.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_long_atomic_add_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426ishmemx_long_atomic_add_qpPllij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432ishmemx_long_atomic_fetch_add_qpPllij">
+<span id="_CPPv332ishmemx_long_atomic_fetch_add_qpPllij"></span><span id="_CPPv232ishmemx_long_atomic_fetch_add_qpPllij"></span><span id="ishmemx_long_atomic_fetch_add_qp__lP.l.i.unsigned-i"></span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_long_atomic_fetch_add_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432ishmemx_long_atomic_fetch_add_qpPllij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430ishmemx_long_atomic_add_nbi_qpPllij">
+<span id="_CPPv330ishmemx_long_atomic_add_nbi_qpPllij"></span><span id="_CPPv230ishmemx_long_atomic_add_nbi_qpPllij"></span><span id="ishmemx_long_atomic_add_nbi_qp__lP.l.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_long_atomic_add_nbi_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430ishmemx_long_atomic_add_nbi_qpPllij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv434ishmemx_longlong_atomic_add_nbi_qpPxxij">
+<span id="_CPPv334ishmemx_longlong_atomic_add_nbi_qpPxxij"></span><span id="_CPPv234ishmemx_longlong_atomic_add_nbi_qpPxxij"></span><span id="ishmemx_longlong_atomic_add_nbi_qp__l-lP.l-l.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_longlong_atomic_add_nbi_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv434ishmemx_longlong_atomic_add_nbi_qpPxxij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv431ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij">
+<span id="_CPPv331ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij"></span><span id="_CPPv231ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij"></span><span id="ishmemx_int64_atomic_add_nbi_qp__int64_tP.int64_t.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_int64_atomic_add_nbi_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij">
+<span id="_CPPv332ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij"></span><span id="_CPPv232ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij"></span><span id="ishmemx_uint64_atomic_add_nbi_qp__uint64_tP.uint64_t.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_uint64_atomic_add_nbi_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij">
+<span id="_CPPv332ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij"></span><span id="_CPPv232ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij"></span><span id="ishmemx_uint64_atomic_set_nbi_qp__uint64_tP.uint64_t.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_uint64_atomic_set_nbi_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpvP8uint64_t8uint64_tiRK5Groupj">
+<span id="_CPPv3I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpP8uint64_t8uint64_tiRK5Groupj"></span><span id="_CPPv2I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpP8uint64_t8uint64_tiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_uint64_atomic_set_nbi_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpvP8uint64_t8uint64_tiRK5Groupj" title="ishmemx_uint64_atomic_set_nbi_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpvP8uint64_t8uint64_tiRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dest</strong> – Symmetric address of the destination data object.</p></li>
+<li><p><strong>value</strong> – The value to add, or to set.</p></li>
+<li><p><strong>pe</strong> – PE number of the remote PE.</p></li>
+<li><p><strong>qp_id</strong> – Selects the QP: <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> modulo the number of QPs per PE pair.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_fetch_add_qp</span></code> returns the previous value of <strong>dest</strong>; the others return None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p><strong>Description:</strong>
+Atomic add, fetch-add and set on the selected QP, typically the flag after a
+payload posted on the same QP.
+The non-<code class="docutils literal notranslate"><span class="pre">_nbi</span></code> forms return after the operation completes; the <code class="docutils literal notranslate"><span class="pre">_nbi</span></code> forms
+complete at a later quiet on the same QP, but may also block:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_set_nbi_qp</span></code> is posted as an inline RDMA write and,
+despite its name, currently blocks: with the IBGDA direct-doorbell path it
+waits until every earlier work request on the QP has been posted, including
+those of other work-groups sharing the QP, and then for its own completion.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">_nbi</span></code> adds fall back to the blocking QP-agnostic add without the
+direct-doorbell path, and also with it when the QP has no inline buffer or
+completion queue the GPU can poll.</p></li>
+</ul>
+<p>Without the IBGDA path, the operation goes through the proxy (or, when all PEs
+are on one node and device atomics are enabled, is a local atomic), and
+<code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_set_nbi_qp</span></code> becomes the blocking
+<code class="docutils literal notranslate"><span class="pre">ishmem_uint64_atomic_set</span></code>.</p>
+</section>
+<section id="ishmemx-fence-qp-quiet-qp">
+<h2>ISHMEMX_FENCE_QP / QUIET_QP<a class="headerlink" href="#ishmemx-fence-qp-quiet-qp" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416ishmemx_fence_qpij">
+<span id="_CPPv316ishmemx_fence_qpij"></span><span id="_CPPv216ishmemx_fence_qpij"></span><span id="ishmemx_fence_qp__i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_fence_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416ishmemx_fence_qpij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E27ishmemx_fence_work_group_qpviRK5Groupj">
+<span id="_CPPv3I0E27ishmemx_fence_work_group_qpiRK5Groupj"></span><span id="_CPPv2I0E27ishmemx_fence_work_group_qpiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_fence_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E27ishmemx_fence_work_group_qpviRK5Groupj" title="ishmemx_fence_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E27ishmemx_fence_work_group_qpviRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj">
+<span id="_CPPv325ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj"></span><span id="_CPPv225ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj"></span><span id="ishmemx_fence_subgroup_qp__i.sycl::sub_groupCR.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_fence_subgroup_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">sycl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">sub_group</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">sg</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416ishmemx_quiet_qpij">
+<span id="_CPPv316ishmemx_quiet_qpij"></span><span id="_CPPv216ishmemx_quiet_qpij"></span><span id="ishmemx_quiet_qp__i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_quiet_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416ishmemx_quiet_qpij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E27ishmemx_quiet_work_group_qpviRK5Groupj">
+<span id="_CPPv3I0E27ishmemx_quiet_work_group_qpiRK5Groupj"></span><span id="_CPPv2I0E27ishmemx_quiet_work_group_qpiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_quiet_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E27ishmemx_quiet_work_group_qpviRK5Groupj" title="ishmemx_quiet_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E27ishmemx_quiet_work_group_qpviRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj">
+<span id="_CPPv325ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj"></span><span id="_CPPv225ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj"></span><span id="ishmemx_quiet_subgroup_qp__i.sycl::sub_groupCR.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_quiet_subgroup_qp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">sycl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">sub_group</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">sg</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pe</strong> – PE number of the remote PE.</p></li>
+<li><p><strong>qp_id</strong> – Selects the QP: <code class="docutils literal notranslate"><span class="pre">qp_id</span></code> modulo the number of QPs per PE pair.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p><strong>Description:</strong>
+<code class="docutils literal notranslate"><span class="pre">ishmemx_fence_qp</span></code> makes the NIC start the work requests already posted on
+the selected QP, so that later operations on that QP are delivered after them.
+<code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_qp</span></code> waits until the operations the caller posted on the
+selected QP before the call are complete, for example to reuse a source buffer
+or before a flag sent on a different QP.
+They cover only that QP: operations on other QPs, or to other PEs, are not
+waited for.
+Without the IBGDA path, <code class="docutils literal notranslate"><span class="pre">ishmemx_fence_qp</span></code> is <code class="docutils literal notranslate"><span class="pre">ishmem_fence</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_qp</span></code> is <code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_pe</span></code>.
+The work-group and sub-group forms must be called by every work-item of
+<strong>group</strong> or <strong>sg</strong>.</p>
+</section>
+<section id="ishmemx-wait-until-qp">
+<h2>ISHMEMX_WAIT_UNTIL_QP<a class="headerlink" href="#ishmemx-wait-until-qp" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij">
+<span id="_CPPv328ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij"></span><span id="_CPPv228ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij"></span><span id="ishmemx_uint64_wait_until_qp__uint64_tP.i.uint64_t.i.unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_uint64_wait_until_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ivar</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cmp</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cmp_value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E39ishmemx_uint64_wait_until_work_group_qpvP8uint64_ti8uint64_tiRK5Groupj">
+<span id="_CPPv3I0E39ishmemx_uint64_wait_until_work_group_qpP8uint64_ti8uint64_tiRK5Groupj"></span><span id="_CPPv2I0E39ishmemx_uint64_wait_until_work_group_qpP8uint64_ti8uint64_tiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_uint64_wait_until_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ivar</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cmp</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cmp_value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E39ishmemx_uint64_wait_until_work_group_qpvP8uint64_ti8uint64_tiRK5Groupj" title="ishmemx_uint64_wait_until_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E39ishmemx_uint64_wait_until_work_group_qpvP8uint64_ti8uint64_tiRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E39ishmemx_signal_wait_until_work_group_qp8uint64_tP8uint64_ti8uint64_tiRK5Groupj">
+<span id="_CPPv3I0E39ishmemx_signal_wait_until_work_group_qpP8uint64_ti8uint64_tiRK5Groupj"></span><span id="_CPPv2I0E39ishmemx_signal_wait_until_work_group_qpP8uint64_ti8uint64_tiRK5Groupj"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Group</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_signal_wait_until_work_group_qp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">sig_addr</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cmp</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cmp_value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0E39ishmemx_signal_wait_until_work_group_qp8uint64_tP8uint64_ti8uint64_tiRK5Groupj" title="ishmemx_signal_wait_until_work_group_qp::Group"><span class="n"><span class="pre">Group</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">group</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qp_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E39ishmemx_signal_wait_until_work_group_qp8uint64_tP8uint64_ti8uint64_tiRK5Groupj" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Description:</strong>
+As <code class="docutils literal notranslate"><span class="pre">ishmem_uint64_wait_until</span></code> and <code class="docutils literal notranslate"><span class="pre">ishmem_signal_wait_until</span></code> on the local
+<strong>ivar</strong> or <strong>sig_addr</strong>.
+<strong>pe</strong> and <strong>qp_id</strong> name the sender and QP the flag comes from, for symmetry
+with the posting routines; they do not change the wait.</p>
+<p><strong>Example:</strong>
+Each work-group sends its block, then a flag, on its own QP, so the flag
+arrives after the block with no fence or quiet in between.  The example relies
+on the direct-doorbell path being active; a program that must also run without
+it needs <code class="docutils literal notranslate"><span class="pre">ishmemx_fence_work_group_qp(peer,</span> <span class="pre">grp,</span> <span class="pre">g)</span></code> between the two calls:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">q</span><span class="p">.</span><span class="n">parallel_for</span><span class="p">(</span><span class="n">sycl</span><span class="o">::</span><span class="n">nd_range</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">{</span><span class="n">groups</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">wg_size</span><span class="p">,</span><span class="w"> </span><span class="n">wg_size</span><span class="p">},</span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">](</span><span class="n">sycl</span><span class="o">::</span><span class="n">nd_item</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">it</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="p">.</span><span class="n">get_group</span><span class="p">();</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grp</span><span class="p">.</span><span class="n">get_group_linear_id</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ishmemx_putmem_nbi_work_group_qp</span><span class="p">(</span><span class="n">dest</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">block</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">block</span><span class="p">,</span><span class="w"> </span><span class="n">block</span><span class="p">,</span><span class="w"> </span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="n">grp</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ishmemx_uint64_atomic_set_nbi_work_group_qp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flags</span><span class="p">[</span><span class="n">g</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="n">grp</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ishmemx_quiet_work_group_qp</span><span class="p">(</span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="n">grp</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">);</span><span class="w">   </span><span class="cm">/* before reusing src */</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>The receiving PE waits with <code class="docutils literal notranslate"><span class="pre">ishmem_uint64_wait_until(&amp;flags[g],</span> <span class="pre">ISHMEM_CMP_EQ,</span> <span class="pre">1)</span></code>
+and then reads block <code class="docutils literal notranslate"><span class="pre">g</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="memory_ordering.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Memory Ordering</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="utility.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Utility Routines</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-putmem-qp">ISHMEMX_PUTMEM_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417ishmemx_putmem_qpPvPKv6size_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E28ishmemx_putmem_work_group_qpvPvPKv6size_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-putmem-nbi-qp">ISHMEMX_PUTMEM_NBI_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421ishmemx_putmem_nbi_qpPvPKv6size_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E32ishmemx_putmem_nbi_work_group_qpvPvPKv6size_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_nbi_subgroup()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-putmem-signal-qp">ISHMEMX_PUTMEM_SIGNAL_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_signal_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E35ishmemx_putmem_signal_work_group_qpvPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_putmem_signal_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-atomic-add-qp-set-qp">ISHMEMX_ATOMIC_ADD_QP / _SET_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ishmemx_int_atomic_add_qpPiiij"><code class="docutils literal notranslate"><span class="pre">ishmemx_int_atomic_add_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426ishmemx_long_atomic_add_qpPllij"><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_add_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ishmemx_long_atomic_fetch_add_qpPllij"><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_fetch_add_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430ishmemx_long_atomic_add_nbi_qpPllij"><code class="docutils literal notranslate"><span class="pre">ishmemx_long_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434ishmemx_longlong_atomic_add_nbi_qpPxxij"><code class="docutils literal notranslate"><span class="pre">ishmemx_longlong_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv431ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_int64_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_add_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_set_nbi_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpvP8uint64_t8uint64_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_atomic_set_nbi_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-fence-qp-quiet-qp">ISHMEMX_FENCE_QP / QUIET_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416ishmemx_fence_qpij"><code class="docutils literal notranslate"><span class="pre">ishmemx_fence_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E27ishmemx_fence_work_group_qpviRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_fence_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj"><code class="docutils literal notranslate"><span class="pre">ishmemx_fence_subgroup_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416ishmemx_quiet_qpij"><code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E27ishmemx_quiet_work_group_qpviRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj"><code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_subgroup_qp()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-wait-until-qp">ISHMEMX_WAIT_UNTIL_QP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_wait_until_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E39ishmemx_uint64_wait_until_work_group_qpvP8uint64_ti8uint64_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_uint64_wait_until_work_group_qp()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E39ishmemx_signal_wait_until_work_group_qp8uint64_tP8uint64_ti8uint64_tiRK5Groupj"><code class="docutils literal notranslate"><span class="pre">ishmemx_signal_wait_until_work_group_qp()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

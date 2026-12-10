@@ -1,0 +1,1539 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ishmem4py._common &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=2572fa48"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ishmem4py/_common';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/_modules/ishmem4py/_common.html" />
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="../../_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ishmem4py._common</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (C) 2026 Intel Corporation</span>
+<span class="c1"># SPDX-License-Identifier: BSD-3-Clause</span>
+
+<span class="sd">&quot;&quot;&quot;Shared types and validation helpers for the public ``ishmem4py`` API.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntEnum</span>
+
+
+<div class="viewcode-block" id="IshmemError">
+<a class="viewcode-back" href="../../ishmem4py_types.html#ishmem4py.IshmemError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IshmemError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base exception for ``ishmem4py`` failures.</span>
+
+<span class="sd">    Raised when a native Intel SHMEM routine reports a nonzero status, or when</span>
+<span class="sd">    an allocation the runtime was expected to satisfy comes back ``NULL``, or</span>
+<span class="sd">    the queue bridge catches a native exception. SYCL failures include the</span>
+<span class="sd">    native error category, code, and diagnostic in their message.</span>
+<span class="sd">    &quot;&quot;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="IshmemStateError">
+<a class="viewcode-back" href="../../ishmem4py_types.html#ishmem4py.IshmemStateError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IshmemStateError</span><span class="p">(</span><span class="n">IshmemError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when Intel SHMEM is used in an invalid process state.</span>
+
+<span class="sd">    The common cases are calling an API before :func:`~ishmem4py.init`, calling</span>
+<span class="sd">    :func:`~ishmem4py.init` twice, finalizing while symmetric allocations are</span>
+<span class="sd">    still live, and using a :class:`Buffer` whose allocation has already been</span>
+<span class="sd">    freed.</span>
+<span class="sd">    &quot;&quot;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="InitStatus">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.InitStatus">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InitStatus</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Process-local Intel SHMEM initialization state.</span>
+
+<span class="sd">    Returned by :func:`~ishmem4py.init_status`. The state is tracked per</span>
+<span class="sd">    process, and Intel SHMEM cannot be reinitialized after finalization, so</span>
+<span class="sd">    ``FINALIZED`` is terminal.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1">#: :func:`~ishmem4py.init` has not been called yet.</span>
+    <span class="n">UNINITIALIZED</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1">#: Intel SHMEM is initialized and the API is usable.</span>
+    <span class="n">INITIALIZED</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="c1">#: :func:`~ishmem4py.finalize` has been called; the API is unusable.</span>
+    <span class="n">FINALIZED</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="Version">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.Version">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Version</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Intel SHMEM library version metadata.</span>
+
+<span class="sd">    Returned by :func:`~ishmem4py.get_version`. Every field is a string so that</span>
+<span class="sd">    the values can be reported verbatim; parse them if you need to compare</span>
+<span class="sd">    versions numerically. The ``ishmem4py`` package&#39;s own version is available</span>
+<span class="sd">    separately as ``ishmem4py.__version__``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1">#: Version of the Intel SHMEM library the bindings were built against, as</span>
+    <span class="c1">#: ``&quot;major.minor.patch&quot;``.</span>
+    <span class="n">libishmem_version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1">#: Vendor string reported by the library, for example ``&quot;Intel(R) SHMEM&quot;``.</span>
+    <span class="n">vendor_name</span><span class="p">:</span> <span class="nb">str</span></div>
+
+
+
+<div class="viewcode-block" id="Team">
+<a class="viewcode-back" href="../../ishmem4py_teams.html#ishmem4py.Team">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Team</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Python wrapper for an Intel SHMEM team handle.</span>
+
+<span class="sd">    Teams are value objects: they wrap the integer handle Intel SHMEM uses and</span>
+<span class="sd">    carry an optional name for readable reprs. Anywhere the API accepts a</span>
+<span class="sd">    ``team`` argument it also accepts a bare :class:`int` handle, or ``None``</span>
+<span class="sd">    to mean :data:`~ishmem4py.TEAM_WORLD`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1">#: Native Intel SHMEM team handle. ``-1`` denotes an invalid team.</span>
+    <span class="n">handle</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1">#: Optional display name used in ``repr()`` output.</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__int__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">handle</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">valid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;``True`` unless this is :data:`~ishmem4py.TEAM_INVALID`.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">handle</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;TEAM_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">handle</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Team(handle=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">handle</span><span class="si">}</span><span class="s2">, name=</span><span class="si">{</span><span class="n">label</span><span class="si">!r}</span><span class="s2">)&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="BufferKind">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.BufferKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BufferKind</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What a :class:`Buffer` handle refers to.</span>
+
+<span class="sd">    Reported by :attr:`Buffer.kind`. Only a ``SYMMETRIC`` buffer owns storage;</span>
+<span class="sd">    the other two borrow it from :attr:`Buffer.base` and become unusable once</span>
+<span class="sd">    that allocation is freed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1">#: An allocation of this PE&#39;s symmetric heap, from</span>
+    <span class="c1">#: :func:`~ishmem4py.buffer`. Releasing it releases the storage.</span>
+    <span class="n">SYMMETRIC</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1">#: A directly addressable window onto a peer PE&#39;s copy of a symmetric</span>
+    <span class="c1">#: allocation, from :func:`~ishmem4py.get_peer_buffer`. Loads and stores</span>
+    <span class="c1">#: through it reach the peer without any RMA call. Releasing it does</span>
+    <span class="c1">#: nothing; the peer owns the storage.</span>
+    <span class="n">PEER</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="c1">#: A sub-range of another buffer, from :meth:`Buffer.view` or a slice.</span>
+    <span class="c1">#: Releasing it releases the whole :attr:`~Buffer.base` allocation.</span>
+    <span class="n">LOCAL</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_DTypeInfo</span><span class="p">:</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">code</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">itemsize</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="n">_DTYPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;int32&quot;</span><span class="p">:</span> <span class="n">_DTypeInfo</span><span class="p">(</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="s2">&quot;int64&quot;</span><span class="p">:</span> <span class="n">_DTypeInfo</span><span class="p">(</span><span class="s2">&quot;int64&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+    <span class="s2">&quot;uint32&quot;</span><span class="p">:</span> <span class="n">_DTypeInfo</span><span class="p">(</span><span class="s2">&quot;uint32&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="s2">&quot;uint64&quot;</span><span class="p">:</span> <span class="n">_DTypeInfo</span><span class="p">(</span><span class="s2">&quot;uint64&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+    <span class="s2">&quot;float32&quot;</span><span class="p">:</span> <span class="n">_DTypeInfo</span><span class="p">(</span><span class="s2">&quot;float32&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="s2">&quot;float64&quot;</span><span class="p">:</span> <span class="n">_DTypeInfo</span><span class="p">(</span><span class="s2">&quot;float64&quot;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">_DTYPE_ALIASES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;i&quot;</span><span class="p">:</span> <span class="s2">&quot;int32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;int&quot;</span><span class="p">:</span> <span class="s2">&quot;int32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;int32&quot;</span><span class="p">:</span> <span class="s2">&quot;int32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;l&quot;</span><span class="p">:</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;long&quot;</span><span class="p">:</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;int64&quot;</span><span class="p">:</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;i4&quot;</span><span class="p">:</span> <span class="s2">&quot;int32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;i8&quot;</span><span class="p">:</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;u&quot;</span><span class="p">:</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;I&quot;</span><span class="p">:</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;uint&quot;</span><span class="p">:</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;uint32&quot;</span><span class="p">:</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Q&quot;</span><span class="p">:</span> <span class="s2">&quot;uint64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;L&quot;</span><span class="p">:</span> <span class="s2">&quot;uint64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;ulong&quot;</span><span class="p">:</span> <span class="s2">&quot;uint64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;uint64&quot;</span><span class="p">:</span> <span class="s2">&quot;uint64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;u4&quot;</span><span class="p">:</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;u8&quot;</span><span class="p">:</span> <span class="s2">&quot;uint64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;f&quot;</span><span class="p">:</span> <span class="s2">&quot;float32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;float&quot;</span><span class="p">:</span> <span class="s2">&quot;float32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;float32&quot;</span><span class="p">:</span> <span class="s2">&quot;float32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;f4&quot;</span><span class="p">:</span> <span class="s2">&quot;float32&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;d&quot;</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;double&quot;</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;float64&quot;</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;f8&quot;</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">_CTYPE_ALIASES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">:</span> <span class="s2">&quot;int32&quot;</span><span class="p">,</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int64</span><span class="p">:</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">:</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint64</span><span class="p">:</span> <span class="s2">&quot;uint64&quot;</span><span class="p">,</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">c_float</span><span class="p">:</span> <span class="s2">&quot;float32&quot;</span><span class="p">,</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">c_double</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">_REDUCTION_DTYPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;sum&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">_DTYPES</span><span class="p">),</span>
+    <span class="s2">&quot;prod&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">_DTYPES</span><span class="p">),</span>
+    <span class="s2">&quot;and&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span> <span class="s2">&quot;uint64&quot;</span><span class="p">}),</span>
+    <span class="s2">&quot;or&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span> <span class="s2">&quot;uint64&quot;</span><span class="p">}),</span>
+    <span class="s2">&quot;xor&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span> <span class="s2">&quot;int64&quot;</span><span class="p">,</span> <span class="s2">&quot;uint32&quot;</span><span class="p">,</span> <span class="s2">&quot;uint64&quot;</span><span class="p">}),</span>
+    <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">_DTYPES</span><span class="p">),</span>
+    <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">_DTYPES</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">_REDUCTION_CODES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;sum&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">&quot;prod&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">&quot;and&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">&quot;or&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="s2">&quot;xor&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+    <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="Buffer">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Buffer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A handle to a span of Intel SHMEM symmetric memory.</span>
+
+<span class="sd">    Records an address, a size, and the :attr:`memory_resource` that produced</span>
+<span class="sd">    them. Constructed through :meth:`from_handle` rather than by calling the</span>
+<span class="sd">    class. Symmetric memory is not</span>
+<span class="sd">    exposed as a Python buffer because it may not be host-dereferenceable in</span>
+<span class="sd">    every runtime mode; move data with :meth:`read`, :meth:`write`,</span>
+<span class="sd">    :meth:`copy_to`, and :meth:`copy_from`, or pass the object to</span>
+<span class="sd">    :func:`~ishmem4py.put`, :func:`~ishmem4py.get`, and the collectives.</span>
+
+<span class="sd">    What a handle refers to is given by :attr:`kind`.</span>
+<span class="sd">    Only a :attr:`~ishmem4py.BufferKind.SYMMETRIC` buffer</span>
+<span class="sd">    owns storage; views and peer windows borrow it from their :attr:`owner` and</span>
+<span class="sd">    report :attr:`freed` as soon as that allocation is released.</span>
+
+<span class="sd">    Symmetric allocation and release are **collective**: a free that ran on</span>
+<span class="sd">    one PE and not another would hang the job. So nothing here is released</span>
+<span class="sd">    implicitly. Every allocation must be released with :func:`~ishmem4py.free` —</span>
+<span class="sd">    or :meth:`close`, or a ``with`` block — before :func:`~ishmem4py.finalize`,</span>
+<span class="sd">    which reports anything still live.</span>
+
+<span class="sd">    Releasing an allocation closes every handle onto it. A closed handle keeps</span>
+<span class="sd">    answering :attr:`freed` and ``repr()``, and reports a :attr:`size` of zero,</span>
+<span class="sd">    but every operation on it raises :class:`~ishmem4py.IshmemStateError` — and</span>
+<span class="sd">    so does reading :attr:`handle`, rather than handing out an address that no</span>
+<span class="sd">    longer refers to anything.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">           with ishmem.buffer(64) as buf:</span>
+<span class="sd">               buf[:16].write(payload)</span>
+<span class="sd">               window = buf.peer(pe=1)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_freed&quot;</span><span class="p">,</span> <span class="s2">&quot;_kind&quot;</span><span class="p">,</span> <span class="s2">&quot;_mr&quot;</span><span class="p">,</span> <span class="s2">&quot;_owner&quot;</span><span class="p">,</span> <span class="s2">&quot;_ptr&quot;</span><span class="p">,</span> <span class="s2">&quot;_size&quot;</span><span class="p">,</span> <span class="s2">&quot;_tensor&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+            <span class="s2">&quot;directly creating a Buffer is ambiguous; allocate one with ishmem4py.buffer(), &quot;</span>
+            <span class="s2">&quot;or wrap an existing symmetric address with Buffer.from_handle()&quot;</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="Buffer.from_handle">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.from_handle">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_handle</span><span class="p">(</span>
+        <span class="n">ptr</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">mr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">owner</span><span class="p">:</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="n">BufferKind</span> <span class="o">=</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap an existing symmetric address as a :class:`Buffer`.</span>
+
+<span class="sd">        Nothing is allocated or validated: the caller is asserting that</span>
+<span class="sd">        ``[ptr, ptr + size)`` is symmetric memory that will outlive the handle.</span>
+<span class="sd">        Allocating instead —</span>
+<span class="sd">        :func:`~ishmem4py.buffer`, or</span>
+<span class="sd">        :meth:`IshmemMemoryResource.allocate</span>
+<span class="sd">        &lt;ishmem4py.IshmemMemoryResource.allocate&gt;` — is almost always what you</span>
+<span class="sd">        want; this exists for memory that reached Python by another route.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ptr: Address of the span, in the calling PE&#39;s address space.</span>
+<span class="sd">            size: Length of the span in bytes.</span>
+<span class="sd">            mr: The :class:`~ishmem4py.IshmemMemoryResource` this memory came</span>
+<span class="sd">                from, which is also what makes the buffer releasable: without</span>
+<span class="sd">                one, :func:`~ishmem4py.free` and :meth:`close` close the handle</span>
+<span class="sd">                but free nothing, since there is no allocator to hand the</span>
+<span class="sd">                storage back to. ``None`` also makes :attr:`device_id` fall back</span>
+<span class="sd">                to the device :func:`~ishmem4py.init` bound.</span>
+<span class="sd">            owner: The allocation this span borrows from, for a view or a peer</span>
+<span class="sd">                window. ``None`` means the buffer owns its own storage.</span>
+<span class="sd">            kind: Which :class:`~ishmem4py.BufferKind` of handle to make. An</span>
+<span class="sd">                ``ishmem4py`` extension; the default owns its storage and is</span>
+<span class="sd">                released by :func:`~ishmem4py.free`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Buffer: The new handle.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">Buffer</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ptr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">=</span> <span class="n">BufferKind</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span> <span class="o">=</span> <span class="n">owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span> <span class="o">=</span> <span class="n">mr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_freed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Canonical tensor for this allocation, when it was made to back one.</span>
+        <span class="c1"># Set by the Torch interop layer; read by ``tensor_base``.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tensor</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Address of this span in the calling PE&#39;s address space.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If the underlying allocation has been freed. The</span>
+<span class="sd">                address would dangle, so a closed handle refuses to produce one</span>
+<span class="sd">                rather than let it reach a kernel or a native call.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ptr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Alias for :attr:`handle`, matching Intel SHMEM&#39;s pointer naming.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">handle</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Size of this span in bytes, or zero once it has been freed.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">freed</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">kind</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BufferKind</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Which :class:`~ishmem4py.BufferKind` of handle this is.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">memory_resource</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The :class:`~ishmem4py.IshmemMemoryResource` this span came from.</span>
+
+<span class="sd">        ``None`` for a buffer built by :meth:`from_handle` without one.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">owner</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The allocation this span borrows storage from.</span>
+
+<span class="sd">        ``None`` when this buffer owns its own storage. A view or a peer window</span>
+<span class="sd">        reports the allocation it came from. See</span>
+<span class="sd">        :attr:`base` for the same relation resolved to a buffer in every case.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">base</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The owning allocation this span belongs to, or ``self`` if it is one.</span>
+
+<span class="sd">        :attr:`owner` with ``self`` substituted for ``None``, so that</span>
+<span class="sd">        ``buf.base`` always names the allocation whose lifetime governs this</span>
+<span class="sd">        handle.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">device_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;XPU device ordinal this memory lives on.</span>
+
+<span class="sd">        Taken from the buffer&#39;s :attr:`memory_resource`, falling back to the</span>
+<span class="sd">        device :func:`~ishmem4py.init` selected when there is none.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_selected_device_id</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span><span class="o">.</span><span class="n">device_id</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_device_accessible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Always ``True``. The symmetric heap exists to be read by kernels.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_host_accessible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;``True`` when this buffer&#39;s address can be dereferenced on the host.</span>
+
+<span class="sd">        Follows the heap&#39;s :attr:`IshmemMemoryResource.is_host_accessible</span>
+<span class="sd">        &lt;ishmem4py.IshmemMemoryResource.is_host_accessible&gt;` — that is,</span>
+<span class="sd">        ``ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP``. Two cases answer ``False``</span>
+<span class="sd">        without asking: a :attr:`~ishmem4py.BufferKind.PEER` window, whose</span>
+<span class="sd">        address is mapped for device kernels only, and a buffer with no</span>
+<span class="sd">        :attr:`memory_resource`, which has no heap to answer for it.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If Intel SHMEM is not initialized.</span>
+<span class="sd">            RuntimeError: If the native queue bridge is unavailable.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="ow">is</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">PEER</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span><span class="o">.</span><span class="n">is_host_accessible</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_managed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Always ``False``. The symmetric heap is never shared USM.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_mapped</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;``True`` for a peer window, which is a mapping of a peer&#39;s storage.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="ow">is</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">PEER</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">freed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;``True`` once the underlying allocation has been released.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span><span class="o">.</span><span class="n">freed</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_freed</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_mark_freed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_freed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="c1"># Drop the canonical tensor with the storage it names. Holding it any</span>
+        <span class="c1"># longer would keep a tensor over released memory reachable, and would</span>
+        <span class="c1"># pin this buffer&#39;s DLPack export for the life of the process.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tensor</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_release</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release this allocation&#39;s storage and close every handle onto it.</span>
+
+<span class="sd">        Assumes the caller has already established that this is a live</span>
+<span class="sd">        :attr:`~ishmem4py.BufferKind.SYMMETRIC` allocation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">_detach_tensor</span>
+
+        <span class="n">_detach_tensor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span><span class="o">.</span><span class="n">deallocate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span>
+        <span class="n">_unregister_allocation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mark_freed</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Buffer.view">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.view">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">view</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a handle to a sub-range of this buffer, without copying.</span>
+
+<span class="sd">        The view borrows this buffer&#39;s storage: it does not need to be freed,</span>
+<span class="sd">        and it stops being usable when the underlying allocation is. A view of a</span>
+<span class="sd">        :attr:`~ishmem4py.BufferKind.PEER` window is itself a peer window.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            offset: Byte offset into this buffer where the view starts.</span>
+<span class="sd">            size: Length of the view in bytes. ``None`` runs to the end.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Buffer: The sub-range.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If the underlying allocation has been freed.</span>
+<span class="sd">            ValueError: If ``offset`` is negative or the span extends past the</span>
+<span class="sd">                end of this buffer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="n">_normalize_span</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">PEER</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="ow">is</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">PEER</span> <span class="k">else</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">LOCAL</span>
+        <span class="k">return</span> <span class="n">Buffer</span><span class="o">.</span><span class="n">from_handle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.__getitem__">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.__getitem__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return ``self.view(...)`` for a contiguous byte slice.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">slice</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="s2">&quot;Buffer supports slicing only; use view(offset, size) for a single span&quot;</span>
+            <span class="p">)</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">indices</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">step</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Buffer slices must be contiguous, so the step must be 1&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">stop</span> <span class="o">-</span> <span class="n">start</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Buffer.peer">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.peer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">peer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pe</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a directly addressable window onto ``pe``&#39;s copy of this span.</span>
+
+<span class="sd">        See :func:`~ishmem4py.get_peer_buffer`, which this forwards to.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pe: PE whose copy of this allocation should be addressed.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Buffer | None: A :attr:`~ishmem4py.BufferKind.PEER` buffer, or</span>
+<span class="sd">            ``None`` when ``pe`` is not directly addressable from this PE.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_peer_buffer</span>
+
+        <span class="k">return</span> <span class="n">get_peer_buffer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pe</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.as_tensor">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.as_tensor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">as_tensor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;View this buffer&#39;s storage as a ``torch.Tensor``, without copying.</span>
+
+<span class="sd">        The inverse of :func:`~ishmem4py.torch.buffer_of`. The tensor aliases the</span>
+<span class="sd">        symmetric memory rather than owning it, so it dangles if the allocation</span>
+<span class="sd">        is freed while the tensor is still in use.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            shape: Tensor shape, as an ``int`` or an iterable of ``int``.</span>
+<span class="sd">                ``None`` gives a one-dimensional tensor spanning the buffer.</span>
+<span class="sd">            dtype: Element type. Defaults to ``torch.get_default_dtype()``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: An XPU tensor over this buffer&#39;s storage.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If the underlying allocation has been freed.</span>
+<span class="sd">            RuntimeError: If PyTorch is not installed.</span>
+<span class="sd">            ValueError: If ``shape`` and ``dtype`` need more bytes than the</span>
+<span class="sd">                buffer holds, or the buffer does not hold a whole number of</span>
+<span class="sd">                elements.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">_tensor_from_buffer</span>
+
+        <span class="k">return</span> <span class="n">_tensor_from_buffer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.read">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.read">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">pe</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fetch bytes from this buffer into a new ``bytes`` object.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            size: Number of bytes to read. ``None`` reads from ``offset`` to</span>
+<span class="sd">                the end of the buffer.</span>
+<span class="sd">            offset: Byte offset into this buffer to read from.</span>
+<span class="sd">            pe: PE to read from. Defaults to the calling PE, which makes this a</span>
+<span class="sd">                local read; pass a peer rank to fetch remote data.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bytes: The bytes that were read.</span>
+
+<span class="sd">        Note:</span>
+<span class="sd">            A :attr:`~ishmem4py.BufferKind.PEER` window cannot be read from the</span>
+<span class="sd">            host: its :attr:`ptr` is addressable from device kernels, but it is</span>
+<span class="sd">            not a symmetric operand. Read the local allocation the window came</span>
+<span class="sd">            from, naming the peer explicitly with ``pe``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If Intel SHMEM is not initialized, or the</span>
+<span class="sd">                underlying allocation has already been freed.</span>
+<span class="sd">            ValueError: If ``offset`` is negative, the requested span extends</span>
+<span class="sd">                past the end of the buffer, or this is a peer window.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.init_fini</span><span class="w"> </span><span class="kn">import</span> <span class="n">my_pe</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.rma</span><span class="w"> </span><span class="kn">import</span> <span class="n">get</span>
+
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;read&quot;</span><span class="p">)</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="n">_normalize_span</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+        <span class="n">dst</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">get</span><span class="p">(</span>
+            <span class="n">dst</span><span class="p">,</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">pe</span><span class="o">=</span><span class="n">my_pe</span><span class="p">()</span> <span class="k">if</span> <span class="n">pe</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pe</span><span class="p">,</span>
+            <span class="n">size</span><span class="o">=</span><span class="n">length</span><span class="p">,</span>
+            <span class="n">dest_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">src_offset</span><span class="o">=</span><span class="n">offset</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.write">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.write">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">pe</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store bytes from a Python buffer into this buffer.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            data: Any contiguous buffer to copy from — ``bytes``,</span>
+<span class="sd">                ``bytearray``, ``memoryview``, another :class:`Buffer`, or a</span>
+<span class="sd">                symmetric tensor.</span>
+<span class="sd">            offset: Byte offset into this buffer to write at.</span>
+<span class="sd">            pe: PE to write to. Defaults to the calling PE, which makes this a</span>
+<span class="sd">                local write; pass a peer rank to push data remotely.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: The number of bytes written.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If Intel SHMEM is not initialized, or the</span>
+<span class="sd">                underlying allocation has already been freed.</span>
+<span class="sd">            ValueError: If ``offset`` is negative, ``data`` extends past the end</span>
+<span class="sd">                of the buffer, or this is a peer window.</span>
+
+<span class="sd">        Note:</span>
+<span class="sd">            A :attr:`~ishmem4py.BufferKind.PEER` window cannot be written from</span>
+<span class="sd">            the host: its :attr:`ptr` is addressable from device kernels, but it</span>
+<span class="sd">            is not a symmetric operand. Write the local allocation the window</span>
+<span class="sd">            came from, naming the peer explicitly with ``pe``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.init_fini</span><span class="w"> </span><span class="kn">import</span> <span class="n">my_pe</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.rma</span><span class="w"> </span><span class="kn">import</span> <span class="n">put</span>
+
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;written&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">put</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">my_pe</span><span class="p">()</span> <span class="k">if</span> <span class="n">pe</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pe</span><span class="p">,</span> <span class="n">dest_offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.copy_to">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.copy_to">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dst</span><span class="p">:</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pe</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Copy this buffer&#39;s contents into ``dst``, without going through the host.</span>
+
+<span class="sd">        ``pe`` says whose copy of ``dst`` to write into, and defaults to the</span>
+<span class="sd">        calling PE.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            dst: Destination buffer. Must be at least :attr:`size` bytes.</span>
+<span class="sd">                ``None`` allocates one from this buffer&#39;s</span>
+<span class="sd">                :attr:`memory_resource` — which is **collective**, so every PE</span>
+<span class="sd">                must reach that call together; pass an existing ``dst`` if that</span>
+<span class="sd">                is not what you want.</span>
+<span class="sd">            pe: PE whose copy of ``dst`` to write into. Defaults to the calling</span>
+<span class="sd">                PE, which makes this a local copy.</span>
+<span class="sd">            queue: Optional ``torch.xpu.Stream`` or</span>
+<span class="sd">                :class:`~ishmem4py.Queue`. When given, the copy is enqueued</span>
+<span class="sd">                rather than issued on the host.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Buffer: ``dst``, or the buffer that was allocated for it.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If Intel SHMEM is not initialized, or either</span>
+<span class="sd">                buffer has been freed.</span>
+<span class="sd">            ValueError: If ``dst`` is too small, or either side is a peer window.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.init_fini</span><span class="w"> </span><span class="kn">import</span> <span class="n">my_pe</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.rma</span><span class="w"> </span><span class="kn">import</span> <span class="n">put</span>
+
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;used as a copy source&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dst</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;copy_to() cannot allocate a destination for a buffer with no memory resource; &quot;</span>
+                    <span class="s2">&quot;pass dst= explicitly&quot;</span>
+                <span class="p">)</span>
+            <span class="n">dst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mr</span><span class="o">.</span><span class="n">allocate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span> <span class="s2">&quot;used as a copy destination&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dst</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;destination holds </span><span class="si">{</span><span class="n">dst</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> bytes, which cannot take this buffer&#39;s </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">put</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">my_pe</span><span class="p">()</span> <span class="k">if</span> <span class="n">pe</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pe</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">queue</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dst</span></div>
+
+
+<div class="viewcode-block" id="Buffer.copy_from">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.copy_from">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy_from</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pe</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Copy ``src``&#39;s contents into this buffer, without going through the host.</span>
+
+<span class="sd">        The mirror of :meth:`copy_to`, and the direction that reads remotely:</span>
+<span class="sd">        ``pe`` names whose copy of ``src`` to pull from.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            src: Source buffer. Must be no larger than :attr:`size`.</span>
+<span class="sd">            pe: PE whose copy of ``src`` to read. Defaults to the calling PE.</span>
+<span class="sd">            queue: Optional ``torch.xpu.Stream`` or</span>
+<span class="sd">                :class:`~ishmem4py.Queue`. When given, the copy is enqueued</span>
+<span class="sd">                rather than issued on the host.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If Intel SHMEM is not initialized, or either</span>
+<span class="sd">                buffer has been freed.</span>
+<span class="sd">            ValueError: If ``src`` is too large, or either side is a peer window.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.init_fini</span><span class="w"> </span><span class="kn">import</span> <span class="n">my_pe</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.rma</span><span class="w"> </span><span class="kn">import</span> <span class="n">get</span>
+
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;used as a copy destination&quot;</span><span class="p">)</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">&quot;used as a copy source&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;source holds </span><span class="si">{</span><span class="n">src</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> bytes, which does not fit this buffer&#39;s </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">my_pe</span><span class="p">()</span> <span class="k">if</span> <span class="n">pe</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pe</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">src</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">queue</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.fill">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.fill">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pe</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fill this buffer with a repeating byte pattern.</span>
+
+<span class="sd">        The pattern is built on the host and written with a single</span>
+<span class="sd">        :func:`~ishmem4py.put`, so there is no queue to order it against.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            value: An ``int`` in ``range(256)``, or a contiguous byte pattern</span>
+<span class="sd">                that divides this buffer&#39;s :attr:`size` evenly.</span>
+<span class="sd">            pe: PE whose copy of this buffer to fill. Defaults to the calling PE.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If Intel SHMEM is not initialized, or the</span>
+<span class="sd">                underlying allocation has been freed.</span>
+<span class="sd">            ValueError: If ``value`` is out of range, empty, or does not tile</span>
+<span class="sd">                this buffer exactly, or this is a peer window.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;filled&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">255</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;an integer fill value must be a byte in range(256)&quot;</span><span class="p">)</span>
+            <span class="n">pattern</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">((</span><span class="n">value</span><span class="p">,))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pattern</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">_ensure_contiguous_memoryview</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">writable</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">pattern</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;a fill pattern must not be empty&quot;</span><span class="p">)</span>
+
+        <span class="n">length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
+        <span class="k">if</span> <span class="n">length</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">pattern</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;a </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span><span class="si">}</span><span class="s2">-byte pattern does not tile a </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">-byte buffer exactly&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">length</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">pattern</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">//</span> <span class="nb">len</span><span class="p">(</span><span class="n">pattern</span><span class="p">)),</span> <span class="n">pe</span><span class="o">=</span><span class="n">pe</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.__dlpack__">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.__dlpack__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__dlpack__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_version</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dl_device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Export this buffer to a DLPack consumer, without copying.</span>
+
+<span class="sd">        The buffer is described as a one-dimensional ``uint8`` array on its</span>
+<span class="sd">        :attr:`device_id`, which the consumer reinterprets:</span>
+
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">           tensor = torch.utils.dlpack.from_dlpack(buf).view(torch.float32)</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            stream: Accepted and ignored. Intel SHMEM completion is host-driven,</span>
+<span class="sd">                so order device work with :func:`~ishmem4py.quiet` and the</span>
+<span class="sd">                framework&#39;s own stream APIs rather than through DLPack.</span>
+<span class="sd">            max_version: Accepted and ignored; this exporter always produces an</span>
+<span class="sd">                unversioned ``dltensor`` capsule, which consumers must accept as</span>
+<span class="sd">                the fallback.</span>
+<span class="sd">            dl_device: Must be ``None`` or this buffer&#39;s own device; symmetric</span>
+<span class="sd">                memory cannot be exported onto a different one.</span>
+<span class="sd">            copy: Must be ``None`` or ``False``. Exporting is always a view.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            A ``dltensor`` ``PyCapsule``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If the underlying allocation has been freed.</span>
+<span class="sd">            BufferError: If ``dl_device`` or ``copy`` ask for something this</span>
+<span class="sd">                exporter cannot do.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._dlpack</span><span class="w"> </span><span class="kn">import</span> <span class="n">DLPACK_DEVICE_ONEAPI</span><span class="p">,</span> <span class="n">export_buffer</span>
+
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">copy</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">BufferError</span><span class="p">(</span>
+                <span class="s2">&quot;ishmem4py exports symmetric memory as a view; copy=True is unsupported&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">dl_device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">dl_device</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">DLPACK_DEVICE_ONEAPI</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device_id</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">BufferError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;symmetric memory lives on oneAPI device </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">device_id</span><span class="si">}</span><span class="s2"> and cannot be exported &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;to </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">dl_device</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">export_buffer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.__dlpack_device__">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.__dlpack_device__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__dlpack_device__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the DLPack ``(device_type, device_id)`` for this buffer.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[int, int]: ``kDLOneAPI`` (14) and the XPU ordinal.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IshmemStateError: If the underlying allocation has been freed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._dlpack</span><span class="w"> </span><span class="kn">import</span> <span class="n">DLPACK_DEVICE_ONEAPI</span>
+
+        <span class="n">_require_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">DLPACK_DEVICE_ONEAPI</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">device_id</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Buffer.close">
+<a class="viewcode-back" href="../../ishmem4py_memory.html#ishmem4py.Buffer.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release this buffer&#39;s allocation if it owns one.</span>
+
+<span class="sd">        A no-op for views and peer windows, which borrow their storage, and for</span>
+<span class="sd">        an allocation that is already freed. This is what ``with`` blocks call,</span>
+<span class="sd">        and it is equivalent to :func:`~ishmem4py.free` for a</span>
+<span class="sd">        :attr:`~ishmem4py.BufferKind.SYMMETRIC` buffer.</span>
+
+<span class="sd">        Collective, like every symmetric release: every PE must close the same</span>
+<span class="sd">        allocations in the same order. ``ishmem4py`` never releases storage</span>
+<span class="sd">        from the buffer&#39;s finalizer, because a free that ran on one PE and not</span>
+<span class="sd">        another would hang the job.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            queue: Accepted and ignored. Symmetric release is a collective host</span>
+<span class="sd">                operation and is not ordered against a queue.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">SYMMETRIC</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">freed</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">_require_initialized</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_release</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">,</span> <span class="n">traceback</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__int__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">handle</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="s2">&quot;freed&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">freed</span> <span class="k">else</span> <span class="s2">&quot;active&quot;</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;handle=0x</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="si">:</span><span class="s2">x</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;size=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;kind=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+        <span class="n">fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;state=</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Buffer(</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+
+
+
+<span class="c1">#: Sentinel :class:`Team` denoting an invalid or nonexistent team. Team</span>
+<span class="c1">#: routines return this rather than raising when a team does not exist.</span>
+<span class="n">TEAM_INVALID</span> <span class="o">=</span> <span class="n">Team</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;TEAM_INVALID&quot;</span><span class="p">)</span>
+<span class="c1">#: Team containing every PE in the job. Used whenever ``team`` is ``None``.</span>
+<span class="n">TEAM_WORLD</span> <span class="o">=</span> <span class="n">Team</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;TEAM_WORLD&quot;</span><span class="p">)</span>
+<span class="c1">#: Team containing the PEs that share a physical node with the calling PE.</span>
+<span class="n">TEAM_SHARED</span> <span class="o">=</span> <span class="n">Team</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;TEAM_SHARED&quot;</span><span class="p">)</span>
+
+
+<span class="n">_initialized</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">_finalized</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">_init_device_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1">#: Live symmetric allocations, keyed by base address. Symmetric tensors land</span>
+<span class="c1">#: here too, so that leak reporting and pointer lookups see one set of</span>
+<span class="c1">#: allocations rather than one per allocation route.</span>
+<span class="n">_live_allocations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Buffer</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_register_allocation</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># A zero-byte allocation may come back as NULL, and several of them would</span>
+    <span class="c1"># collide on the same key. They own nothing, so leave them untracked.</span>
+    <span class="k">if</span> <span class="n">buf</span><span class="o">.</span><span class="n">_ptr</span><span class="p">:</span>
+        <span class="n">_live_allocations</span><span class="p">[</span><span class="n">buf</span><span class="o">.</span><span class="n">_ptr</span><span class="p">]</span> <span class="o">=</span> <span class="n">buf</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unregister_allocation</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># The raw address, so that this works either side of ``_mark_freed``.</span>
+    <span class="c1"># A resource-less wrapper may share the address without owning the entry.</span>
+    <span class="k">if</span> <span class="n">_live_allocations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">_ptr</span><span class="p">)</span> <span class="ow">is</span> <span class="n">buf</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">_live_allocations</span><span class="p">[</span><span class="n">buf</span><span class="o">.</span><span class="n">_ptr</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_allocation</span><span class="p">(</span><span class="n">ptr</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the live allocation containing ``[ptr, ptr + size)``, if any.&quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">allocation</span> <span class="ow">in</span> <span class="n">_live_allocations</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">allocation</span><span class="o">.</span><span class="n">_ptr</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="n">allocation</span><span class="o">.</span><span class="n">_size</span>
+        <span class="k">if</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">ptr</span> <span class="o">&lt;=</span> <span class="n">end</span> <span class="ow">and</span> <span class="n">ptr</span> <span class="o">+</span> <span class="n">size</span> <span class="o">&lt;=</span> <span class="n">end</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">allocation</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_selected_device_id</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Visible XPU ordinal selected at initialization for this PE&#39;s heap.&quot;&quot;&quot;</span>
+    <span class="n">_require_initialized</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">_init_device_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">_init_device_id</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_initialized</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_initialized</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span><span class="s2">&quot;Intel SHMEM is not initialized&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_set_initialized</span><span class="p">(</span><span class="n">device_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">_initialized</span><span class="p">,</span> <span class="n">_init_device_id</span>
+    <span class="n">_initialized</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_init_device_id</span> <span class="o">=</span> <span class="n">device_id</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_set_finalized</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">_initialized</span><span class="p">,</span> <span class="n">_finalized</span>
+    <span class="n">_initialized</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_finalized</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_init_status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">InitStatus</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">_initialized</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">InitStatus</span><span class="o">.</span><span class="n">INITIALIZED</span>
+    <span class="k">if</span> <span class="n">_finalized</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">InitStatus</span><span class="o">.</span><span class="n">FINALIZED</span>
+    <span class="k">return</span> <span class="n">InitStatus</span><span class="o">.</span><span class="n">UNINITIALIZED</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_can_init</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">_initialized</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span><span class="s2">&quot;Intel SHMEM is already initialized&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_finalized</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span>
+            <span class="s2">&quot;Intel SHMEM has already been finalized in this process and cannot be reinitialized&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_can_finalize</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_initialized</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span><span class="s2">&quot;Intel SHMEM is not initialized&quot;</span><span class="p">)</span>
+    <span class="n">leaked_ptrs</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;0x</span><span class="si">{</span><span class="n">ptr</span><span class="si">:</span><span class="s2">x</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">ptr</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_live_allocations</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">leaked_ptrs</span><span class="p">:</span>
+        <span class="n">leaked</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">leaked_ptrs</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;cannot finalize while symmetric allocations are still live; free them first: </span><span class="si">{</span><span class="n">leaked</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_active</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">Buffer</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;expected a Buffer instance&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">buf</span><span class="o">.</span><span class="n">freed</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span><span class="s2">&quot;symmetric allocation has already been freed&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_symmetric_operand</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">,</span> <span class="n">verb</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reject a peer window where RMA or a collective needs a symmetric operand.</span>
+
+<span class="sd">    A window&#39;s address is directly addressable from device kernels, but it is</span>
+<span class="sd">    not part of the calling PE&#39;s symmetric heap, so it cannot serve as a</span>
+<span class="sd">    symmetric operand. A window no longer records which PE it</span>
+<span class="sd">    points at either, so there is nothing to reissue the transfer against.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">buf</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">BufferKind</span><span class="o">.</span><span class="n">PEER</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;a peer window is not a local symmetric operand and cannot be </span><span class="si">{</span><span class="n">verb</span><span class="si">}</span><span class="s2">; &quot;</span>
+            <span class="s2">&quot;use the local allocation it came from and, for RMA, name the peer with pe=&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_span</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;offset must be &gt;= 0&quot;</span><span class="p">)</span>
+
+    <span class="n">available</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">offset</span>
+    <span class="k">if</span> <span class="n">available</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;offset is past the end of the object&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">available</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;size must be &gt;= 0&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="o">&gt;</span> <span class="n">available</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;requested size extends past the end of the object&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">size</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ensure_contiguous_memoryview</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">writable</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+    <span class="n">mv</span> <span class="o">=</span> <span class="nb">memoryview</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">mv</span><span class="o">.</span><span class="n">contiguous</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;buffer must be contiguous&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">writable</span> <span class="ow">and</span> <span class="n">mv</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;destination buffer must be writable&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mv</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_PointerInfo</span><span class="p">:</span>
+    <span class="n">ptr</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">keepalive</span><span class="p">:</span> <span class="nb">object</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pointer_from_local_buffer</span><span class="p">(</span>
+    <span class="n">obj</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">writable</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">allow_copy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_PointerInfo</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Buffer</span><span class="p">):</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">_normalize_span</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_PointerInfo</span><span class="p">(</span><span class="n">ptr</span><span class="o">=</span><span class="n">obj</span><span class="o">.</span><span class="n">ptr</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">keepalive</span><span class="o">=</span><span class="n">obj</span><span class="p">)</span>
+
+    <span class="c1"># Only the import is guarded: a tensor that cannot be used as it stands --</span>
+    <span class="c1"># strided, or not writable -- must report why rather than fall through to</span>
+    <span class="c1"># the memoryview path, which would fail on device memory for another reason.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">torch</span> <span class="k">as</span> <span class="n">_ishmem_torch</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">_ishmem_torch</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">_ishmem_torch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">tensor_info</span> <span class="o">=</span> <span class="n">_ishmem_torch</span><span class="o">.</span><span class="n">_pointer_from_tensor</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">writable</span><span class="o">=</span><span class="n">writable</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tensor_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">tensor_info</span>
+
+    <span class="n">mv</span> <span class="o">=</span> <span class="n">_ensure_contiguous_memoryview</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">writable</span><span class="o">=</span><span class="n">writable</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;offset must be &gt;= 0&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&gt;</span> <span class="n">mv</span><span class="o">.</span><span class="n">nbytes</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;offset is past the end of the buffer&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">mv</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">writable</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;destination buffer must be writable&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">allow_copy</span><span class="p">:</span>
+            <span class="c1"># The caller can retain obj, but cannot retain our internal copy</span>
+            <span class="c1"># after the submitting function returns.</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="s2">&quot;queued RMA cannot use a read-only Python buffer that requires a temporary copy&quot;</span>
+            <span class="p">)</span>
+        <span class="n">copied</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_char</span> <span class="o">*</span> <span class="n">mv</span><span class="o">.</span><span class="n">nbytes</span><span class="p">)</span><span class="o">.</span><span class="n">from_buffer_copy</span><span class="p">(</span><span class="n">mv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_PointerInfo</span><span class="p">(</span>
+            <span class="n">ptr</span><span class="o">=</span><span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">copied</span><span class="p">)</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">mv</span><span class="o">.</span><span class="n">nbytes</span> <span class="o">-</span> <span class="n">offset</span><span class="p">,</span> <span class="n">keepalive</span><span class="o">=</span><span class="n">copied</span>
+        <span class="p">)</span>
+
+    <span class="n">raw</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_char</span> <span class="o">*</span> <span class="n">mv</span><span class="o">.</span><span class="n">nbytes</span><span class="p">)</span><span class="o">.</span><span class="n">from_buffer</span><span class="p">(</span><span class="n">mv</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_PointerInfo</span><span class="p">(</span>
+        <span class="n">ptr</span><span class="o">=</span><span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">mv</span><span class="o">.</span><span class="n">nbytes</span> <span class="o">-</span> <span class="n">offset</span><span class="p">,</span> <span class="n">keepalive</span><span class="o">=</span><span class="p">(</span><span class="n">mv</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_symmetric_target</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Buffer</span><span class="p">):</span>
+        <span class="n">_require_active</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+        <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;used as a symmetric operand&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">obj</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">torch</span> <span class="k">as</span> <span class="n">_ishmem_torch</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">_ishmem_torch</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">_ishmem_torch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">_ishmem_torch</span><span class="o">.</span><span class="n">_symmetric_tensor_target</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># A tensor still names its allocation after that allocation is</span>
+            <span class="c1"># freed, so the resolved target is checked like a Buffer argument.</span>
+            <span class="n">_require_active</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="n">_require_symmetric_operand</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="s2">&quot;used as a symmetric operand&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">target</span>
+
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;expected a Buffer instance or a live ishmem4py symmetric tensor&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_status</span><span class="p">(</span><span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opname</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">IshmemError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">opname</span><span class="si">}</span><span class="s2"> failed with status </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_team</span><span class="p">(</span><span class="n">team</span><span class="p">:</span> <span class="n">Team</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">team</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">TEAM_WORLD</span><span class="o">.</span><span class="n">handle</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">team</span><span class="p">,</span> <span class="n">Team</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">team</span><span class="o">.</span><span class="n">handle</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">team</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_dtype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_DTypeInfo</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="n">_DTypeInfo</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">dtype</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="n">_CTYPE_ALIASES</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_DTYPES</span><span class="p">[</span><span class="n">_CTYPE_ALIASES</span><span class="p">[</span><span class="n">dtype</span><span class="p">]]</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">alias</span> <span class="o">=</span> <span class="n">dtype</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">alias</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">):</span>
+            <span class="n">alias</span> <span class="o">=</span> <span class="n">alias</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+        <span class="n">normalized</span> <span class="o">=</span> <span class="n">_DTYPE_ALIASES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">alias</span><span class="p">,</span> <span class="n">_DTYPE_ALIASES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">alias</span><span class="o">.</span><span class="n">lower</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_DTYPES</span><span class="p">[</span><span class="n">normalized</span><span class="p">]</span>
+
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;unsupported dtype; use one of int32, int64, uint32, uint64, float32, float64&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_reduction_dtype</span><span class="p">(</span><span class="n">op</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_DTypeInfo</span><span class="p">:</span>
+    <span class="n">normalized_op</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">normalized_op</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_REDUCTION_CODES</span><span class="p">:</span>
+        <span class="n">supported</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_REDUCTION_CODES</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;unsupported reduction op </span><span class="si">{</span><span class="n">op</span><span class="si">!r}</span><span class="s2">; supported ops: </span><span class="si">{</span><span class="n">supported</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">info</span> <span class="o">=</span> <span class="n">_normalize_dtype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">allowed</span> <span class="o">=</span> <span class="n">_REDUCTION_DTYPES</span><span class="p">[</span><span class="n">normalized_op</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed</span><span class="p">:</span>
+        <span class="n">supported</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">allowed</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;reduction </span><span class="si">{</span><span class="n">normalized_op</span><span class="si">!r}</span><span class="s2"> does not support dtype </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">; &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;supported dtypes: </span><span class="si">{</span><span class="n">supported</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">info</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_reduction_op</span><span class="p">(</span><span class="n">op</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">_REDUCTION_CODES</span><span class="p">[</span><span class="n">op</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_dtype_element_count</span><span class="p">(</span>
+    <span class="n">src</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">,</span> <span class="n">dest</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">,</span> <span class="n">dtype</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">_DTypeInfo</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">_normalize_dtype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dest</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="o">//</span> <span class="n">info</span><span class="o">.</span><span class="n">itemsize</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">info</span><span class="p">,</span> <span class="n">available</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;count must be &gt;= 0&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="n">available</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;count exceeds the available symmetric storage&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">info</span><span class="p">,</span> <span class="n">count</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

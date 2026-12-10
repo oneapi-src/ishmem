@@ -1,0 +1,1091 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Library Setup, Exit, and Query Routines &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=2572fa48"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'library_setup_exit_query';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/library_setup_exit_query.html" />
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Thread Support" href="thread_support.html" />
+    <link rel="prev" title="Library Constants" href="library_constants.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/library_setup_exit_query.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Library Setup, Exit, and Query Routines</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-init">ISHMEM_INIT</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411ishmem_initv"><code class="docutils literal notranslate"><span class="pre">ishmem_init()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-init-attr">ISHMEMX_INIT_ATTR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv422ishmemx_runtime_type_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_runtime_type_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ISHMEM_RUNTIME_OPENSHMEM"><code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_OPENSHMEM</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ISHMEM_RUNTIME_MPI"><code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_MPI</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ISHMEM_RUNTIME_PMI"><code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_PMI</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418ishmemx_uniqueid_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_uniqueid_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.uniqueid"><code class="docutils literal notranslate"><span class="pre">uniqueid</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414ishmemx_attr_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_attr_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.runtime"><code class="docutils literal notranslate"><span class="pre">runtime</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.initialize_runtime"><code class="docutils literal notranslate"><span class="pre">initialize_runtime</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.gpu"><code class="docutils literal notranslate"><span class="pre">gpu</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.device_idx"><code class="docutils literal notranslate"><span class="pre">device_idx</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.use_uid"><code class="docutils literal notranslate"><span class="pre">use_uid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.nranks"><code class="docutils literal notranslate"><span class="pre">nranks</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.rank"><code class="docutils literal notranslate"><span class="pre">rank</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.uid"><code class="docutils literal notranslate"><span class="pre">uid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.mpi_comm"><code class="docutils literal notranslate"><span class="pre">mpi_comm</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417ishmemx_init_attrP14ishmemx_attr_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420ishmemx_get_uniqueidP18ishmemx_uniqueid_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_get_uniqueid()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-my-pe">ISHMEM_MY_PE</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412ishmem_my_pev"><code class="docutils literal notranslate"><span class="pre">ishmem_my_pe()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-n-pes">ISHMEM_N_PES</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412ishmem_n_pesv"><code class="docutils literal notranslate"><span class="pre">ishmem_n_pes()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-finalize">ISHMEM_FINALIZE</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415ishmem_finalizev"><code class="docutils literal notranslate"><span class="pre">ishmem_finalize()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-query-initialized">ISHMEM_QUERY_INITIALIZED</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424ishmem_query_initializedPi"><code class="docutils literal notranslate"><span class="pre">ishmem_query_initialized()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-my-device">ISHMEMX_MY_DEVICE</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417ishmemx_my_devicev"><code class="docutils literal notranslate"><span class="pre">ishmemx_my_device()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-ptr">ISHMEM_PTR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410ishmem_ptrPKvi"><code class="docutils literal notranslate"><span class="pre">ishmem_ptr()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-ipc-ptr">ISHMEMX_IPC_PTR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415ishmemx_ipc_ptrPKvi"><code class="docutils literal notranslate"><span class="pre">ishmemx_ipc_ptr()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-info-get-version">ISHMEM_INFO_GET_VERSION</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423ishmem_info_get_versionPiPi"><code class="docutils literal notranslate"><span class="pre">ishmem_info_get_version()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-info-get-name">ISHMEM_INFO_GET_NAME</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420ishmem_info_get_namePc"><code class="docutils literal notranslate"><span class="pre">ishmem_info_get_name()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="library-setup-exit-and-query-routines">
+<span id="library-setup-exit-query-routines"></span><h1>Library Setup, Exit, and Query Routines<a class="headerlink" href="#library-setup-exit-and-query-routines" title="Link to this heading">#</a></h1>
+<p>The library setup, exit, and query interfaces initialize and monitor the
+parallel environment of the PEs.</p>
+<section id="ishmem-init">
+<span id="id1"></span><h2>ISHMEM_INIT<a class="headerlink" href="#ishmem-init" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411ishmem_initv">
+<span id="_CPPv311ishmem_initv"></span><span id="_CPPv211ishmem_initv"></span><span id="ishmem_init__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_init</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411ishmem_initv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+Initializes the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> library.
+<a class="reference internal" href="#ishmem-init"><span class="std std-ref">ishmem_init</span></a> and
+<a class="reference internal" href="#id2"><span class="std std-ref">ishmemx_init_attr</span></a> are collective operations that
+all PEs must call before any other <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> routine may be called.</p>
+<p>At the end of the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> program which it initialized, the call to
+<code class="docutils literal notranslate"><span class="pre">ishmem_init</span></code> must be matched with a call to <code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code>.
+After the first call to <code class="docutils literal notranslate"><span class="pre">ishmem_init</span></code>, a subsequent call to
+<code class="docutils literal notranslate"><span class="pre">ishmem_init</span></code> or <code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr</span></code> in the same program results in
+undefined behavior.</p>
+</section>
+<section id="ishmemx-init-attr">
+<span id="ishmemx-runtime-type-t"></span><h2>ISHMEMX_INIT_ATTR<a class="headerlink" href="#ishmemx-init-attr" title="Link to this heading">#</a></h2>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv422ishmemx_runtime_type_t">
+<span id="_CPPv322ishmemx_runtime_type_t"></span><span id="_CPPv222ishmemx_runtime_type_t"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_runtime_type_t</span></span></span><a class="headerlink" href="#_CPPv422ishmemx_runtime_type_t" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="c macro">
+<dt class="sig sig-object c" id="c.ISHMEM_RUNTIME_OPENSHMEM">
+<span class="sig-name descname"><span class="n"><span class="pre">ISHMEM_RUNTIME_OPENSHMEM</span></span></span><a class="headerlink" href="#c.ISHMEM_RUNTIME_OPENSHMEM" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.ISHMEM_RUNTIME_MPI">
+<span class="sig-name descname"><span class="n"><span class="pre">ISHMEM_RUNTIME_MPI</span></span></span><a class="headerlink" href="#c.ISHMEM_RUNTIME_MPI" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.ISHMEM_RUNTIME_PMI">
+<span class="sig-name descname"><span class="n"><span class="pre">ISHMEM_RUNTIME_PMI</span></span></span><a class="headerlink" href="#c.ISHMEM_RUNTIME_PMI" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+Indicates which runtime is used to initialize Intel® SHMEM: either
+OpenSHMEM, MPI, or PMI.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>As of Intel® SHMEM 1.6.1 only ISHMEM_RUNTIME_OPENSHMEM and ISHMEM_RUNTIME_MPI are supported.</p>
+</div>
+<dl class="cpp struct" id="ishmemx-uniqueid-t">
+<dt class="sig sig-object cpp" id="_CPPv418ishmemx_uniqueid_t">
+<span id="_CPPv318ishmemx_uniqueid_t"></span><span id="_CPPv218ishmemx_uniqueid_t"></span><span id="ishmemx_uniqueid_t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_uniqueid_t</span></span></span><a class="headerlink" href="#_CPPv418ishmemx_uniqueid_t" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="c var">
+<dt class="sig sig-object c" id="c.uniqueid">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uniqueid</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">128</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.uniqueid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<p><strong>Description:</strong>
+Opaque unique ID used by <a class="reference internal" href="#id2"><span class="std std-ref">ishmemx_init_attr</span></a> when
+<code class="docutils literal notranslate"><span class="pre">ishmemx_attr_t.use_uid</span></code> is enabled. The value is obtained using
+<a class="reference internal" href="#ishmemx-get-uniqueid"><span class="std std-ref">ishmemx_get_uniqueid</span></a>.</p>
+<dl class="cpp struct" id="ishmemx-attr-t">
+<dt class="sig sig-object cpp" id="_CPPv414ishmemx_attr_t">
+<span id="_CPPv314ishmemx_attr_t"></span><span id="_CPPv214ishmemx_attr_t"></span><span id="ishmemx_attr_t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_attr_t</span></span></span><a class="headerlink" href="#_CPPv414ishmemx_attr_t" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="c var">
+<dt class="sig sig-object c" id="c.runtime">
+<span class="n"><span class="pre">ishmemx_runtime_type_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">runtime</span></span></span><a class="headerlink" href="#c.runtime" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.initialize_runtime">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initialize_runtime</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><a class="headerlink" href="#c.initialize_runtime" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.gpu">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gpu</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><a class="headerlink" href="#c.gpu" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.device_idx">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_idx</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#c.device_idx" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.use_uid">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">use_uid</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><a class="headerlink" href="#c.use_uid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.nranks">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nranks</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#c.nranks" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.rank">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rank</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#c.rank" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.uid">
+<span class="n"><span class="pre">ishmemx_uniqueid_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">uid</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">nullptr</span></span><a class="headerlink" href="#c.uid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mpi_comm">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">mpi_comm</span></span></span><a class="headerlink" href="#c.mpi_comm" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<p><strong>Description:</strong>
+A struct declaration describing attributes for initialization.
+A valid <strong>runtime</strong> enumeration value must be set by the user and must
+correspond to a runtime that is enabled within the build of the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code>
+library.
+By default, the parallel runtime is initialized by Intel® SHMEM
+(<strong>initialize_runtime</strong> default is <code class="docutils literal notranslate"><span class="pre">true</span></code>).
+The <strong>gpu</strong> boolean indicates whether to use GPU memory for the symmetric
+heap (default is <code class="docutils literal notranslate"><span class="pre">true</span></code>). <code class="docutils literal notranslate"><span class="pre">device_idx</span></code> selects the visible GPU ordinal to
+use when multiple GPU devices are visible to a PE. The default value of <code class="docutils literal notranslate"><span class="pre">-1</span></code>
+preserves the traditional single-visible-device behavior: Intel® SHMEM will
+auto-select the device only when exactly one GPU is visible. <strong>mpi_comm</strong> is a
+pointer to the corresponding
+MPI communicator for representing <code class="docutils literal notranslate"><span class="pre">ISHMEM_TEAM_WORLD</span></code> when used with
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_MPI</span></code> (default is <code class="docutils literal notranslate"><span class="pre">MPI_COMM_WORLD</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">use_uid</span></code> enables UID-based initialization for launcher-independent MPI
+workflows. This mode is only supported with <code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_MPI</span></code> and requires
+<code class="docutils literal notranslate"><span class="pre">nranks</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">rank</span> <span class="pre">&lt;</span> <span class="pre">nranks</span></code>, and <code class="docutils literal notranslate"><span class="pre">uid</span> <span class="pre">!=</span> <span class="pre">nullptr</span></code>.</p>
+<p>When Intel® SHMEM initializes MPI itself, <code class="docutils literal notranslate"><span class="pre">MPI_THREAD_MULTIPLE</span></code> is required.
+When MPI has already been initialized externally, Intel® SHMEM verifies the
+existing MPI thread level and ignores <code class="docutils literal notranslate"><span class="pre">rank</span></code>/<code class="docutils literal notranslate"><span class="pre">nranks</span></code> if they are provided.</p>
+<dl class="cpp function" id="id2">
+<dt class="sig sig-object cpp" id="_CPPv417ishmemx_init_attrP14ishmemx_attr_t">
+<span id="_CPPv317ishmemx_init_attrP14ishmemx_attr_t"></span><span id="_CPPv217ishmemx_init_attrP14ishmemx_attr_t"></span><span id="ishmemx_init_attr__ishmemx_attr_tP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_init_attr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414ishmemx_attr_t" title="ishmemx_attr_t"><span class="n"><span class="pre">ishmemx_attr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">attr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417ishmemx_init_attrP14ishmemx_attr_t" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attr</strong> – a struct of type <a class="reference internal" href="#ishmemx-attr-t"><span class="std std-ref">ishmemx_attr_t</span></a> specifying initialization attributes</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+Initializes the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> library.
+<a class="reference internal" href="#ishmem-init"><span class="std std-ref">ishmem_init</span></a> and
+<a class="reference internal" href="#id2"><span class="std std-ref">ishmemx_init_attr</span></a> are collective operations that
+all PEs must call before any other <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> routine may be called.
+At the end of the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> program which it initialized, the call to
+<code class="docutils literal notranslate"><span class="pre">ishmem_init</span></code> must be matched with a call to <code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code>.
+After the first call to <code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr</span></code>, a subsequent call to
+<code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr</span></code> or <code class="docutils literal notranslate"><span class="pre">ishmem_init</span></code> in the same program results in
+undefined behavior.</p>
+<dl class="cpp function" id="ishmemx-get-uniqueid">
+<dt class="sig sig-object cpp" id="_CPPv420ishmemx_get_uniqueidP18ishmemx_uniqueid_t">
+<span id="_CPPv320ishmemx_get_uniqueidP18ishmemx_uniqueid_t"></span><span id="_CPPv220ishmemx_get_uniqueidP18ishmemx_uniqueid_t"></span><span id="ishmemx_get_uniqueid__ishmemx_uniqueid_tP"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_get_uniqueid</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv418ishmemx_uniqueid_t" title="ishmemx_uniqueid_t"><span class="n"><span class="pre">ishmemx_uniqueid_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">uid</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420ishmemx_get_uniqueidP18ishmemx_uniqueid_t" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uid</strong> – pointer to <a class="reference internal" href="#ishmemx-uniqueid-t"><span class="std std-ref">ishmemx_uniqueid_t</span></a> that receives a unique ID</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">0</span></code> on success, nonzero on failure.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+Builds a unique ID used with <code class="docutils literal notranslate"><span class="pre">ishmemx_attr_t.use_uid</span></code>.</p>
+<p>The server host is taken from <code class="docutils literal notranslate"><span class="pre">I_MPI_MPCP_SERVER_NAME</span></code> when set; otherwise,
+<code class="docutils literal notranslate"><span class="pre">MASTER_ADDR</span></code> is used.</p>
+<p><code class="docutils literal notranslate"><span class="pre">I_MPI_MPCP_SERVER_PORT</span></code> is used as the server port when set. If it is not
+set, Intel® SHMEM uses <code class="docutils literal notranslate"><span class="pre">35555</span></code> by default.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">MASTER_PORT</span></code> is set, <code class="docutils literal notranslate"><span class="pre">I_MPI_MPCP_SERVER_PORT</span></code> must be different from
+<code class="docutils literal notranslate"><span class="pre">MASTER_PORT</span></code>.</p>
+</section>
+<section id="ishmem-my-pe">
+<span id="id3"></span><h2>ISHMEM_MY_PE<a class="headerlink" href="#ishmem-my-pe" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412ishmem_my_pev">
+<span id="_CPPv312ishmem_my_pev"></span><span id="_CPPv212ishmem_my_pev"></span><span id="ishmem_my_pe__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_my_pe</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412ishmem_my_pev" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The PE number.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong> and <strong>device</strong>.</p>
+<p><strong>Description:</strong>
+This routine returns the PE number of the calling PE.  The result is an
+integer between 0 and <em>npes</em> - 1, where <em>npes</em> is the total number of PEs
+executing the current program.</p>
+</section>
+<section id="ishmem-n-pes">
+<span id="id4"></span><h2>ISHMEM_N_PES<a class="headerlink" href="#ishmem-n-pes" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412ishmem_n_pesv">
+<span id="_CPPv312ishmem_n_pesv"></span><span id="_CPPv212ishmem_n_pesv"></span><span id="ishmem_n_pes__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_n_pes</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412ishmem_n_pesv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of total PEs running in the program.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong> and <strong>device</strong>.</p>
+<p><strong>Description:</strong>
+The routine returns the number of PEs running in the program.</p>
+</section>
+<section id="ishmem-finalize">
+<span id="id5"></span><h2>ISHMEM_FINALIZE<a class="headerlink" href="#ishmem-finalize" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415ishmem_finalizev">
+<span id="_CPPv315ishmem_finalizev"></span><span id="_CPPv215ishmem_finalizev"></span><span id="ishmem_finalize__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_finalize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415ishmem_finalizev" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+<code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code> is a collective operation that ends the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code>
+portion of a program previously initialized by
+<a class="reference internal" href="#ishmem-init"><span class="std std-ref">ishmem_init</span></a> or
+<a class="reference internal" href="#id2"><span class="std std-ref">ishmemx_init_attr</span></a> and releases all resources used
+by the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> library.
+This collective operation requires all PEs to participate in the call.
+There is an implicit global barrier in <code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code> to ensure that
+pending communications are completed and that no resources are released until
+all PEs have entered <code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code>.
+This routine destroys all teams created by the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> program.
+<code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code> must be the last <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> library call encountered in
+the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> portion of a program.
+A call to <code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code> will release all resources initialized by a
+corresponding call to <code class="docutils literal notranslate"><span class="pre">ishmem_init</span></code> or <code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr</span></code>. All
+processes that represent the PEs will still exist after the call to
+<code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code> returns, but they will no longer have access to resources
+that have been released.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because SYCL kernel execution is non-blocking on the host, all
+kernels performing <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> calls must first <cite>complete</cite> (for example, by
+calling <code class="docutils literal notranslate"><span class="pre">wait</span></code> or <code class="docutils literal notranslate"><span class="pre">wait_and_throw</span></code> on the SYCL queue) before calling
+<code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code>.</p>
+</div>
+</section>
+<section id="ishmem-query-initialized">
+<span id="id6"></span><h2>ISHMEM_QUERY_INITIALIZED<a class="headerlink" href="#ishmem-query-initialized" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv424ishmem_query_initializedPi">
+<span id="_CPPv324ishmem_query_initializedPi"></span><span id="_CPPv224ishmem_query_initializedPi"></span><span id="ishmem_query_initialized__iP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_query_initialized</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">initialized</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424ishmem_query_initializedPi" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>initialized</strong> – Nonzero if the library is in the initialized state. Zero otherwise.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+The <code class="docutils literal notranslate"><span class="pre">ishmem_query_initialized</span></code> call returns the initialization status of the
+<code class="docutils literal notranslate"><span class="pre">ishmem</span></code> library. If the application has called an initialization routine and
+has not yet made the corresponding call to <code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code>, this routine
+returns nonzero. Otherwise, it returns zero.
+This function may be called at any time, regardless of the thread safety level
+or the current initialized state of the library.</p>
+</section>
+<section id="ishmemx-my-device">
+<span id="id7"></span><h2>ISHMEMX_MY_DEVICE<a class="headerlink" href="#ishmemx-my-device" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv417ishmemx_my_devicev">
+<span id="_CPPv317ishmemx_my_devicev"></span><span id="_CPPv217ishmemx_my_devicev"></span><span id="ishmemx_my_device__void"></span><span class="n"><span class="pre">sycl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">device</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_my_device</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417ishmemx_my_devicev" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The SYCL device selected for the calling PE.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong>.</p>
+<p><strong>Description:</strong>
+Returns the SYCL device chosen during <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> initialization for the
+calling PE.</p>
+<p>This routine is useful for creating a matching <code class="docutils literal notranslate"><span class="pre">sycl::queue</span></code> for kernels and
+<code class="docutils literal notranslate"><span class="pre">on_queue</span></code> APIs so that user-submitted work and <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> operations
+target the same device.</p>
+<p>Calling <code class="docutils literal notranslate"><span class="pre">ishmemx_my_device</span></code> before initialization or after
+<code class="docutils literal notranslate"><span class="pre">ishmem_finalize</span></code> is an error.</p>
+</section>
+<section id="ishmem-ptr">
+<span id="id8"></span><h2>ISHMEM_PTR<a class="headerlink" href="#ishmem-ptr" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410ishmem_ptrPKvi">
+<span id="_CPPv310ishmem_ptrPKvi"></span><span id="_CPPv210ishmem_ptrPKvi"></span><span id="ishmem_ptr__voidCP.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_ptr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410ishmem_ptrPKvi" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dest</strong> – The symmetric address of the remotely accessible data object to be referenced</p></li>
+<li><p><strong>pe</strong> – An integer that indicates the PE number on which <strong>dest</strong> is to be accessed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A local pointer to the remotely accessible <strong>dest</strong> data object is returned when it can be accessed using memory loads and stores.  Otherwise, a null pointer is returned.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong> and <strong>device</strong>.</p>
+<p><strong>Description:</strong>
+<code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code> returns a <strong>device</strong> address that may be used to directly
+reference <strong>dest</strong> on the specified PE in the world team.
+This address can be assigned to a pointer.
+After that, ordinary loads and stores to <strong>dest</strong> may be performed from
+within the device kernel.
+The address returned by <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code> is a local address to a remotely
+accessible data object.
+Providing this address to an argument of a <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> routine that requires
+a symmetric address results in undefined behavior.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code> routine can provide an efficient means to accomplish
+communication, for example when a sequence of reads and writes to a data
+object on a remote PE does not match the access pattern provided in a
+<code class="docutils literal notranslate"><span class="pre">ishmem</span></code> data transfer routine like <code class="docutils literal notranslate"><span class="pre">ishmem_put</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ishmem_iget</span></code>.</p>
+</section>
+<section id="ishmemx-ipc-ptr">
+<span id="id9"></span><h2>ISHMEMX_IPC_PTR<a class="headerlink" href="#ishmemx-ipc-ptr" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415ishmemx_ipc_ptrPKvi">
+<span id="_CPPv315ishmemx_ipc_ptrPKvi"></span><span id="_CPPv215ishmemx_ipc_ptrPKvi"></span><span id="ishmemx_ipc_ptr__voidCP.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">ishmemx_ipc_ptr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pe</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415ishmemx_ipc_ptrPKvi" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dest</strong> – The symmetric address of the data object on the target PE</p></li>
+<li><p><strong>pe</strong> – An integer that indicates the PE number on which <code class="docutils literal notranslate"><span class="pre">dest</span></code> resides</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A directly mapped local pointer for a PE on the same node, or a
+null pointer when the PE is remote or the mapping is unavailable.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong> and <strong>device</strong>.</p>
+<p><strong>Description:</strong>
+<code class="docutils literal notranslate"><span class="pre">ishmemx_ipc_ptr</span></code> explicitly queries the local VRAM mapping of another PE.
+Unlike <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code>, it remains available when
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_ENABLE_GPU_IPC=0</span></code>. Disabling GPU IPC still disables the normal IPC
+communication fast paths. Cross-node PEs always return a null pointer. The
+argument must be a symmetric heap address.</p>
+</section>
+<section id="ishmem-info-get-version">
+<span id="id10"></span><h2>ISHMEM_INFO_GET_VERSION<a class="headerlink" href="#ishmem-info-get-version" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423ishmem_info_get_versionPiPi">
+<span id="_CPPv323ishmem_info_get_versionPiPi"></span><span id="_CPPv223ishmem_info_get_versionPiPi"></span><span id="ishmem_info_get_version__iP.iP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_info_get_version</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">major</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">minor</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423ishmem_info_get_versionPiPi" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>major</strong> – The major version of the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> specification in use.</p></li>
+<li><p><strong>minor</strong> – The minor version of the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> specification in use.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong> and <strong>device</strong>.</p>
+<p><strong>Description:</strong>
+Returns the major and minor version of the <code class="docutils literal notranslate"><span class="pre">ishmem</span></code> specification in use.
+For a given library implementation, the major and minor version returned by
+these calls are consistent with the library constants ISHMEM_MAJOR_VERSION
+and ISHMEM_MINOR_VERSION.</p>
+</section>
+<section id="ishmem-info-get-name">
+<span id="id11"></span><h2>ISHMEM_INFO_GET_NAME<a class="headerlink" href="#ishmem-info-get-name" title="Link to this heading">#</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420ishmem_info_get_namePc">
+<span id="_CPPv320ishmem_info_get_namePc"></span><span id="_CPPv220ishmem_info_get_namePc"></span><span id="ishmem_info_get_name__cP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ishmem_info_get_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420ishmem_info_get_namePc" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – The vendor defined string.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Callable from the <strong>host</strong> and <strong>device</strong>.</p>
+<p><strong>Description:</strong>
+This routine returns the vendor defined name string of size defined by the
+library constant ISHMEM_MAX_NAME_LEN. The program calling this function
+provides the <strong>name</strong> memory buffer of at least size ISHMEM_MAX_NAME_LEN. The
+implementation copies the vendor defined string of size at most
+ISHMEM_MAX_NAME_LEN to <strong>name</strong>. The string is terminated by a null
+character.  If the <strong>name</strong> memory buffer is provided with size less than
+ISHMEM_MAX_NAME_LEN, behavior is undefined. For a given library
+implementation, the vendor string returned is consistent with the library
+constant ISHMEM_VENDOR_STRING.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="library_constants.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Library Constants</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="thread_support.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Thread Support</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-init">ISHMEM_INIT</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411ishmem_initv"><code class="docutils literal notranslate"><span class="pre">ishmem_init()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-init-attr">ISHMEMX_INIT_ATTR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv422ishmemx_runtime_type_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_runtime_type_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ISHMEM_RUNTIME_OPENSHMEM"><code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_OPENSHMEM</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ISHMEM_RUNTIME_MPI"><code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_MPI</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ISHMEM_RUNTIME_PMI"><code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME_PMI</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418ishmemx_uniqueid_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_uniqueid_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.uniqueid"><code class="docutils literal notranslate"><span class="pre">uniqueid</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414ishmemx_attr_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_attr_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.runtime"><code class="docutils literal notranslate"><span class="pre">runtime</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.initialize_runtime"><code class="docutils literal notranslate"><span class="pre">initialize_runtime</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.gpu"><code class="docutils literal notranslate"><span class="pre">gpu</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.device_idx"><code class="docutils literal notranslate"><span class="pre">device_idx</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.use_uid"><code class="docutils literal notranslate"><span class="pre">use_uid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.nranks"><code class="docutils literal notranslate"><span class="pre">nranks</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.rank"><code class="docutils literal notranslate"><span class="pre">rank</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.uid"><code class="docutils literal notranslate"><span class="pre">uid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.mpi_comm"><code class="docutils literal notranslate"><span class="pre">mpi_comm</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417ishmemx_init_attrP14ishmemx_attr_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420ishmemx_get_uniqueidP18ishmemx_uniqueid_t"><code class="docutils literal notranslate"><span class="pre">ishmemx_get_uniqueid()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-my-pe">ISHMEM_MY_PE</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412ishmem_my_pev"><code class="docutils literal notranslate"><span class="pre">ishmem_my_pe()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-n-pes">ISHMEM_N_PES</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412ishmem_n_pesv"><code class="docutils literal notranslate"><span class="pre">ishmem_n_pes()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-finalize">ISHMEM_FINALIZE</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415ishmem_finalizev"><code class="docutils literal notranslate"><span class="pre">ishmem_finalize()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-query-initialized">ISHMEM_QUERY_INITIALIZED</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424ishmem_query_initializedPi"><code class="docutils literal notranslate"><span class="pre">ishmem_query_initialized()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-my-device">ISHMEMX_MY_DEVICE</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417ishmemx_my_devicev"><code class="docutils literal notranslate"><span class="pre">ishmemx_my_device()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-ptr">ISHMEM_PTR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410ishmem_ptrPKvi"><code class="docutils literal notranslate"><span class="pre">ishmem_ptr()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmemx-ipc-ptr">ISHMEMX_IPC_PTR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415ishmemx_ipc_ptrPKvi"><code class="docutils literal notranslate"><span class="pre">ishmemx_ipc_ptr()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-info-get-version">ISHMEM_INFO_GET_VERSION</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423ishmem_info_get_versionPiPi"><code class="docutils literal notranslate"><span class="pre">ishmem_info_get_version()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem-info-get-name">ISHMEM_INFO_GET_NAME</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420ishmem_info_get_namePc"><code class="docutils literal notranslate"><span class="pre">ishmem_info_get_name()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

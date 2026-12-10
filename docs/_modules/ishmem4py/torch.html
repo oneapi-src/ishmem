@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ishmem4py.torch &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=2572fa48"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ishmem4py/torch';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/_modules/ishmem4py/torch.html" />
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="../../_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ishmem4py.torch</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (C) 2026 Intel Corporation</span>
+<span class="c1"># SPDX-License-Identifier: BSD-3-Clause</span>
+
+<span class="sd">&quot;&quot;&quot;Optional Torch/XPU interoperability helpers for ``ishmem4py``.</span>
+
+<span class="sd">A symmetric tensor is just a view over an ordinary symmetric</span>
+<span class="sd">:class:`~ishmem4py.Buffer`: :func:`tensor` allocates a buffer and adopts its</span>
+<span class="sd">storage through DLPack, :func:`buffer_of` goes back the other way, and</span>
+<span class="sd">:meth:`Buffer.as_tensor &lt;ishmem4py.Buffer.as_tensor&gt;` goes forward again. None</span>
+<span class="sd">of those copy, and all of them name the same allocation, so a tensor can be</span>
+<span class="sd">passed anywhere a symmetric ``Buffer`` is accepted and released with the same</span>
+<span class="sd">:func:`~ishmem4py.free`.</span>
+
+<span class="sd">These helpers require PyTorch with XPU support, and raise ``RuntimeError`` if it</span>
+<span class="sd">is missing. They are re-exported from the top level (``ishmem4py.tensor``) and</span>
+<span class="sd">imported lazily, so ``import ishmem4py`` never pulls in PyTorch on its own.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Buffer</span><span class="p">,</span>
+    <span class="n">IshmemStateError</span><span class="p">,</span>
+    <span class="n">_find_allocation</span><span class="p">,</span>
+    <span class="n">_PointerInfo</span><span class="p">,</span>
+    <span class="n">_require_active</span><span class="p">,</span>
+    <span class="n">_require_initialized</span><span class="p">,</span>
+    <span class="n">_selected_device_id</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_torch</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="n">_torch</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;buffer_of&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;free_tensor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;is_symmetric_tensor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;tensor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;tensor_base&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_torch</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">_torch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Torch/XPU interop requires PyTorch to be installed&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_shape</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">size</span><span class="p">),)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span> <span class="k">for</span> <span class="n">dim</span> <span class="ow">in</span> <span class="n">size</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;size must be an int or an iterable of ints&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tensor_nbytes</span><span class="p">(</span><span class="n">tensor</span><span class="p">:</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">numel</span><span class="p">())</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">element_size</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_assert_contiguous_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">:</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">tensor</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">tensor</span><span class="o">.</span><span class="n">is_contiguous</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;tensor must be contiguous&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_shape_nbytes</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">dtype</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">dim</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">dim</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;tensor dimensions must be &gt;= 0&quot;</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">*=</span> <span class="n">dim</span>
+    <span class="k">return</span> <span class="n">count</span> <span class="o">*</span> <span class="n">_torch</span><span class="o">.</span><span class="n">empty</span><span class="p">((),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">element_size</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tensor_from_buffer</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adopt ``buf``&#39;s storage as a tensor. Backs :meth:`Buffer.as_tensor`.&quot;&quot;&quot;</span>
+    <span class="n">_require_torch</span><span class="p">()</span>
+    <span class="n">_require_active</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">_torch</span><span class="o">.</span><span class="n">get_default_dtype</span><span class="p">()</span>
+    <span class="n">itemsize</span> <span class="o">=</span> <span class="n">_torch</span><span class="o">.</span><span class="n">empty</span><span class="p">((),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">element_size</span><span class="p">()</span>
+
+    <span class="c1"># Checked for either shape, since the buffer is reinterpreted whole below.</span>
+    <span class="k">if</span> <span class="n">buf</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">itemsize</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;a </span><span class="si">{</span><span class="n">buf</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">-byte buffer does not hold a whole number of </span><span class="si">{</span><span class="n">dtype</span><span class="si">}</span><span class="s2"> elements&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">shape</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="n">itemsize</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">_normalize_shape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">needed</span> <span class="o">=</span> <span class="n">_shape_nbytes</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">needed</span> <span class="o">&gt;</span> <span class="n">buf</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;a tensor of shape </span><span class="si">{</span><span class="n">shape</span><span class="si">}</span><span class="s2"> and dtype </span><span class="si">{</span><span class="n">dtype</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2"> bytes, but the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;buffer holds </span><span class="si">{</span><span class="n">buf</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">buf</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">_torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;xpu&quot;</span><span class="p">,</span> <span class="n">buf</span><span class="o">.</span><span class="n">device_id</span><span class="p">))</span>
+
+    <span class="c1"># DLPack hands back a 1-D uint8 tensor over the whole buffer; reinterpret it.</span>
+    <span class="c1"># DLPack provides tensor interoperability without a PyTorch C++ extension.</span>
+    <span class="n">flat</span> <span class="o">=</span> <span class="n">_torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">dlpack</span><span class="o">.</span><span class="n">from_dlpack</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">flat</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">dtype</span><span class="p">)[:</span> <span class="n">_shape_nbytes</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span> <span class="o">//</span> <span class="n">itemsize</span><span class="p">]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_buffer_from_tensor</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve a symmetric tensor to the :class:`~ishmem4py.Buffer` behind it.</span>
+
+<span class="sd">    Returns ``None`` for anything that is not a tensor over live symmetric</span>
+<span class="sd">    memory. A tensor covering only part of an allocation resolves to a view.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">_torch</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="c1"># The attached buffer records ownership, but in-place tensor operations can</span>
+    <span class="c1"># change the current span or replace its storage entirely.</span>
+    <span class="n">direct</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;_ishmem_buffer&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">direct</span><span class="p">,</span> <span class="n">Buffer</span><span class="p">)</span> <span class="ow">and</span> <span class="n">direct</span><span class="o">.</span><span class="n">freed</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">_assert_contiguous_tensor</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="n">ptr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">data_ptr</span><span class="p">())</span>
+    <span class="n">nbytes</span> <span class="o">=</span> <span class="n">_tensor_nbytes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="c1"># Empty allocations have no tensor address to look up in the registry.</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">direct</span><span class="p">,</span> <span class="n">Buffer</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="n">nbytes</span> <span class="o">==</span> <span class="n">direct</span><span class="o">.</span><span class="n">size</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">ptr</span> <span class="o">==</span> <span class="n">direct</span><span class="o">.</span><span class="n">ptr</span> <span class="ow">or</span> <span class="p">(</span><span class="n">nbytes</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">ptr</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">direct</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ptr</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">allocation</span> <span class="o">=</span> <span class="n">_find_allocation</span><span class="p">(</span><span class="n">ptr</span><span class="p">,</span> <span class="n">nbytes</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">allocation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">ptr</span> <span class="o">==</span> <span class="n">allocation</span><span class="o">.</span><span class="n">ptr</span> <span class="ow">and</span> <span class="n">nbytes</span> <span class="o">==</span> <span class="n">allocation</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">allocation</span>
+    <span class="k">return</span> <span class="n">allocation</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">ptr</span> <span class="o">-</span> <span class="n">allocation</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span> <span class="n">nbytes</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pointer_from_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">writable</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_PointerInfo</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">_torch</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">_assert_contiguous_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
+    <span class="n">size_bytes</span> <span class="o">=</span> <span class="n">_tensor_nbytes</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;offset must be &gt;= 0&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&gt;</span> <span class="n">size_bytes</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;offset is past the end of the tensor&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">writable</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">tensor</span><span class="o">.</span><span class="n">is_leaf</span> <span class="ow">and</span> <span class="n">tensor</span><span class="o">.</span><span class="n">requires_grad</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;destination tensor must be writable&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_PointerInfo</span><span class="p">(</span>
+        <span class="n">ptr</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">data_ptr</span><span class="p">())</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size_bytes</span> <span class="o">-</span> <span class="n">offset</span><span class="p">,</span> <span class="n">keepalive</span><span class="o">=</span><span class="n">tensor</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_symmetric_tensor_target</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">_buffer_from_tensor</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_detach_tensor</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span> <span class="n">Buffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Empty the symmetric tensor ``buf`` backs, if it was made to back one.</span>
+
+<span class="sd">    Called just before the storage is released, so that the tensor that named</span>
+<span class="sd">    the allocation cannot be read or written through afterwards: ``set_()``</span>
+<span class="sd">    repoints it at an empty storage, leaving a zero-element tensor with a null</span>
+<span class="sd">    ``data_ptr()``. ``no_grad`` is needed because the tensor is a view, and an</span>
+<span class="sd">    autograd-tracked one refuses to be repointed otherwise.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tensor</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">_tensor</span>
+    <span class="k">if</span> <span class="n">tensor</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">_torch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">with</span> <span class="n">_torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">tensor</span><span class="o">.</span><span class="n">set_</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="tensor">
+<a class="viewcode-back" href="../../ishmem4py_torch.html#ishmem4py.torch.tensor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tensor</span><span class="p">(</span>
+    <span class="n">size</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">requires_grad</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allocate a symmetric XPU tensor from the Intel SHMEM heap.</span>
+
+<span class="sd">    The symmetric-heap counterpart to :func:`~ishmem4py.buffer`, and collective</span>
+<span class="sd">    in exactly the same way: every PE must call it the same number of times, in</span>
+<span class="sd">    the same order, with the same shape and dtype. The result is an ordinary</span>
+<span class="sd">    ``torch.Tensor`` usable with torch operations, and also accepted directly</span>
+<span class="sd">    by :func:`~ishmem4py.put`, :func:`~ishmem4py.get`, and the collectives.</span>
+
+<span class="sd">    Storage is allocated on the device selected by :func:`~ishmem4py.init`.</span>
+<span class="sd">    Changing PyTorch&#39;s current device does not change the symmetric heap&#39;s</span>
+<span class="sd">    device, and this function preserves the caller&#39;s current device.</span>
+
+<span class="sd">    The tensor is a view over a symmetric :class:`~ishmem4py.Buffer`, which</span>
+<span class="sd">    :func:`buffer_of` will hand back. Release it with :func:`~ishmem4py.free`</span>
+<span class="sd">    before :func:`~ishmem4py.finalize`; freeing empties the tensor in place —</span>
+<span class="sd">    zero elements, null ``data_ptr()`` — so that it cannot be used against</span>
+<span class="sd">    released memory. Views the caller has taken of it are left dangling, and</span>
+<span class="sd">    must not be used after the free.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        size: Tensor shape, as an ``int`` or an iterable of ``int``.</span>
+<span class="sd">        dtype: Element type. Defaults to ``torch.get_default_dtype()``.</span>
+<span class="sd">        requires_grad: When ``True``, mark the resulting tensor as requiring</span>
+<span class="sd">            gradients. Requires a floating-point or complex dtype.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        torch.Tensor: A tensor whose storage lives in the symmetric heap.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is not initialized.</span>
+<span class="sd">        RuntimeError: If PyTorch is not installed.</span>
+<span class="sd">        TypeError: If ``size`` is not an int or iterable of ints.</span>
+<span class="sd">        ValueError: If a tensor dimension is negative, or ``requires_grad``</span>
+<span class="sd">            is requested for a dtype that cannot require gradients.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">           src = ishmem.tensor((4,), dtype=torch.float32)</span>
+<span class="sd">           src.fill_(7.0)</span>
+<span class="sd">           stream = torch.xpu.current_stream()</span>
+<span class="sd">           ishmem.put(dst, src, pe=peer, queue=stream)</span>
+<span class="sd">           ishmem.quiet(queue=stream)</span>
+<span class="sd">           stream.synchronize()</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">buffer</span> <span class="k">as</span> <span class="n">_buffer</span>
+
+    <span class="n">_require_initialized</span><span class="p">()</span>
+    <span class="n">_require_torch</span><span class="p">()</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="n">_normalize_shape</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">_torch</span><span class="o">.</span><span class="n">get_default_dtype</span><span class="p">()</span>
+    <span class="n">nbytes</span> <span class="o">=</span> <span class="n">_shape_nbytes</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">requires_grad</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">dtype</span><span class="o">.</span><span class="n">is_floating_point</span> <span class="ow">or</span> <span class="n">dtype</span><span class="o">.</span><span class="n">is_complex</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;requires_grad=True requires a floating-point or complex dtype&quot;</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">_torch</span><span class="o">.</span><span class="n">xpu</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="n">_selected_device_id</span><span class="p">()):</span>
+        <span class="n">buf</span> <span class="o">=</span> <span class="n">_buffer</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_tensor_from_buffer</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">buf</span><span class="o">.</span><span class="n">_tensor</span> <span class="o">=</span> <span class="n">result</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">_ishmem_buffer</span> <span class="o">=</span> <span class="n">buf</span>  <span class="c1"># type: ignore[attr-defined]</span>
+            <span class="k">if</span> <span class="n">requires_grad</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">buf</span><span class="o">.</span><span class="n">_release</span><span class="p">()</span>
+            <span class="k">raise</span>
+
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="buffer_of">
+<a class="viewcode-back" href="../../ishmem4py_torch.html#ishmem4py.torch.buffer_of">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">buffer_of</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Buffer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the symmetric :class:`~ishmem4py.Buffer` backing ``tensor``.</span>
+
+<span class="sd">    The inverse of :meth:`Buffer.as_tensor &lt;ishmem4py.Buffer.as_tensor&gt;`, and</span>
+<span class="sd">    the way to reach buffer operations — :meth:`~ishmem4py.Buffer.peer`,</span>
+<span class="sd">    :meth:`~ishmem4py.Buffer.view`, :meth:`~ishmem4py.Buffer.read` — from a</span>
+<span class="sd">    tensor. A tensor covering only part of an allocation resolves to a</span>
+<span class="sd">    :attr:`~ishmem4py.BufferKind.LOCAL` view of the right span, so slices work.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tensor: A symmetric tensor, or a view of one.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Buffer: The buffer covering exactly this tensor&#39;s storage.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If ``tensor`` is not backed by live symmetric memory.</span>
+<span class="sd">        TypeError: If ``tensor`` is not a ``torch.Tensor``.</span>
+<span class="sd">        ValueError: If ``tensor`` is not contiguous, and so does not name a</span>
+<span class="sd">            single span of symmetric memory.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">           window = ishmem.buffer_of(t).peer(pe=1)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_require_torch</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;expected a torch.Tensor&quot;</span><span class="p">)</span>
+    <span class="n">buf</span> <span class="o">=</span> <span class="n">_buffer_from_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">buf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IshmemStateError</span><span class="p">(</span><span class="s2">&quot;tensor is not backed by ishmem4py symmetric memory&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">buf</span></div>
+
+
+
+<div class="viewcode-block" id="tensor_base">
+<a class="viewcode-back" href="../../ishmem4py_torch.html#ishmem4py.torch.tensor_base">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tensor_base</span><span class="p">(</span><span class="n">tensor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the base symmetric allocation backing ``tensor``.</span>
+
+<span class="sd">    Views and slices of a symmetric tensor share its allocation. This resolves</span>
+<span class="sd">    such a tensor back to the tensor :func:`tensor` returned.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tensor: Any ``torch.Tensor``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        torch.Tensor: The base symmetric allocation, or ``tensor`` itself if it</span>
+<span class="sd">        is not backed by symmetric memory.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: If ``tensor`` is not a ``torch.Tensor``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">_torch</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">_torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;expected a torch.Tensor&quot;</span><span class="p">)</span>
+    <span class="n">buf</span> <span class="o">=</span> <span class="n">_buffer_from_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">buf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">tensor</span>
+    <span class="n">canonical</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">base</span><span class="o">.</span><span class="n">_tensor</span>
+    <span class="k">return</span> <span class="n">tensor</span> <span class="k">if</span> <span class="n">canonical</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">canonical</span></div>
+
+
+
+<div class="viewcode-block" id="is_symmetric_tensor">
+<a class="viewcode-back" href="../../ishmem4py_torch.html#ishmem4py.torch.is_symmetric_tensor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_symmetric_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``True`` when ``tensor`` references live symmetric memory.</span>
+
+<span class="sd">    Useful for routing a tensor to symmetric or ordinary handling without</span>
+<span class="sd">    tracking its origin. Never raises: anything that is not a symmetric tensor,</span>
+<span class="sd">    including non-tensors, simply reports ``False``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tensor: Object to test.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: ``True`` if ``tensor`` is backed by a live symmetric allocation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">buf</span> <span class="o">=</span> <span class="n">_buffer_from_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">buf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">buf</span><span class="o">.</span><span class="n">freed</span></div>
+
+
+
+<div class="viewcode-block" id="free_tensor">
+<a class="viewcode-back" href="../../ishmem4py_torch.html#ishmem4py.torch.free_tensor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">free_tensor</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Alias for :func:`~ishmem4py.free`, kept for symmetry with :func:`tensor`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tensor: A symmetric tensor, or a view of one.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is not initialized, if ``tensor`` is</span>
+<span class="sd">            not backed by symmetric memory, or if it has already been freed.</span>
+<span class="sd">        TypeError: If ``tensor`` is not a ``torch.Tensor``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">free</span>
+
+    <span class="n">free</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

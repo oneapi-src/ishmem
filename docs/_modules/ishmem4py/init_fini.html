@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ishmem4py.init_fini &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=2572fa48"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ishmem4py/init_fini';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/_modules/ishmem4py/init_fini.html" />
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="../../_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ishmem4py.init_fini</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (C) 2026 Intel Corporation</span>
+<span class="c1"># SPDX-License-Identifier: BSD-3-Clause</span>
+
+<span class="sd">&quot;&quot;&quot;Initialization, finalization, and runtime queries.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">InitStatus</span><span class="p">,</span>
+    <span class="n">Version</span><span class="p">,</span>
+    <span class="n">_check_can_finalize</span><span class="p">,</span>
+    <span class="n">_check_can_init</span><span class="p">,</span>
+    <span class="n">_get_init_status</span><span class="p">,</span>
+    <span class="n">_require_initialized</span><span class="p">,</span>
+    <span class="n">_set_finalized</span><span class="p">,</span>
+    <span class="n">_set_initialized</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">RUNTIME</span>
+
+<span class="n">_INFO_NAME_BYTES</span> <span class="o">=</span> <span class="mi">256</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;InitStatus&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Version&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;finalize&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;get_version&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;info_get_name&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;init&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;init_status&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;my_pe&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;n_pes&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="init">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.init">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">launcher</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;auto&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Initialize Intel SHMEM for the current process.</span>
+
+<span class="sd">    Must be called by every PE before any other routine that touches the</span>
+<span class="sd">    runtime, and may be called only once per process. The launcher and the</span>
+<span class="sd">    ``ISHMEM_RUNTIME`` environment variable determine which runtime (MPI,</span>
+<span class="sd">    OpenSHMEM, or PMI) Intel SHMEM bootstraps against.</span>
+
+<span class="sd">    Each PE binds one device for the lifetime of Intel SHMEM. All symmetric</span>
+<span class="sd">    buffers and tensors are allocated on that device, regardless of subsequent</span>
+<span class="sd">    changes to PyTorch&#39;s current device.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        device_id: Visible XPU device to bind this PE to. Accepts an integer</span>
+<span class="sd">            device ordinal, an XPU device string such as ``&quot;xpu&quot;`` or</span>
+<span class="sd">            ``&quot;xpu:3&quot;``, or a ``torch.device`` of type ``xpu``. When given,</span>
+<span class="sd">            Intel SHMEM selects that device through ``ishmemx_init_attr``. The</span>
+<span class="sd">            default ``None`` selects ``LOCAL_RANK`` under torchrun, and otherwise</span>
+<span class="sd">            selects the first visible device. Native launchers should mask</span>
+<span class="sd">            devices per PE or pass an explicit ordinal. The native sentinel</span>
+<span class="sd">            ``-1`` also selects the first visible device.</span>
+<span class="sd">        launcher: ``&quot;auto&quot;`` detects torchrun via ``TORCHELASTIC_RUN_ID``.</span>
+<span class="sd">            ``&quot;torchrun&quot;`` explicitly uses its ``RANK``, ``WORLD_SIZE``, and</span>
+<span class="sd">            ``LOCAL_RANK`` environment variables for UID-based initialization.</span>
+<span class="sd">            ``&quot;native&quot;`` keeps the normal MPI/OpenSHMEM launcher initialization.</span>
+<span class="sd">            Under torchrun, this also sets PyTorch&#39;s current XPU to ``device_id``</span>
+<span class="sd">            (or ``LOCAL_RANK``). No torch.distributed process group is created.</span>
+
+<span class="sd">    Torchrun requires a UID-capable Intel SHMEM build. The OpenSHMEM backend</span>
+<span class="sd">    starts an embedded PMI server; Intel® MPI Library uses MPCP (MPI &gt;=2021.18). Both</span>
+<span class="sd">    use a separate bootstrap port, default 35555, on ``MASTER_ADDR``. Override</span>
+<span class="sd">    it with ``I_SHMEM_PMI_SERVER_PORT`` or ``I_MPI_MPCP_SERVER_PORT`` respectively;</span>
+<span class="sd">    it must differ from torchrun&#39;s ``MASTER_PORT`` and other jobs&#39; ports.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is already initialized, or was</span>
+<span class="sd">            finalized earlier in this process.</span>
+<span class="sd">        TypeError: If ``device_id`` is not an int, XPU device string,</span>
+<span class="sd">            ``torch.device``, or ``None``.</span>
+<span class="sd">        ValueError: If ``device_id`` names a negative ordinal or a non-XPU</span>
+<span class="sd">            device.</span>
+<span class="sd">        RuntimeError: If resolving the current XPU device requires PyTorch and</span>
+<span class="sd">            it is not installed.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">           local_rank = int(os.environ[&quot;MPI_LOCALRANKID&quot;])</span>
+<span class="sd">           ishmem.init(device_id=local_rank)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_check_can_init</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">launcher</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">,</span> <span class="s2">&quot;torchrun&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;launcher must be &#39;auto&#39;, &#39;native&#39;, or &#39;torchrun&#39;&quot;</span><span class="p">)</span>
+    <span class="n">normalized_device_id</span> <span class="o">=</span> <span class="n">_normalize_device_id</span><span class="p">(</span><span class="n">device_id</span><span class="p">)</span>
+    <span class="n">use_torchrun</span> <span class="o">=</span> <span class="n">launcher</span> <span class="o">==</span> <span class="s2">&quot;torchrun&quot;</span> <span class="ow">or</span> <span class="p">(</span>
+        <span class="n">launcher</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span> <span class="ow">and</span> <span class="s2">&quot;TORCHELASTIC_RUN_ID&quot;</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">use_torchrun</span><span class="p">:</span>
+        <span class="n">rank</span><span class="p">,</span> <span class="n">world_size</span><span class="p">,</span> <span class="n">local_rank</span> <span class="o">=</span> <span class="n">_torchrun_ranks</span><span class="p">()</span>
+        <span class="n">runtime</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ISHMEM_RUNTIME&quot;</span><span class="p">,</span> <span class="s2">&quot;OPENSHMEM&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">runtime</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;MPI&quot;</span><span class="p">,</span> <span class="s2">&quot;OPENSHMEM&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;torchrun requires ISHMEM_RUNTIME=mpi or openshmem&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;MASTER_ADDR&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;torchrun initialization requires MASTER_ADDR&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">normalized_device_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">normalized_device_id</span> <span class="o">=</span> <span class="n">local_rank</span>
+        <span class="n">torch</span> <span class="o">=</span> <span class="n">_import_torch</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">torch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;torchrun initialization requires PyTorch with XPU support&quot;</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">xpu</span><span class="o">.</span><span class="n">device_count</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">normalized_device_id</span> <span class="o">&lt;</span> <span class="n">count</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;XPU device </span><span class="si">{</span><span class="n">normalized_device_id</span><span class="si">}</span><span class="s2"> is out of range for </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> visible devices. &quot;</span>
+                <span class="s2">&quot;Launch at most one worker per visible XPU, or pass an explicit device_id &quot;</span>
+                <span class="s2">&quot;when devices are masked per worker.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">xpu</span><span class="o">.</span><span class="n">set_device</span><span class="p">(</span><span class="n">normalized_device_id</span><span class="p">)</span>
+        <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_init_from_launcher</span><span class="p">(</span><span class="n">normalized_device_id</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">world_size</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">normalized_device_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_init</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_init_with_device</span><span class="p">(</span><span class="n">normalized_device_id</span><span class="p">)</span>
+    <span class="c1"># Native initialization resolves both None and -1 to the first visible</span>
+    <span class="c1"># device. Record that choice once; PyTorch&#39;s current device can change.</span>
+    <span class="n">selected_device_id</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">normalized_device_id</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">else</span> <span class="n">normalized_device_id</span>
+    <span class="n">_set_initialized</span><span class="p">(</span><span class="n">selected_device_id</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_torchrun_ranks</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;RANK&quot;</span><span class="p">,</span> <span class="s2">&quot;WORLD_SIZE&quot;</span><span class="p">,</span> <span class="s2">&quot;LOCAL_RANK&quot;</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">name</span><span class="p">]))</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;torchrun initialization requires an integer </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">rank</span><span class="p">,</span> <span class="n">world_size</span><span class="p">,</span> <span class="n">local_rank</span> <span class="o">=</span> <span class="n">values</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">rank</span> <span class="o">&lt;</span> <span class="n">world_size</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;torchrun requires 0 &lt;= RANK &lt; WORLD_SIZE &lt;= 2147483647&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">local_rank</span> <span class="o">&lt;</span> <span class="n">world_size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;torchrun requires 0 &lt;= LOCAL_RANK &lt; WORLD_SIZE&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rank</span><span class="p">,</span> <span class="n">world_size</span><span class="p">,</span> <span class="n">local_rank</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_device_id</span><span class="p">(</span><span class="n">device_id</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">device_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_id</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;device_id must be an int, an XPU device string, a torch.device, or None&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_id</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">device_id</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;device_id must be &gt;= -1&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">device_id</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">device_id</span> <span class="o">==</span> <span class="s2">&quot;xpu&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_current_torch_xpu_device</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">device_id</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;xpu:&quot;</span><span class="p">):</span>
+            <span class="n">index_str</span> <span class="o">=</span> <span class="n">device_id</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">index_str</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;device string &#39;xpu:&#39; is missing a device index&quot;</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">index_str</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;invalid XPU device string: </span><span class="si">{</span><span class="n">device_id</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;device_id must be &gt;= -1&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">index</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;unsupported device string for ishmem.init: </span><span class="si">{</span><span class="n">device_id</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">torch</span> <span class="o">=</span> <span class="n">_import_torch</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">torch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_id</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">device_id</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="s2">&quot;xpu&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;unsupported torch.device for ishmem.init: </span><span class="si">{</span><span class="n">device_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">device_id</span><span class="o">.</span><span class="n">index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_current_torch_xpu_device</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">device_id</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;device_id must be &gt;= -1&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">device_id</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;device_id must be an int, an XPU device string, a torch.device, or None&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_import_torch</span><span class="p">():</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">torch</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_current_torch_xpu_device</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">torch</span> <span class="o">=</span> <span class="n">_import_torch</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">torch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;normalizing an XPU device requires PyTorch to be installed&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">xpu</span><span class="o">.</span><span class="n">current_device</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="finalize">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.finalize">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finalize Intel SHMEM for the current process.</span>
+
+<span class="sd">    Collective across all PEs. Every symmetric allocation must be released</span>
+<span class="sd">    first, with :func:`~ishmem4py.free` or</span>
+<span class="sd">    :func:`~ishmem4py.torch.free_tensor`; leaked allocations are reported rather than</span>
+<span class="sd">    silently reclaimed. Intel SHMEM cannot be reinitialized afterwards.</span>
+
+<span class="sd">    Released queues are drained before native finalization. If an unobserved</span>
+<span class="sd">    queue error is raised, Intel SHMEM remains initialized; handle the error</span>
+<span class="sd">    and retry finalization. Synchronize queues before freeing their buffers.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is not initialized, or symmetric</span>
+<span class="sd">            allocations are still live.</span>
+<span class="sd">        IshmemError: If a released queue reports an unobserved native failure.</span>
+<span class="sd">        MemoryError: If draining a released queue reports a host allocation failure.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_check_can_finalize</span><span class="p">()</span>
+    <span class="n">RUNTIME</span><span class="o">.</span><span class="n">drain_released_queues</span><span class="p">()</span>
+    <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_finalize</span><span class="p">()</span>
+    <span class="n">_set_finalized</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="init_status">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.init_status">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">init_status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">InitStatus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the process-local initialization state.</span>
+
+<span class="sd">    Safe to call at any time, including before :func:`init` and after</span>
+<span class="sd">    :func:`finalize`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        InitStatus: The current state of this process.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_get_init_status</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="my_pe">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.my_pe">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">my_pe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the calling PE&#39;s global rank.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        int: This PE&#39;s rank in :data:`~ishmem4py.TEAM_WORLD`, in</span>
+<span class="sd">        ``[0, n_pes())``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is not initialized.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_require_initialized</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_my_pe</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="n_pes">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.n_pes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">n_pes</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the number of PEs in :data:`~ishmem4py.TEAM_WORLD`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        int: The total number of PEs in the job.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is not initialized.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_require_initialized</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_n_pes</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="info_get_name">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.info_get_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">info_get_name</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the runtime vendor name.</span>
+
+<span class="sd">    Queries the loaded library directly. Use</span>
+<span class="sd">    :attr:`Version.vendor_name &lt;ishmem4py.Version.vendor_name&gt;` from</span>
+<span class="sd">    :func:`get_version` instead if you need the vendor name before</span>
+<span class="sd">    :func:`init`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: The vendor string, for example ``&quot;Intel(R) SHMEM&quot;``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        IshmemStateError: If Intel SHMEM is not initialized.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_require_initialized</span><span class="p">()</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">create_string_buffer</span><span class="p">(</span><span class="n">_INFO_NAME_BYTES</span><span class="p">)</span>
+    <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_info_get_name</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_version">
+<a class="viewcode-back" href="../../ishmem4py_setup.html#ishmem4py.get_version">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Version</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return Intel SHMEM library version metadata.</span>
+
+<span class="sd">    The metadata comes from the native version shim, which is compiled against</span>
+<span class="sd">    the same headers as the library it ships with. Nothing here enters the</span>
+<span class="sd">    Intel SHMEM library itself, so this routine may be called before</span>
+<span class="sd">    :func:`init`. For the ``ishmem4py`` package&#39;s own version, read</span>
+<span class="sd">    ``ishmem4py.__version__``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Version: The Intel SHMEM library version and vendor name.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        RuntimeError: If the native version shim (``_ishmem4py_version.so``)</span>
+<span class="sd">            could not be located. Build Intel SHMEM with</span>
+<span class="sd">            ``-DBUILD_PYTHON_BINDINGS=ON``, install the generated package, or</span>
+<span class="sd">            set ``ISHMEM4PY_VERSION_LIBRARY``.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">           version = ishmem.get_version()</span>
+<span class="sd">           print(f&quot;Intel SHMEM {version.libishmem_version}&quot;)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">lib_major</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">()</span>
+    <span class="n">lib_minor</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">()</span>
+    <span class="n">lib_patch</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">()</span>
+    <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_vendor_get_version</span><span class="p">(</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">byref</span><span class="p">(</span><span class="n">lib_major</span><span class="p">),</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">byref</span><span class="p">(</span><span class="n">lib_minor</span><span class="p">),</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">byref</span><span class="p">(</span><span class="n">lib_patch</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">create_string_buffer</span><span class="p">(</span><span class="n">_INFO_NAME_BYTES</span><span class="p">)</span>
+    <span class="n">RUNTIME</span><span class="o">.</span><span class="n">ishmem4py_vendor_get_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">_INFO_NAME_BYTES</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">Version</span><span class="p">(</span>
+        <span class="n">libishmem_version</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lib_major</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">lib_minor</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">lib_patch</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">vendor_name</span><span class="o">=</span><span class="n">name</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

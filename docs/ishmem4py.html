@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Overview and Contents &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=2572fa48"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ishmem4py';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/ishmem4py.html" />
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Building and Installing (ishmem4py)" href="ishmem4py_building.html" />
+    <link rel="prev" title="Compiling and Running Programs" href="compiling_and_running_programs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/ishmem4py.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Overview and Contents</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-install-and-test">Build, Install, and Test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-example">Basic Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rma-example">RMA Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-model">Memory Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#queue-based-rma">Queue-Based RMA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collectives-and-teams">Collectives and Teams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="overview-and-contents">
+<span id="ishmem4py"></span><h1>Overview and Contents<a class="headerlink" href="#overview-and-contents" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> provides a Python interface for Intel(R) SHMEM.  Currently,
+<code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> supports only host-initiated operations.</p>
+<p>Import styles:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ishmem4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ishmem</span>
+<span class="c1"># or</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ishmem4py.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ishmem</span>
+</pre></div>
+</div>
+<section id="api-reference">
+<h2>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h2>
+<p>The full reference — signatures, parameter types, return values, and the
+exceptions each routine raises — is split by topic, mirroring the Intel® SHMEM
+API chapters:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_setup.html#ishmem4py-setup"><span class="std std-ref">Library Setup, Exit, and Query (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>, <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a>,
+<a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init_status" title="ishmem4py.init_status"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_status()</span></code></a>, <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.my_pe" title="ishmem4py.my_pe"><code class="xref py py-func docutils literal notranslate"><span class="pre">my_pe()</span></code></a>, <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.n_pes" title="ishmem4py.n_pes"><code class="xref py py-func docutils literal notranslate"><span class="pre">n_pes()</span></code></a>,
+<a class="reference internal" href="ishmem4py_setup.html#ishmem4py.get_version" title="ishmem4py.get_version"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_version()</span></code></a>, <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.info_get_name" title="ishmem4py.info_get_name"><code class="xref py py-func docutils literal notranslate"><span class="pre">info_get_name()</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_memory.html#ishmem4py-memory"><span class="std std-ref">Memory Management (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a>, <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a>,
+<a class="reference internal" href="ishmem4py_memory.html#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>, <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a>, <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.BufferKind" title="ishmem4py.BufferKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">BufferKind</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_rma.html#ishmem4py-rma"><span class="std std-ref">Remote Memory Access (RMA) (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.put" title="ishmem4py.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>, <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.get" title="ishmem4py.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a>, <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.putmem" title="ishmem4py.putmem"><code class="xref py py-func docutils literal notranslate"><span class="pre">putmem()</span></code></a>,
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.getmem" title="ishmem4py.getmem"><code class="xref py py-func docutils literal notranslate"><span class="pre">getmem()</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_collectives.html#ishmem4py-collectives"><span class="std std-ref">Collectives (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.barrier_all" title="ishmem4py.barrier_all"><code class="xref py py-func docutils literal notranslate"><span class="pre">barrier_all()</span></code></a>, <a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.broadcast" title="ishmem4py.broadcast"><code class="xref py py-func docutils literal notranslate"><span class="pre">broadcast()</span></code></a>,
+<a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.collect" title="ishmem4py.collect"><code class="xref py py-func docutils literal notranslate"><span class="pre">collect()</span></code></a>, <a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.fcollect" title="ishmem4py.fcollect"><code class="xref py py-func docutils literal notranslate"><span class="pre">fcollect()</span></code></a>, <a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.alltoall" title="ishmem4py.alltoall"><code class="xref py py-func docutils literal notranslate"><span class="pre">alltoall()</span></code></a>,
+<a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.reduce" title="ishmem4py.reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">reduce()</span></code></a>, <a class="reference internal" href="ishmem4py_collectives.html#ishmem4py.reducescatter" title="ishmem4py.reducescatter"><code class="xref py py-func docutils literal notranslate"><span class="pre">reducescatter()</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_teams.html#ishmem4py-teams"><span class="std std-ref">Teams (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.TEAM_WORLD" title="ishmem4py.TEAM_WORLD"><code class="xref py py-data docutils literal notranslate"><span class="pre">TEAM_WORLD</span></code></a>, <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.team_my_pe" title="ishmem4py.team_my_pe"><code class="xref py py-func docutils literal notranslate"><span class="pre">team_my_pe()</span></code></a>,
+<a class="reference internal" href="ishmem4py_teams.html#ishmem4py.team_n_pes" title="ishmem4py.team_n_pes"><code class="xref py py-func docutils literal notranslate"><span class="pre">team_n_pes()</span></code></a>, <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.team_translate_pe" title="ishmem4py.team_translate_pe"><code class="xref py py-func docutils literal notranslate"><span class="pre">team_translate_pe()</span></code></a>, <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.team_sync" title="ishmem4py.team_sync"><code class="xref py py-func docutils literal notranslate"><span class="pre">team_sync()</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_memory_ordering.html#ishmem4py-memory-ordering"><span class="std std-ref">Memory Ordering (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_memory_ordering.html#ishmem4py.fence" title="ishmem4py.fence"><code class="xref py py-func docutils literal notranslate"><span class="pre">fence()</span></code></a>, <a class="reference internal" href="ishmem4py_memory_ordering.html#ishmem4py.quiet" title="ishmem4py.quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">quiet()</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_torch.html#ishmem4py-torch"><span class="std std-ref">Torch/XPU Interoperability (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_torch.html#ishmem4py.torch.tensor" title="ishmem4py.torch.tensor"><code class="xref py py-func docutils literal notranslate"><span class="pre">tensor()</span></code></a>,
+<a class="reference internal" href="ishmem4py_torch.html#ishmem4py.torch.buffer_of" title="ishmem4py.torch.buffer_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer_of()</span></code></a></p></li>
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py-types"><span class="std std-ref">Types and Exceptions (ishmem4py)</span></a> — <a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemError" title="ishmem4py.IshmemError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IshmemError</span></code></a>, <a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IshmemStateError</span></code></a></p></li>
+</ul>
+</section>
+<section id="build-install-and-test">
+<h2>Build, Install, and Test<a class="headerlink" href="#build-install-and-test" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_building.html#ishmem4py-building"><span class="std std-ref">Building and Installing (ishmem4py)</span></a> — <code class="docutils literal notranslate"><span class="pre">BUILD_PYTHON_BINDINGS</span></code> and the other CMake
+variables, <code class="docutils literal notranslate"><span class="pre">pip</span></code> installation from the build tree, editable installs</p></li>
+<li><p><a class="reference internal" href="ishmem4py_testing.html#ishmem4py-testing"><span class="std std-ref">Testing (ishmem4py)</span></a> — which tests get registered, the source-tree test
+environment, and running the suite</p></li>
+</ul>
+</section>
+<section id="basic-example">
+<h2>Basic Example<a class="headerlink" href="#basic-example" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Copyright (C) 2026 Intel Corporation</span>
+<span class="c1"># SPDX-License-Identifier: BSD-3-Clause</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ishmem4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ishmem</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">version</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">get_version</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;PE </span><span class="si">{</span><span class="n">ishmem</span><span class="o">.</span><span class="n">my_pe</span><span class="p">()</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">ishmem</span><span class="o">.</span><span class="n">n_pes</span><span class="p">()</span><span class="si">}</span><span class="s2"> using Intel SHMEM </span><span class="si">{</span><span class="n">version</span><span class="o">.</span><span class="n">libishmem_version</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">ishmem</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="rma-example">
+<h2>RMA Example<a class="headerlink" href="#rma-example" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Copyright (C) 2026 Intel Corporation</span>
+<span class="c1"># SPDX-License-Identifier: BSD-3-Clause</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ishmem4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ishmem</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">my_pe</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">my_pe</span><span class="p">()</span>
+        <span class="n">npes</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">n_pes</span><span class="p">()</span>
+        <span class="n">next_pe</span> <span class="o">=</span> <span class="p">(</span><span class="n">my_pe</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">npes</span>
+        <span class="n">prev_pe</span> <span class="o">=</span> <span class="p">(</span><span class="n">my_pe</span> <span class="o">+</span> <span class="n">npes</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">npes</span>
+
+        <span class="n">src</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">dst</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">src</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;=i&quot;</span><span class="p">,</span> <span class="n">my_pe</span><span class="p">))</span>
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">barrier_all</span><span class="p">()</span>
+
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">pe</span><span class="o">=</span><span class="n">next_pe</span><span class="p">)</span>
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">barrier_all</span><span class="p">()</span>
+
+            <span class="n">received</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;=i&quot;</span><span class="p">,</span> <span class="n">dst</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+
+            <span class="n">fetched</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fetched</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">next_pe</span><span class="p">)</span>
+            <span class="n">fetched_value</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;=i&quot;</span><span class="p">,</span> <span class="n">fetched</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">assert</span> <span class="n">received</span> <span class="o">==</span> <span class="n">prev_pe</span><span class="p">,</span> <span class="p">(</span><span class="n">my_pe</span><span class="p">,</span> <span class="n">received</span><span class="p">,</span> <span class="n">prev_pe</span><span class="p">)</span>
+            <span class="k">assert</span> <span class="n">fetched_value</span> <span class="o">==</span> <span class="n">next_pe</span><span class="p">,</span> <span class="p">(</span><span class="n">my_pe</span><span class="p">,</span> <span class="n">fetched_value</span><span class="p">,</span> <span class="n">next_pe</span><span class="p">)</span>
+
+            <span class="nb">print</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;PE </span><span class="si">{</span><span class="n">my_pe</span><span class="si">}</span><span class="s2">: dst after put=</span><span class="si">{</span><span class="n">received</span><span class="si">}</span><span class="s2"> (expected </span><span class="si">{</span><span class="n">prev_pe</span><span class="si">}</span><span class="s2">), &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;get from PE </span><span class="si">{</span><span class="n">next_pe</span><span class="si">}</span><span class="s2"> returned </span><span class="si">{</span><span class="n">fetched_value</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">barrier_all</span><span class="p">()</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span>
+            <span class="n">ishmem</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">ishmem</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="memory-model">
+<h2>Memory Model<a class="headerlink" href="#memory-model" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> keeps symmetric allocations as explicit <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> objects instead of
+exposing the symmetric heap as a general Python buffer.
+That is deliberate:</p>
+<ul class="simple">
+<li><p>Intel® SHMEM symmetric memory may not be directly host-accessible in every runtime mode.</p></li>
+<li><p>Explicit <code class="docutils literal notranslate"><span class="pre">put</span></code> and <code class="docutils literal notranslate"><span class="pre">get</span></code> calls are the portable host-side mechanism.</p></li>
+<li><p>Python can still use ordinary local buffers such as <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, <code class="docutils literal notranslate"><span class="pre">bytearray</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">memoryview</span></code> as the source or destination for host-initiated RMA.</p></li>
+</ul>
+<p>A <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> can be sliced into views, asked for a directly addressable window onto a
+peer, used as a context manager, and exported to any DLPack consumer.
+See <a class="reference internal" href="ishmem4py_memory.html#ishmem4py-memory"><span class="std std-ref">Memory Management (ishmem4py)</span></a> for what each kind of buffer owns.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ishmem</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">buf</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+    <span class="n">buf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;abcd&quot;</span><span class="p">)</span>
+
+    <span class="n">host</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="n">buf</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">ishmem</span><span class="o">.</span><span class="n">my_pe</span><span class="p">())</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>When multiple XPU devices are visible to a process, pass <code class="docutils literal notranslate"><span class="pre">device_id=...</span></code> to
+<code class="docutils literal notranslate"><span class="pre">ishmem.init(...)</span></code> to select the visible device ordinal for Intel® SHMEM.
+<code class="docutils literal notranslate"><span class="pre">device_id</span></code> may be an integer visible-device ordinal, a string like
+<code class="docutils literal notranslate"><span class="pre">&quot;xpu:3&quot;</span></code>, or a <code class="docutils literal notranslate"><span class="pre">torch.device(&quot;xpu&quot;,</span> <span class="pre">3)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">local_rank</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;MPI_LOCALRANKID&quot;</span><span class="p">])</span>
+<span class="n">ishmem</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">device_id</span><span class="o">=</span><span class="n">local_rank</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Device selection applies to the lifetime of Intel® SHMEM in that PE. All
+<code class="docutils literal notranslate"><span class="pre">ishmem.buffer(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">ishmem.tensor(...)</span></code> allocations use that device;
+neither accepts an allocation-time device argument. Changing PyTorch’s current
+device does not change the symmetric heap’s device.</p>
+<p>Torch/XPU interop is available whenever PyTorch with XPU support is installed.
+Those helpers allocate symmetric memory directly as <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code> objects backed by the
+Intel® SHMEM heap, which is useful for host-driven one-sided XPU workflows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ishmem4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ishmem</span>
+
+<span class="n">ishmem</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">tensor</span><span class="p">((</span><span class="mi">4</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">dst</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">tensor</span><span class="p">((</span><span class="mi">4</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+    <span class="n">src</span><span class="o">.</span><span class="n">fill_</span><span class="p">(</span><span class="mf">7.0</span><span class="p">)</span>
+    <span class="n">stream</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">xpu</span><span class="o">.</span><span class="n">current_stream</span><span class="p">()</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">ishmem</span><span class="o">.</span><span class="n">my_pe</span><span class="p">(),</span> <span class="n">queue</span><span class="o">=</span><span class="n">stream</span><span class="p">)</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">quiet</span><span class="p">(</span><span class="n">queue</span><span class="o">=</span><span class="n">stream</span><span class="p">)</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+    <span class="n">ishmem</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>A symmetric tensor is a view over an ordinary symmetric <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a>, so the two are
+interchangeable as operands and <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> accepts either.
+<code class="docutils literal notranslate"><span class="pre">ishmem.buffer_of(t)</span></code> returns the <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> behind a tensor or a slice of one, and
+<a class="reference internal" href="ishmem4py_memory.html#ishmem4py.Buffer.as_tensor" title="ishmem4py.Buffer.as_tensor"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.as_tensor()</span></code></a> goes the other way; neither copies.</p>
+<p>The top-level module exposes <code class="docutils literal notranslate"><span class="pre">tensor</span></code>, <code class="docutils literal notranslate"><span class="pre">buffer_of</span></code>, <code class="docutils literal notranslate"><span class="pre">free_tensor</span></code>, <code class="docutils literal notranslate"><span class="pre">tensor_base</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">is_symmetric_tensor</span></code> lazily so that plain <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">ishmem4py</span></code> does not require importing
+PyTorch up front.</p>
+</section>
+<section id="queue-based-rma">
+<h2>Queue-Based RMA<a class="headerlink" href="#queue-based-rma" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ishmem4py.put</span></code> and <code class="docutils literal notranslate"><span class="pre">ishmem4py.get</span></code> accept an optional <code class="docutils literal notranslate"><span class="pre">queue=...</span></code> argument for
+host-initiated queue-based Intel® SHMEM operations.
+This is intended for XPU workflows that pass a <code class="docutils literal notranslate"><span class="pre">torch.xpu.Stream</span></code> or a raw SYCL queue handle.</p>
+<p>Normal host APIs are loaded directly from Intel® SHMEM’s native <code class="docutils literal notranslate"><span class="pre">libishmem_host.so</span></code>.
+Queue-based RMA is one of two exceptions: it is routed through <code class="docutils literal notranslate"><span class="pre">_ishmem4py_queue.so</span></code>, a small
+C ABI bridge for the C++ <code class="docutils literal notranslate"><span class="pre">sycl::queue</span></code> entry points.
+The other is <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.get_version" title="ishmem4py.get_version"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_version()</span></code></a>, which reads the Intel® SHMEM version macros through
+<code class="docutils literal notranslate"><span class="pre">_ishmem4py_version.so</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ishmem.quiet(queue=stream)</span></code> calls native <code class="docutils literal notranslate"><span class="pre">ishmemx_quiet_on_queue</span></code>
+and returns without waiting. Later work on the same in-order stream follows queued quiet.
+Call <code class="docutils literal notranslate"><span class="pre">stream.synchronize()</span></code> afterward when completion is needed on the host.
+For an <code class="docutils literal notranslate"><span class="pre">ishmem4py.Queue</span></code>, use <code class="docutils literal notranslate"><span class="pre">queue.wait()</span></code> instead.
+Without a queue, <code class="docutils literal notranslate"><span class="pre">ishmem.quiet()</span></code> calls native host quiet immediately and blocks for
+completion; it does not wait for unfinished queue submissions.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stream</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">xpu</span><span class="o">.</span><span class="n">Stream</span><span class="p">()</span>
+<span class="n">ishmem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="n">peer</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">stream</span><span class="p">)</span>
+<span class="n">ishmem</span><span class="o">.</span><span class="n">quiet</span><span class="p">(</span><span class="n">queue</span><span class="o">=</span><span class="n">stream</span><span class="p">)</span>
+<span class="n">stream</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="collectives-and-teams">
+<h2>Collectives and Teams<a class="headerlink" href="#collectives-and-teams" title="Link to this heading">#</a></h2>
+<p>World-team collectives are available directly from Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reduce_src</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">reduce_dst</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">reduce_src</span><span class="o">.</span><span class="n">write</span><span class="p">((</span><span class="n">ishmem</span><span class="o">.</span><span class="n">my_pe</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;little&quot;</span><span class="p">,</span> <span class="n">signed</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">ishmem</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="n">reduce_dst</span><span class="p">,</span> <span class="n">reduce_src</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">reducescatter</span></code> is also available.
+Intel® SHMEM does not currently expose a host-side primitive for it, so <code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> implements
+that operation as a small software fallback on top of <code class="docutils literal notranslate"><span class="pre">reduce</span></code>.</p>
+<p>The binding also exposes team objects and team query or synchronization routines.
+Those APIs use Intel® SHMEM handles.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
+<p>Intel® SHMEM’s Python bindings currently only support host-initiated operations.
+The Python layer may also have slightly more overhead than the original C++ API.
+Not all Intel® SHMEM API functions are currently implemented.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="compiling_and_running_programs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Compiling and Running Programs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ishmem4py_building.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Building and Installing (ishmem4py)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-install-and-test">Build, Install, and Test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-example">Basic Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rma-example">RMA Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-model">Memory Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#queue-based-rma">Queue-Based RMA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collectives-and-teams">Collectives and Teams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

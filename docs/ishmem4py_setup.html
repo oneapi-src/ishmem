@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Library Setup, Exit, and Query (ishmem4py) &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=2572fa48"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ishmem4py_setup';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/ishmem4py_setup.html" />
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Memory Management (ishmem4py)" href="ishmem4py_memory.html" />
+    <link rel="prev" title="Testing (ishmem4py)" href="ishmem4py_testing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/ishmem4py_setup.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Library Setup, Exit, and Query (ishmem4py)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routines">Routines</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.init"><code class="docutils literal notranslate"><span class="pre">init()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.finalize"><code class="docutils literal notranslate"><span class="pre">finalize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.init_status"><code class="docutils literal notranslate"><span class="pre">init_status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.my_pe"><code class="docutils literal notranslate"><span class="pre">my_pe()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.n_pes"><code class="docutils literal notranslate"><span class="pre">n_pes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.get_version"><code class="docutils literal notranslate"><span class="pre">get_version()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.info_get_name"><code class="docutils literal notranslate"><span class="pre">info_get_name()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus"><code class="docutils literal notranslate"><span class="pre">InitStatus</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus.UNINITIALIZED"><code class="docutils literal notranslate"><span class="pre">InitStatus.UNINITIALIZED</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus.INITIALIZED"><code class="docutils literal notranslate"><span class="pre">InitStatus.INITIALIZED</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus.FINALIZED"><code class="docutils literal notranslate"><span class="pre">InitStatus.FINALIZED</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Version"><code class="docutils literal notranslate"><span class="pre">Version</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Version.libishmem_version"><code class="docutils literal notranslate"><span class="pre">Version.libishmem_version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Version.vendor_name"><code class="docutils literal notranslate"><span class="pre">Version.vendor_name</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="library-setup-exit-and-query-ishmem4py">
+<span id="ishmem4py-setup"></span><h1>Library Setup, Exit, and Query (ishmem4py)<a class="headerlink" href="#library-setup-exit-and-query-ishmem4py" title="Link to this heading">#</a></h1>
+<p>Routines that start and stop Intel® SHMEM, and that report what the process is
+running against.</p>
+<p><a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a> must be called by every PE before any other routine that
+touches the runtime, and <a class="reference internal" href="#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a> releases it. Both are collective.
+Initialization state is tracked per process and is not recoverable after
+finalization, so <a class="reference internal" href="#ishmem4py.init_status" title="ishmem4py.init_status"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_status()</span></code></a> never returns to
+<a class="reference internal" href="#ishmem4py.InitStatus.UNINITIALIZED" title="ishmem4py.InitStatus.UNINITIALIZED"><code class="xref py py-attr docutils literal notranslate"><span class="pre">InitStatus.UNINITIALIZED</span></code></a> once the process has moved on.</p>
+<p><a class="reference internal" href="#ishmem4py.get_version" title="ishmem4py.get_version"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_version()</span></code></a> is the exception to the “initialize first” rule: it
+reads compile-time version macros through a native shim rather than entering
+the library, so it works before <a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>.</p>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init</span></code></a></p></td>
+<td><p>Initialize Intel SHMEM for the current process.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">finalize</span></code></a></p></td>
+<td><p>Finalize Intel SHMEM for the current process.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.init_status" title="ishmem4py.init_status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init_status</span></code></a></p></td>
+<td><p>Return the process-local initialization state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ishmem4py.my_pe" title="ishmem4py.my_pe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">my_pe</span></code></a></p></td>
+<td><p>Return the calling PE's global rank.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.n_pes" title="ishmem4py.n_pes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_pes</span></code></a></p></td>
+<td><p>Return the number of PEs in <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.TEAM_WORLD" title="ishmem4py.TEAM_WORLD"><code class="xref py py-data docutils literal notranslate"><span class="pre">TEAM_WORLD</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ishmem4py.get_version" title="ishmem4py.get_version"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_version</span></code></a></p></td>
+<td><p>Return Intel SHMEM library version metadata.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.info_get_name" title="ishmem4py.info_get_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">info_get_name</span></code></a></p></td>
+<td><p>Return the runtime vendor name.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="routines">
+<h2>Routines<a class="headerlink" href="#routines" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.init">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">launcher</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#init"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.init" title="Link to this definition">#</a></dt>
+<dd><p>Initialize Intel SHMEM for the current process.</p>
+<p>Must be called by every PE before any other routine that touches the
+runtime, and may be called only once per process. The launcher and the
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_RUNTIME</span></code> environment variable determine which runtime (MPI,
+OpenSHMEM, or PMI) Intel SHMEM bootstraps against.</p>
+<p>Each PE binds one device for the lifetime of Intel SHMEM. All symmetric
+buffers and tensors are allocated on that device, regardless of subsequent
+changes to PyTorch’s current device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device_id</strong> (<em>Any</em>) – Visible XPU device to bind this PE to. Accepts an integer
+device ordinal, an XPU device string such as <code class="docutils literal notranslate"><span class="pre">&quot;xpu&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;xpu:3&quot;</span></code>, or a <code class="docutils literal notranslate"><span class="pre">torch.device</span></code> of type <code class="docutils literal notranslate"><span class="pre">xpu</span></code>. When given,
+Intel SHMEM selects that device through <code class="docutils literal notranslate"><span class="pre">ishmemx_init_attr</span></code>. The
+default <code class="docutils literal notranslate"><span class="pre">None</span></code> selects <code class="docutils literal notranslate"><span class="pre">LOCAL_RANK</span></code> under torchrun, and otherwise
+selects the first visible device. Native launchers should mask
+devices per PE or pass an explicit ordinal. The native sentinel
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> also selects the first visible device.</p></li>
+<li><p><strong>launcher</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> detects torchrun via <code class="docutils literal notranslate"><span class="pre">TORCHELASTIC_RUN_ID</span></code>.
+<code class="docutils literal notranslate"><span class="pre">&quot;torchrun&quot;</span></code> explicitly uses its <code class="docutils literal notranslate"><span class="pre">RANK</span></code>, <code class="docutils literal notranslate"><span class="pre">WORLD_SIZE</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">LOCAL_RANK</span></code> environment variables for UID-based initialization.
+<code class="docutils literal notranslate"><span class="pre">&quot;native&quot;</span></code> keeps the normal MPI/OpenSHMEM launcher initialization.
+Under torchrun, this also sets PyTorch’s current XPU to <code class="docutils literal notranslate"><span class="pre">device_id</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">LOCAL_RANK</span></code>). No torch.distributed process group is created.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Torchrun requires a UID-capable Intel SHMEM build. The OpenSHMEM backend
+starts an embedded PMI server; Intel® MPI Library uses MPCP (MPI &gt;=2021.18). Both
+use a separate bootstrap port, default 35555, on <code class="docutils literal notranslate"><span class="pre">MASTER_ADDR</span></code>. Override
+it with <code class="docutils literal notranslate"><span class="pre">I_SHMEM_PMI_SERVER_PORT</span></code> or <code class="docutils literal notranslate"><span class="pre">I_MPI_MPCP_SERVER_PORT</span></code> respectively;
+it must differ from torchrun’s <code class="docutils literal notranslate"><span class="pre">MASTER_PORT</span></code> and other jobs’ ports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is already initialized, or was
+    finalized earlier in this process.</p></li>
+<li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">device_id</span></code> is not an int, XPU device string,
+    <code class="docutils literal notranslate"><span class="pre">torch.device</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">device_id</span></code> names a negative ordinal or a non-XPU
+    device.</p></li>
+<li><p><strong>RuntimeError</strong> – If resolving the current XPU device requires PyTorch and
+    it is not installed.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">local_rank</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;MPI_LOCALRANKID&quot;</span><span class="p">])</span>
+<span class="n">ishmem</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">device_id</span><span class="o">=</span><span class="n">local_rank</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.finalize">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">finalize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#finalize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.finalize" title="Link to this definition">#</a></dt>
+<dd><p>Finalize Intel SHMEM for the current process.</p>
+<p>Collective across all PEs. Every symmetric allocation must be released
+first, with <a class="reference internal" href="ishmem4py_memory.html#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> or
+<a class="reference internal" href="ishmem4py_torch.html#ishmem4py.torch.free_tensor" title="ishmem4py.torch.free_tensor"><code class="xref py py-func docutils literal notranslate"><span class="pre">free_tensor()</span></code></a>; leaked allocations are reported rather than
+silently reclaimed. Intel SHMEM cannot be reinitialized afterwards.</p>
+<p>Released queues are drained before native finalization. If an unobserved
+queue error is raised, Intel SHMEM remains initialized; handle the error
+and retry finalization. Synchronize queues before freeing their buffers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or symmetric
+    allocations are still live.</p></li>
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemError" title="ishmem4py.IshmemError"><strong>IshmemError</strong></a> – If a released queue reports an unobserved native failure.</p></li>
+<li><p><strong>MemoryError</strong> – If draining a released queue reports a host allocation failure.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.init_status">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">init_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.InitStatus" title="ishmem4py._common.InitStatus"><span class="pre">InitStatus</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#init_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.init_status" title="Link to this definition">#</a></dt>
+<dd><p>Return the process-local initialization state.</p>
+<p>Safe to call at any time, including before <a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a> and after
+<a class="reference internal" href="#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The current state of this process.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ishmem4py.InitStatus" title="ishmem4py.InitStatus">InitStatus</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.my_pe">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">my_pe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#my_pe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.my_pe" title="Link to this definition">#</a></dt>
+<dd><p>Return the calling PE’s global rank.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This PE’s rank in <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.TEAM_WORLD" title="ishmem4py.TEAM_WORLD"><code class="xref py py-data docutils literal notranslate"><span class="pre">TEAM_WORLD</span></code></a>, in
+<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">n_pes())</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.n_pes">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">n_pes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#n_pes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.n_pes" title="Link to this definition">#</a></dt>
+<dd><p>Return the number of PEs in <a class="reference internal" href="ishmem4py_teams.html#ishmem4py.TEAM_WORLD" title="ishmem4py.TEAM_WORLD"><code class="xref py py-data docutils literal notranslate"><span class="pre">TEAM_WORLD</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The total number of PEs in the job.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.get_version">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Version" title="ishmem4py._common.Version"><span class="pre">Version</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#get_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.get_version" title="Link to this definition">#</a></dt>
+<dd><p>Return Intel SHMEM library version metadata.</p>
+<p>The metadata comes from the native version shim, which is compiled against
+the same headers as the library it ships with. Nothing here enters the
+Intel SHMEM library itself, so this routine may be called before
+<a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>. For the <code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> package’s own version, read
+<code class="docutils literal notranslate"><span class="pre">ishmem4py.__version__</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The Intel SHMEM library version and vendor name.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ishmem4py.Version" title="ishmem4py.Version">Version</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – If the native version shim (<code class="docutils literal notranslate"><span class="pre">_ishmem4py_version.so</span></code>)
+    could not be located. Build Intel SHMEM with
+    <code class="docutils literal notranslate"><span class="pre">-DBUILD_PYTHON_BINDINGS=ON</span></code>, install the generated package, or
+    set <code class="docutils literal notranslate"><span class="pre">ISHMEM4PY_VERSION_LIBRARY</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">version</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">get_version</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Intel SHMEM </span><span class="si">{</span><span class="n">version</span><span class="o">.</span><span class="n">libishmem_version</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.info_get_name">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">info_get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ishmem4py/init_fini.html#info_get_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.info_get_name" title="Link to this definition">#</a></dt>
+<dd><p>Return the runtime vendor name.</p>
+<p>Queries the loaded library directly. Use
+<a class="reference internal" href="#ishmem4py.Version.vendor_name" title="ishmem4py.Version.vendor_name"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Version.vendor_name</span></code></a> from
+<a class="reference internal" href="#ishmem4py.get_version" title="ishmem4py.get_version"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_version()</span></code></a> instead if you need the vendor name before
+<a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The vendor string, for example <code class="docutils literal notranslate"><span class="pre">&quot;Intel(R)</span> <span class="pre">SHMEM&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ishmem4py.InitStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">InitStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ishmem4py/_common.html#InitStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.InitStatus" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Process-local Intel SHMEM initialization state.</p>
+<p>Returned by <a class="reference internal" href="#ishmem4py.init_status" title="ishmem4py.init_status"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_status()</span></code></a>. The state is tracked per
+process, and Intel SHMEM cannot be reinitialized after finalization, so
+<code class="docutils literal notranslate"><span class="pre">FINALIZED</span></code> is terminal.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.InitStatus.UNINITIALIZED">
+<span class="sig-name descname"><span class="pre">UNINITIALIZED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#ishmem4py.InitStatus.UNINITIALIZED" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a> has not been called yet.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.InitStatus.INITIALIZED">
+<span class="sig-name descname"><span class="pre">INITIALIZED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#ishmem4py.InitStatus.INITIALIZED" title="Link to this definition">#</a></dt>
+<dd><p>Intel SHMEM is initialized and the API is usable.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.InitStatus.FINALIZED">
+<span class="sig-name descname"><span class="pre">FINALIZED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#ishmem4py.InitStatus.FINALIZED" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a> has been called; the API is unusable.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ishmem4py.Version">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">Version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">libishmem_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vendor_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ishmem4py/_common.html#Version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Version" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Intel SHMEM library version metadata.</p>
+<p>Returned by <a class="reference internal" href="#ishmem4py.get_version" title="ishmem4py.get_version"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_version()</span></code></a>. Every field is a string so that
+the values can be reported verbatim; parse them if you need to compare
+versions numerically. The <code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> package’s own version is available
+separately as <code class="docutils literal notranslate"><span class="pre">ishmem4py.__version__</span></code>.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.Version.libishmem_version">
+<span class="sig-name descname"><span class="pre">libishmem_version</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#ishmem4py.Version.libishmem_version" title="Link to this definition">#</a></dt>
+<dd><p>Version of the Intel SHMEM library the bindings were built against, as
+<code class="docutils literal notranslate"><span class="pre">&quot;major.minor.patch&quot;</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.Version.vendor_name">
+<span class="sig-name descname"><span class="pre">vendor_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#ishmem4py.Version.vendor_name" title="Link to this definition">#</a></dt>
+<dd><p>Vendor string reported by the library, for example <code class="docutils literal notranslate"><span class="pre">&quot;Intel(R)</span> <span class="pre">SHMEM&quot;</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ishmem4py_testing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Testing (ishmem4py)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ishmem4py_memory.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Memory Management (ishmem4py)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routines">Routines</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.init"><code class="docutils literal notranslate"><span class="pre">init()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.finalize"><code class="docutils literal notranslate"><span class="pre">finalize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.init_status"><code class="docutils literal notranslate"><span class="pre">init_status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.my_pe"><code class="docutils literal notranslate"><span class="pre">my_pe()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.n_pes"><code class="docutils literal notranslate"><span class="pre">n_pes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.get_version"><code class="docutils literal notranslate"><span class="pre">get_version()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.info_get_name"><code class="docutils literal notranslate"><span class="pre">info_get_name()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus"><code class="docutils literal notranslate"><span class="pre">InitStatus</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus.UNINITIALIZED"><code class="docutils literal notranslate"><span class="pre">InitStatus.UNINITIALIZED</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus.INITIALIZED"><code class="docutils literal notranslate"><span class="pre">InitStatus.INITIALIZED</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.InitStatus.FINALIZED"><code class="docutils literal notranslate"><span class="pre">InitStatus.FINALIZED</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Version"><code class="docutils literal notranslate"><span class="pre">Version</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Version.libishmem_version"><code class="docutils literal notranslate"><span class="pre">Version.libishmem_version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Version.vendor_name"><code class="docutils literal notranslate"><span class="pre">Version.vendor_name</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
