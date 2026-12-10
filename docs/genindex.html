@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=2572fa48"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/genindex.html" />
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory.html">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="_">_</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.__dlpack__">__dlpack__() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.__dlpack_device__">__dlpack_device__() (ishmem4py.Buffer method)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.__getitem__">__getitem__() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource.allocate">allocate() (ishmem4py.IshmemMemoryResource method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.alltoall">alltoall() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.as_tensor">as_tensor() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.barrier">barrier() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.barrier_all">barrier_all() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.base">base (ishmem4py.Buffer property)</a>
+</li>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.broadcast">broadcast() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer">Buffer (class in ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.buffer">buffer() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_torch.html#ishmem4py.torch.buffer_of">buffer_of() (in module ishmem4py.torch)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.BufferKind">BufferKind (class in ishmem4py)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.close">close() (ishmem4py.Buffer method)</a>
+</li>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.collect">collect() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.copy_from">copy_from() (ishmem4py.Buffer method)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.copy_to">copy_to() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource.deallocate">deallocate() (ishmem4py.IshmemMemoryResource method)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.device_id">device_id (ishmem4py.Buffer property)</a>
+
+      <ul>
+        <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource.device_id">(ishmem4py.IshmemMemoryResource property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="library_setup_exit_query.html#c.device_idx">device_idx (C var)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.fcollect">fcollect() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory_ordering.html#ishmem4py.fence">fence() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.fill">fill() (ishmem4py.Buffer method)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.finalize">finalize() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_setup.html#ishmem4py.InitStatus.FINALIZED">FINALIZED (ishmem4py.InitStatus attribute)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.free">free() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_torch.html#ishmem4py.torch.free_tensor">free_tensor() (in module ishmem4py.torch)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.freed">freed (ishmem4py.Buffer property)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.from_handle">from_handle() (ishmem4py.Buffer static method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_rma.html#ishmem4py.get">get() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.get_peer_buffer">get_peer_buffer() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_setup.html#ishmem4py.get_version">get_version() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_rma.html#ishmem4py.getmem">getmem() (in module ishmem4py)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.gpu">gpu (C var)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.handle">handle (ishmem4py.Buffer property)</a>
+
+      <ul>
+        <li><a href="ishmem4py_teams.html#ishmem4py.Team.handle">(ishmem4py.Team attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_rma.html#ishmem4py.Queue.in_order">in_order (ishmem4py.Queue property)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.info_get_name">info_get_name() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.init">init() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.init_status">init_status() (in module ishmem4py)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.initialize_runtime">initialize_runtime (C var)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.InitStatus.INITIALIZED">INITIALIZED (ishmem4py.InitStatus attribute)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.InitStatus">InitStatus (class in ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.is_device_accessible">is_device_accessible (ishmem4py.Buffer property)</a>
+
+      <ul>
+        <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource.is_device_accessible">(ishmem4py.IshmemMemoryResource property)</a>
+</li>
+      </ul></li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.is_host_accessible">is_host_accessible (ishmem4py.Buffer property)</a>
+
+      <ul>
+        <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource.is_host_accessible">(ishmem4py.IshmemMemoryResource property)</a>
+</li>
+      </ul></li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.is_managed">is_managed (ishmem4py.Buffer property)</a>
+
+      <ul>
+        <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource.is_managed">(ishmem4py.IshmemMemoryResource property)</a>
+</li>
+      </ul></li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.is_mapped">is_mapped (ishmem4py.Buffer property)</a>
+</li>
+      <li><a href="ishmem4py_torch.html#ishmem4py.torch.is_symmetric_tensor">is_symmetric_tensor() (in module ishmem4py.torch)</a>
+</li>
+      <li><a href="memory_management.html#_CPPv412ishmem_align6size_t6size_t">ishmem_align (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E15ishmem_alltoalli13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_alltoall (C++ function)</a>, <a href="collectives.html#_CPPv4I0E15ishmem_alltoalliP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv418ishmem_alltoallmem13ishmem_team_tPvPKv6size_t">ishmem_alltoallmem (C++ function)</a>, <a href="collectives.html#_CPPv418ishmem_alltoallmemPvPKv6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_and_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_and_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_and_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E17ishmem_atomic_addvP4TYPE4TYPEi">ishmem_atomic_add (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E17ishmem_atomic_andvP4TYPE4TYPEi">ishmem_atomic_and (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E26ishmem_atomic_compare_swap4TYPEP4TYPE4TYPE4TYPEi">ishmem_atomic_compare_swap (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv430ishmem_atomic_compare_swap_nbiP4TYPEP4TYPE4TYPE4TYPEi">ishmem_atomic_compare_swap_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E19ishmem_atomic_fetch4TYPEPK4TYPEi">ishmem_atomic_fetch (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E23ishmem_atomic_fetch_add4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_add (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv427ishmem_atomic_fetch_add_nbiP4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_add_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E23ishmem_atomic_fetch_and4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_and (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv427ishmem_atomic_fetch_and_nbiP4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_and_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E23ishmem_atomic_fetch_inc4TYPEP4TYPEi">ishmem_atomic_fetch_inc (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv427ishmem_atomic_fetch_inc_nbiP4TYPEP4TYPEi">ishmem_atomic_fetch_inc_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv423ishmem_atomic_fetch_nbiP4TYPEPK4TYPEi">ishmem_atomic_fetch_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E22ishmem_atomic_fetch_or4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_or (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv426ishmem_atomic_fetch_or_nbiP4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_or_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E23ishmem_atomic_fetch_xor4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_xor (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv427ishmem_atomic_fetch_xor_nbiP4TYPEP4TYPE4TYPEi">ishmem_atomic_fetch_xor_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E17ishmem_atomic_incvP4TYPEi">ishmem_atomic_inc (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E16ishmem_atomic_orvP4TYPE4TYPEi">ishmem_atomic_or (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E17ishmem_atomic_setvP4TYPE4TYPEi">ishmem_atomic_set (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E18ishmem_atomic_swap4TYPEP4TYPE4TYPEi">ishmem_atomic_swap (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv422ishmem_atomic_swap_nbiP4TYPEP4TYPE4TYPEi">ishmem_atomic_swap_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv4I0E17ishmem_atomic_xorvP4TYPE4TYPEi">ishmem_atomic_xor (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv418ishmem_barrier_allv">ishmem_barrier_all (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E16ishmem_broadcasti13ishmem_team_tP4TYPEPK4TYPE6size_ti">ishmem_broadcast (C++ function)</a>, <a href="collectives.html#_CPPv4I0E16ishmem_broadcastiP4TYPEPK4TYPE6size_ti">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv419ishmem_broadcastmem13ishmem_team_tPvPKv6size_ti">ishmem_broadcastmem (C++ function)</a>, <a href="collectives.html#_CPPv419ishmem_broadcastmemPvPKv6size_ti">[1]</a>
+</li>
+      <li><a href="memory_management.html#_CPPv413ishmem_calloc6size_t6size_t">ishmem_calloc (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_CMP_EQ">ISHMEM_CMP_EQ (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_CMP_GE">ISHMEM_CMP_GE (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_CMP_GT">ISHMEM_CMP_GT (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_CMP_LE">ISHMEM_CMP_LE (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_CMP_LT">ISHMEM_CMP_LT (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_CMP_NE">ISHMEM_CMP_NE (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E14ishmem_collecti13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_collect (C++ function)</a>, <a href="collectives.html#_CPPv4I0E14ishmem_collectiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv417ishmem_collectmem13ishmem_team_tPvPKv6size_t">ishmem_collectmem (C++ function)</a>, <a href="collectives.html#_CPPv417ishmem_collectmemPvPKv6size_t">[1]</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_DEBUG">ISHMEM_DEBUG (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_DEBUG_RDMA_POST">ISHMEM_DEBUG_RDMA_POST (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP">ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_ENABLE_DEVICE_ATOMICS">ISHMEM_ENABLE_DEVICE_ATOMICS (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_ENABLE_GPU_IPC">ISHMEM_ENABLE_GPU_IPC (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_ENABLE_GPU_IPC_PIDFD">ISHMEM_ENABLE_GPU_IPC_PIDFD (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_ENABLE_UC_SYNC">ISHMEM_ENABLE_UC_SYNC (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_ENABLE_VERBOSE_PRINT">ISHMEM_ENABLE_VERBOSE_PRINT (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E15ishmem_fcollecti13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_fcollect (C++ function)</a>, <a href="collectives.html#_CPPv4I0E15ishmem_fcollectiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv418ishmem_fcollectmem13ishmem_team_tPvPKv6size_t">ishmem_fcollectmem (C++ function)</a>, <a href="collectives.html#_CPPv418ishmem_fcollectmemPvPKv6size_t">[1]</a>
+</li>
+      <li><a href="memory_ordering.html#_CPPv412ishmem_fencev">ishmem_fence (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv415ishmem_finalizev">ishmem_finalize (C++ function)</a>
+</li>
+      <li><a href="memory_management.html#_CPPv411ishmem_freePv">ishmem_free (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E8ishmem_g4TYPEPK4TYPEi">ishmem_g (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E10ishmem_getvP4TYPEPK4TYPE6size_ti">ishmem_get (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E14ishmem_get_nbivP4TYPEPK4TYPE6size_ti">ishmem_get_nbi (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv413ishmem_getmemPvPKv6size_ti">ishmem_getmem (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv417ishmem_getmem_nbiPvPKv6size_ti">ishmem_getmem_nbi (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv414ishmem_getSIZEPvPKv6size_ti">ishmem_getSIZE (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv418ishmem_getSIZE_nbiPvPKv6size_ti">ishmem_getSIZE_nbi (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IB_DEV">ISHMEM_IB_DEV (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IB_ENABLE_IBGDA">ISHMEM_IB_ENABLE_IBGDA (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IB_TRAFFIC_CLASS">ISHMEM_IB_TRAFFIC_CLASS (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_ASSUME_UAR_MMIO_MAPPED">ISHMEM_IBGDA_ASSUME_UAR_MMIO_MAPPED (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_BAR_BACKEND">ISHMEM_IBGDA_BAR_BACKEND (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_DB_BATCH_SIZE">ISHMEM_IBGDA_DB_BATCH_SIZE (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_DIRECT_DOORBELL">ISHMEM_IBGDA_DIRECT_DOORBELL (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_GPU_BDF">ISHMEM_IBGDA_GPU_BDF (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_HOST_CQ">ISHMEM_IBGDA_HOST_CQ (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_HOST_RMA">ISHMEM_IBGDA_HOST_RMA (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_NIC">ISHMEM_IBGDA_NIC (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_PROXY_BATCH">ISHMEM_IBGDA_PROXY_BATCH (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_QPS_PER_PE">ISHMEM_IBGDA_QPS_PER_PE (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_IBGDA_STRICT">ISHMEM_IBGDA_STRICT (C macro)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E11ishmem_igetvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_ti">ishmem_iget (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv415ishmem_igetSIZEPvPKv9ptrdiff_t9ptrdiff_t6size_ti">ishmem_igetSIZE (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_INFO">ISHMEM_INFO (C macro)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv420ishmem_info_get_namePc">ishmem_info_get_name (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv423ishmem_info_get_versionPiPi">ishmem_info_get_version (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv411ishmem_initv">ishmem_init (C++ function)</a>
+</li>
+      <li><a href="thread_support.html#_CPPv418ishmem_init_threadiPi">ishmem_init_thread (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E11ishmem_iputvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_ti">ishmem_iput (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv415ishmem_iputSIZEPvPKv9ptrdiff_t9ptrdiff_t6size_ti">ishmem_iputSIZE (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_MAJOR_VERSION">ISHMEM_MAJOR_VERSION (C macro)</a>
+</li>
+      <li><a href="memory_management.html#_CPPv413ishmem_malloc6size_t">ishmem_malloc (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_MAX_NAME_LEN">ISHMEM_MAX_NAME_LEN (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_max_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_max_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_max_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_min_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_min_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_min_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_MINOR_VERSION">ISHMEM_MINOR_VERSION (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_MPI_LIB_NAME">ISHMEM_MPI_LIB_NAME (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_MWAIT_BURST">ISHMEM_MWAIT_BURST (C macro)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv412ishmem_my_pev">ishmem_my_pe (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv412ishmem_n_pesv">ishmem_n_pes (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_NBI_COUNT">ISHMEM_NBI_COUNT (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_OPENSHMEM_PUT_SIGNAL_STAGING_SIZE">ISHMEM_OPENSHMEM_PUT_SIGNAL_STAGING_SIZE (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E16ishmem_or_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_or_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E16ishmem_or_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E8ishmem_pvP4TYPE4TYPEi">ishmem_p (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E18ishmem_prod_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_prod_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E18ishmem_prod_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv410ishmem_ptrPKvi">ishmem_ptr (C++ function)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.ishmem_ptr">ishmem_ptr() (in module ishmem4py)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E10ishmem_putvP4TYPEPK4TYPE6size_ti">ishmem_put (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E14ishmem_put_nbivP4TYPEPK4TYPE6size_ti">ishmem_put_nbi (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E17ishmem_put_signalvP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tii">ishmem_put_signal (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E21ishmem_put_signal_nbivP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tii">ishmem_put_signal_nbi (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv413ishmem_putmemPvPKv6size_ti">ishmem_putmem (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv417ishmem_putmem_nbiPvPKv6size_ti">ishmem_putmem_nbi (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv420ishmem_putmem_signalPvPKv6size_tP8uint64_t8uint64_tii">ishmem_putmem_signal (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv424ishmem_putmem_signal_nbiPvPKv6size_tP8uint64_t8uint64_tii">ishmem_putmem_signal_nbi (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv414ishmem_putSIZEPvPKv6size_ti">ishmem_putSIZE (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv418ishmem_putSIZE_nbiPvPKv6size_ti">ishmem_putSIZE_nbi (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv421ishmem_putSIZE_signalPvPKv6size_tP8uint64_t8uint64_tii">ishmem_putSIZE_signal (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv425ishmem_putSIZE_signal_nbiPvPKv6size_tP8uint64_t8uint64_tii">ishmem_putSIZE_signal_nbi (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv424ishmem_query_initializedPi">ishmem_query_initialized (C++ function)</a>
+</li>
+      <li><a href="thread_support.html#_CPPv419ishmem_query_threadPi">ishmem_query_thread (C++ function)</a>
+</li>
+      <li><a href="memory_ordering.html#_CPPv412ishmem_quietv">ishmem_quiet (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_RUNTIME">ISHMEM_RUNTIME (C macro)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.ISHMEM_RUNTIME_MPI">ISHMEM_RUNTIME_MPI (C macro)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.ISHMEM_RUNTIME_OPENSHMEM">ISHMEM_RUNTIME_OPENSHMEM (C macro)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.ISHMEM_RUNTIME_PMI">ISHMEM_RUNTIME_PMI (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_SHMEM_LIB_NAME">ISHMEM_SHMEM_LIB_NAME (C macro)</a>
+</li>
+      <li><a href="signaling.html#_CPPv419ishmem_signal_fetchPK8uint64_t">ishmem_signal_fetch (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv424ishmem_signal_wait_untilP8uint64_ti8uint64_t">ishmem_signal_wait_until (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_STACK_PRINT_LIMIT">ISHMEM_STACK_PRINT_LIMIT (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_sum_exscani13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_sum_exscan (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_sum_exscaniP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_sum_inscani13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_sum_inscan (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_sum_inscaniP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_sum_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_sum_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_sum_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_SYMMETRIC_SIZE">ISHMEM_SYMMETRIC_SIZE (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv415ishmem_sync_allv">ishmem_sync_all (C++ function)</a>
+</li>
+      <li><a href="teams.html#_CPPv420ishmem_team_config_t">ishmem_team_config_t (C++ struct)</a>
+</li>
+      <li><a href="teams.html#_CPPv419ishmem_team_destroy13ishmem_team_t">ishmem_team_destroy (C++ function)</a>
+</li>
+      <li><a href="teams.html#_CPPv422ishmem_team_get_config13ishmem_team_tlP20ishmem_team_config_t">ishmem_team_get_config (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_TEAM_INVALID">ISHMEM_TEAM_INVALID (C macro)</a>
+</li>
+      <li><a href="teams.html#_CPPv417ishmem_team_my_pe13ishmem_team_t">ishmem_team_my_pe (C++ function)</a>
+</li>
+      <li><a href="teams.html#_CPPv417ishmem_team_n_pes13ishmem_team_t">ishmem_team_n_pes (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_TEAM_SHARED">ISHMEM_TEAM_SHARED (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_TEAM_SHARED_ONLY_SELF">ISHMEM_TEAM_SHARED_ONLY_SELF (C macro)</a>
+</li>
+      <li><a href="teams.html#_CPPv420ishmem_team_split_2d13ishmem_team_tiPK20ishmem_team_config_tlP13ishmem_team_tPK20ishmem_team_config_tlP13ishmem_team_t">ishmem_team_split_2d (C++ function)</a>
+</li>
+      <li><a href="teams.html#_CPPv425ishmem_team_split_strided13ishmem_team_tiiiPK20ishmem_team_config_tlP13ishmem_team_t">ishmem_team_split_strided (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv416ishmem_team_sync13ishmem_team_t">ishmem_team_sync (C++ function)</a>
+</li>
+      <li><a href="teams.html#_CPPv424ishmem_team_translate_pe13ishmem_team_ti13ishmem_team_t">ishmem_team_translate_pe (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_TEAM_WORLD">ISHMEM_TEAM_WORLD (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_TEAMS_MAX">ISHMEM_TEAMS_MAX (C macro)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E11ishmem_testiP4TYPEi4TYPE">ishmem_test (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E15ishmem_test_alliP4TYPE6size_tPKii4TYPE">ishmem_test_all (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E22ishmem_test_all_vectoriP4TYPE6size_tPKiiPK4TYPE">ishmem_test_all_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E15ishmem_test_any6size_tP4TYPE6size_tPKii4TYPE">ishmem_test_any (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E22ishmem_test_any_vector6size_tP4TYPE6size_tPKiiPK4TYPE">ishmem_test_any_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E16ishmem_test_some6size_tP4TYPE6size_tP6size_tPKii4TYPE">ishmem_test_some (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E23ishmem_test_some_vector6size_tP4TYPE6size_tP6size_tPKiiPK4TYPE">ishmem_test_some_vector (C++ function)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_THREAD_FUNNELED">ISHMEM_THREAD_FUNNELED (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_THREAD_MULTIPLE">ISHMEM_THREAD_MULTIPLE (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_THREAD_SERIALIZED">ISHMEM_THREAD_SERIALIZED (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_THREAD_SINGLE">ISHMEM_THREAD_SINGLE (C macro)</a>
+</li>
+      <li><a href="collectives.html#_CPPv424ishmem_TYPENAME_alltoall13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_alltoall (C++ function)</a>, <a href="collectives.html#_CPPv424ishmem_TYPENAME_alltoallP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_and_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_and_reduce (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_and_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="atomics.html#_CPPv426ishmem_TYPENAME_atomic_addP4TYPE4TYPEi">ishmem_TYPENAME_atomic_add (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv426ishmem_TYPENAME_atomic_andP4TYPE4TYPEi">ishmem_TYPENAME_atomic_and (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv435ishmem_TYPENAME_atomic_compare_swapP4TYPE4TYPE4TYPEi">ishmem_TYPENAME_atomic_compare_swap (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv439ishmem_TYPENAME_atomic_compare_swap_nbiP4TYPEP4TYPE4TYPE4TYPEi">ishmem_TYPENAME_atomic_compare_swap_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv428ishmem_TYPENAME_atomic_fetchPK4TYPEi">ishmem_TYPENAME_atomic_fetch (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv432ishmem_TYPENAME_atomic_fetch_addP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_add (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv436ishmem_TYPENAME_atomic_fetch_add_nbiP4TYPEP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_add_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv432ishmem_TYPENAME_atomic_fetch_andP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_and (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv436ishmem_TYPENAME_atomic_fetch_and_nbiP4TYPEP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_and_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv432ishmem_TYPENAME_atomic_fetch_incP4TYPEi">ishmem_TYPENAME_atomic_fetch_inc (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv436ishmem_TYPENAME_atomic_fetch_inc_nbiP4TYPEP4TYPEi">ishmem_TYPENAME_atomic_fetch_inc_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv432ishmem_TYPENAME_atomic_fetch_nbiP4TYPEPK4TYPEi">ishmem_TYPENAME_atomic_fetch_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv431ishmem_TYPENAME_atomic_fetch_orP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_or (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv435ishmem_TYPENAME_atomic_fetch_or_nbiP4TYPEP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_or_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv432ishmem_TYPENAME_atomic_fetch_xorP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_xor (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv436ishmem_TYPENAME_atomic_fetch_xor_nbiP4TYPEP4TYPE4TYPEi">ishmem_TYPENAME_atomic_fetch_xor_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv426ishmem_TYPENAME_atomic_incP4TYPEi">ishmem_TYPENAME_atomic_inc (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv425ishmem_TYPENAME_atomic_orP4TYPE4TYPEi">ishmem_TYPENAME_atomic_or (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv426ishmem_TYPENAME_atomic_setP4TYPE4TYPEi">ishmem_TYPENAME_atomic_set (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv427ishmem_TYPENAME_atomic_swapP4TYPE4TYPEi">ishmem_TYPENAME_atomic_swap (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv431ishmem_TYPENAME_atomic_swap_nbiP4TYPEP4TYPE4TYPEi">ishmem_TYPENAME_atomic_swap_nbi (C++ function)</a>
+</li>
+      <li><a href="atomics.html#_CPPv426ishmem_TYPENAME_atomic_xorP4TYPE4TYPEi">ishmem_TYPENAME_atomic_xor (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv425ishmem_TYPENAME_broadcast13ishmem_team_tP4TYPEPK4TYPE6size_ti">ishmem_TYPENAME_broadcast (C++ function)</a>, <a href="collectives.html#_CPPv425ishmem_TYPENAME_broadcastP4TYPEPK4TYPE6size_ti">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv423ishmem_TYPENAME_collect13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_collect (C++ function)</a>, <a href="collectives.html#_CPPv423ishmem_TYPENAME_collectP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv424ishmem_TYPENAME_fcollect13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_fcollect (C++ function)</a>, <a href="collectives.html#_CPPv424ishmem_TYPENAME_fcollectP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv417ishmem_TYPENAME_gPK4TYPEi">ishmem_TYPENAME_g (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv419ishmem_TYPENAME_getP4TYPEPK4TYPE6size_ti">ishmem_TYPENAME_get (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv423ishmem_TYPENAME_get_nbiP4TYPEPK4TYPE6size_ti">ishmem_TYPENAME_get_nbi (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv420ishmem_TYPENAME_igetP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_ti">ishmem_TYPENAME_iget (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv420ishmem_TYPENAME_iputP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_ti">ishmem_TYPENAME_iput (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_max_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_max_reduce (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_max_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_min_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_min_reduce (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_min_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv425ishmem_TYPENAME_or_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_or_reduce (C++ function)</a>, <a href="collectives.html#_CPPv425ishmem_TYPENAME_or_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv417ishmem_TYPENAME_pP4TYPE4TYPEi">ishmem_TYPENAME_p (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv427ishmem_TYPENAME_prod_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_prod_reduce (C++ function)</a>, <a href="collectives.html#_CPPv427ishmem_TYPENAME_prod_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv419ishmem_TYPENAME_putP4TYPEPK4TYPE6size_ti">ishmem_TYPENAME_put (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv423ishmem_TYPENAME_put_nbiP4TYPEPK4TYPE6size_ti">ishmem_TYPENAME_put_nbi (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv426ishmem_TYPENAME_put_signalP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tii">ishmem_TYPENAME_put_signal (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv430ishmem_TYPENAME_put_signal_nbiP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tii">ishmem_TYPENAME_put_signal_nbi (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_sum_exscan13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_sum_exscan (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_sum_exscanP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_sum_inscan13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_sum_inscan (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_sum_inscanP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_sum_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_sum_reduce (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_sum_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv420ishmem_TYPENAME_testP4TYPEi4TYPE">ishmem_TYPENAME_test (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv424ishmem_TYPENAME_test_allP4TYPE6size_tPKii4TYPE">ishmem_TYPENAME_test_all (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv431ishmem_TYPENAME_test_all_vectorP4TYPE6size_tPKiiPK4TYPE">ishmem_TYPENAME_test_all_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv424ishmem_TYPENAME_test_anyP4TYPE6size_tPKii4TYPE">ishmem_TYPENAME_test_any (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv431ishmem_TYPENAME_test_any_vectorP4TYPE6size_tPKiiPK4TYPE">ishmem_TYPENAME_test_any_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv425ishmem_TYPENAME_test_someP4TYPE6size_tP6size_tPKii4TYPE">ishmem_TYPENAME_test_some (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv432ishmem_TYPENAME_test_some_vectorP4TYPE6size_tP6size_tPKiiPK4TYPE">ishmem_TYPENAME_test_some_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv426ishmem_TYPENAME_wait_untilP4TYPEi4TYPE">ishmem_TYPENAME_wait_until (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv430ishmem_TYPENAME_wait_until_allP4TYPE6size_tPKii4TYPE">ishmem_TYPENAME_wait_until_all (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv437ishmem_TYPENAME_wait_until_all_vectorP4TYPE6size_tPKiiPK4TYPE">ishmem_TYPENAME_wait_until_all_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv430ishmem_TYPENAME_wait_until_anyP4TYPE6size_tPKii4TYPE">ishmem_TYPENAME_wait_until_any (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv437ishmem_TYPENAME_wait_until_any_vectorP4TYPE6size_tPKiiPK4TYPE">ishmem_TYPENAME_wait_until_any_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv431ishmem_TYPENAME_wait_until_someP4TYPE6size_tP6size_tPKii4TYPE">ishmem_TYPENAME_wait_until_some (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv439ishmem_TYPENAME_wait_until_some_vector_P4TYPE6size_tP6size_tPKiiPK4TYPE">ishmem_TYPENAME_wait_until_some_vector_ (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmem_TYPENAME_xor_reduce13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_TYPENAME_xor_reduce (C++ function)</a>, <a href="collectives.html#_CPPv426ishmem_TYPENAME_xor_reduceP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_VENDOR_STRING">ISHMEM_VENDOR_STRING (C macro)</a>
+</li>
+      <li><a href="library_constants.html#c.ISHMEM_VERSION">ISHMEM_VERSION (C macro)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E17ishmem_wait_untilvP4TYPEi4TYPE">ishmem_wait_until (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E21ishmem_wait_until_allvP4TYPE6size_tPKii4TYPE">ishmem_wait_until_all (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E28ishmem_wait_until_all_vectorvP4TYPE6size_tPKiiPK4TYPE">ishmem_wait_until_all_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E21ishmem_wait_until_any6size_tP4TYPE6size_tPKii4TYPE">ishmem_wait_until_any (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E28ishmem_wait_until_any_vector6size_tP4TYPE6size_tPKiiPK4TYPE">ishmem_wait_until_any_vector (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E22ishmem_wait_until_some6size_tP4TYPE6size_tP6size_tPKii4TYPE">ishmem_wait_until_some (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E29ishmem_wait_until_some_vector6size_tP4TYPE6size_tP6size_tPKiiPK4TYPE">ishmem_wait_until_some_vector (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E17ishmem_xor_reducei13ishmem_team_tP4TYPEPK4TYPE6size_t">ishmem_xor_reduce (C++ function)</a>, <a href="collectives.html#_CPPv4I0E17ishmem_xor_reduceiP4TYPEPK4TYPE6size_t">[1]</a>
+</li>
+      <li><a href="ishmem4py_types.html#ishmem4py.IshmemError">IshmemError</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.IshmemMemoryResource">IshmemMemoryResource (class in ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_types.html#ishmem4py.IshmemStateError">IshmemStateError</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E25ishmemx_alltoall_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_alltoall_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E25ishmemx_alltoall_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E27ishmemx_alltoall_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_alltoall_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E27ishmemx_alltoall_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv428ishmemx_alltoallmem_on_queue13ishmem_team_tPvPKv6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_alltoallmem_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv428ishmemx_alltoallmem_on_queuePvPKv6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E30ishmemx_alltoallmem_work_groupi13ishmem_team_tPvPKv6size_tRK5Group">ishmemx_alltoallmem_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E30ishmemx_alltoallmem_work_groupiPvPKv6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_and_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_and_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_and_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E29ishmemx_and_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_and_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E29ishmemx_and_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv414ishmemx_attr_t">ishmemx_attr_t (C++ struct)</a>
+</li>
+      <li><a href="collectives.html#_CPPv428ishmemx_barrier_all_on_queueRKN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_barrier_all_on_queue (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E30ishmemx_barrier_all_work_groupvRK5Group">ishmemx_barrier_all_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E26ishmemx_broadcast_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tiPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_broadcast_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E26ishmemx_broadcast_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tiPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E28ishmemx_broadcast_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_broadcast_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E28ishmemx_broadcast_work_groupiP4TYPEPK4TYPE6size_tiRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv429ishmemx_broadcastmem_on_queue13ishmem_team_tPvPKv6size_tiPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_broadcastmem_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv429ishmemx_broadcastmem_on_queuePvPKv6size_tiPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E31ishmemx_broadcastmem_work_groupi13ishmem_team_tPvPKv6size_tiRK5Group">ishmemx_broadcastmem_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E31ishmemx_broadcastmem_work_groupiPvPKv6size_tiRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E24ishmemx_collect_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_collect_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E24ishmemx_collect_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E26ishmemx_collect_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_collect_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E26ishmemx_collect_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv427ishmemx_collectmem_on_queue13ishmem_team_tPvPKv6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_collectmem_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv427ishmemx_collectmem_on_queuePvPKv6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E29ishmemx_collectmem_work_groupi13ishmem_team_tPvPKv6size_tRK5Group">ishmemx_collectmem_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E29ishmemx_collectmem_work_groupiPvPKv6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E25ishmemx_fcollect_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_fcollect_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E25ishmemx_fcollect_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E27ishmemx_fcollect_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_fcollect_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E27ishmemx_fcollect_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv428ishmemx_fcollectmem_on_queue13ishmem_team_tPvPKv6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_fcollectmem_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv428ishmemx_fcollectmem_on_queuePvPKv6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E30ishmemx_fcollectmem_work_groupi13ishmem_team_tPvPKv6size_tRK5Group">ishmemx_fcollectmem_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E30ishmemx_fcollectmem_work_groupiPvPKv6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv416ishmemx_fence_qpij">ishmemx_fence_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv425ishmemx_fence_subgroup_qpiRKN4sycl9sub_groupEj">ishmemx_fence_subgroup_qp (C++ function)</a>
+</li>
+      <li><a href="memory_ordering.html#_CPPv424ishmemx_fence_work_groupRK5Group">ishmemx_fence_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E27ishmemx_fence_work_group_qpviRK5Groupj">ishmemx_fence_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E24ishmemx_get_nbi_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_get_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E26ishmemx_get_nbi_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_get_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E20ishmemx_get_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_get_on_queue (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv420ishmemx_get_uniqueidP18ishmemx_uniqueid_t">ishmemx_get_uniqueid (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E22ishmemx_get_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_get_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv427ishmemx_getmem_nbi_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_getmem_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E29ishmemx_getmem_nbi_work_groupvPvPKv6size_ti">ishmemx_getmem_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv423ishmemx_getmem_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_getmem_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E25ishmemx_getmem_work_groupvPvPKv6size_ti">ishmemx_getmem_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv428ishmemx_getSIZE_nbi_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_getSIZE_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E30ishmemx_getSIZE_nbi_work_groupvPvPKv6size_ti">ishmemx_getSIZE_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv424ishmemx_getSIZE_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_getSIZE_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E26ishmemx_getSIZE_work_groupvPvPKv6size_ti">ishmemx_getSIZE_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E13ishmemx_ibgetvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_ti">ishmemx_ibget (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E22ishmemx_ibget_on_queueN4sycl5eventEP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_ibget_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E24ishmemx_ibget_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRK5Group">ishmemx_ibget_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv417ishmemx_ibgetSIZEPvPKv9ptrdiff_t9ptrdiff_t6size_t6size_ti">ishmemx_ibgetSIZE (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv426ishmemx_ibgetSIZE_on_queuePvPKv9ptrdiff_t9ptrdiff_t6size_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_ibgetSIZE_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E28ishmemx_ibgetSIZE_work_groupvPvPKv9ptrdiff_t9ptrdiff_t6size_t6size_tiRK5Group">ishmemx_ibgetSIZE_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E13ishmemx_ibputvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_ti">ishmemx_ibput (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E22ishmemx_ibput_on_queueN4sycl5eventEP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_ibput_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E24ishmemx_ibput_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRK5Group">ishmemx_ibput_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv417ishmemx_ibputSIZEPvPKv9ptrdiff_t9ptrdiff_t6size_t6size_ti">ishmemx_ibputSIZE (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv426ishmemx_ibputSIZE_on_queuePvPKv9ptrdiff_t9ptrdiff_t6size_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_ibputSIZE_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E28ishmemx_ibputSIZE_work_groupvPvPKv9ptrdiff_t9ptrdiff_t6size_t6size_tiRK5Group">ishmemx_ibputSIZE_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E21ishmemx_iget_on_queueN4sycl5eventEP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_iget_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E23ishmemx_iget_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRK5Group">ishmemx_iget_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv425ishmemx_igetSIZE_on_queuePvPKv9ptrdiff_t9ptrdiff_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_igetSIZE_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E27ishmemx_igetSIZE_work_groupvPvPKv9ptrdiff_t9ptrdiff_t6size_tiRK5Group">ishmemx_igetSIZE_work_group (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv417ishmemx_init_attrP14ishmemx_attr_t">ishmemx_init_attr (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv431ishmemx_int64_atomic_add_nbi_qpP7int64_t7int64_tij">ishmemx_int64_atomic_add_nbi_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv425ishmemx_int_atomic_add_qpPiiij">ishmemx_int_atomic_add_qp (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv415ishmemx_ipc_ptrPKvi">ishmemx_ipc_ptr (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E21ishmemx_iput_on_queueN4sycl5eventEP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_iput_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E23ishmemx_iput_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRK5Group">ishmemx_iput_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv425ishmemx_iputSIZE_on_queuePvPKv9ptrdiff_t9ptrdiff_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_iputSIZE_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E27ishmemx_iputSIZE_work_groupvPvPKv9ptrdiff_t9ptrdiff_t6size_tiRK5Group">ishmemx_iputSIZE_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv430ishmemx_long_atomic_add_nbi_qpPllij">ishmemx_long_atomic_add_nbi_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv426ishmemx_long_atomic_add_qpPllij">ishmemx_long_atomic_add_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv432ishmemx_long_atomic_fetch_add_qpPllij">ishmemx_long_atomic_fetch_add_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv434ishmemx_longlong_atomic_add_nbi_qpPxxij">ishmemx_longlong_atomic_add_nbi_qp (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_max_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_max_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_max_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E29ishmemx_max_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_max_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E29ishmemx_max_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_min_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_min_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_min_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E29ishmemx_min_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_min_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E29ishmemx_min_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv417ishmemx_my_devicev">ishmemx_my_device (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E26ishmemx_or_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_or_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E26ishmemx_or_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E28ishmemx_or_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_or_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E28ishmemx_or_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="utility.html#_CPPv413ishmemx_printPKc">ishmemx_print (C++ function)</a>, <a href="utility.html#_CPPv413ishmemx_printPKc24ishmemx_print_msg_type_t">[1]</a>, <a href="utility.html#_CPPv413ishmemx_printPKclPKcPKc24ishmemx_print_msg_type_t">[2]</a>
+</li>
+      <li><a href="utility.html#_CPPv424ishmemx_print_msg_type_t">ishmemx_print_msg_type_t (C++ enum)</a>
+</li>
+      <li><a href="utility.html#_CPPv4N24ishmemx_print_msg_type_t5DEBUGE">ishmemx_print_msg_type_t::DEBUG (C++ type)</a>
+</li>
+      <li><a href="utility.html#_CPPv4N24ishmemx_print_msg_type_t5ERRORE">ishmemx_print_msg_type_t::ERROR (C++ type)</a>
+</li>
+      <li><a href="utility.html#_CPPv4N24ishmemx_print_msg_type_t6STDERRE">ishmemx_print_msg_type_t::STDERR (C++ type)</a>
+</li>
+      <li><a href="utility.html#_CPPv4N24ishmemx_print_msg_type_t6STDOUTE">ishmemx_print_msg_type_t::STDOUT (C++ type)</a>
+</li>
+      <li><a href="utility.html#_CPPv4N24ishmemx_print_msg_type_t7WARNINGE">ishmemx_print_msg_type_t::WARNING (C++ type)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E28ishmemx_prod_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_prod_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E28ishmemx_prod_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E30ishmemx_prod_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_prod_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E30ishmemx_prod_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E24ishmemx_put_nbi_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_put_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E26ishmemx_put_nbi_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_put_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E20ishmemx_put_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_put_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E31ishmemx_put_signal_nbi_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_put_signal_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I00E33ishmemx_put_signal_nbi_work_groupvP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_put_signal_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E27ishmemx_put_signal_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_put_signal_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I00E29ishmemx_put_signal_work_groupvP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_put_signal_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I00E22ishmemx_put_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_put_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv427ishmemx_putmem_nbi_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putmem_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv421ishmemx_putmem_nbi_qpPvPKv6size_tij">ishmemx_putmem_nbi_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv427ishmemx_putmem_nbi_subgroupPvPKv6size_tijbRKN4sycl9sub_groupEb">ishmemx_putmem_nbi_subgroup (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E29ishmemx_putmem_nbi_work_groupvPvPKv6size_ti">ishmemx_putmem_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E32ishmemx_putmem_nbi_work_group_qpvPvPKv6size_tiRK5Groupj">ishmemx_putmem_nbi_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv423ishmemx_putmem_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putmem_on_queue (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv417ishmemx_putmem_qpPvPKv6size_tij">ishmemx_putmem_qp (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv434ishmemx_putmem_signal_nbi_on_queuePvPKv6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putmem_signal_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E36ishmemx_putmem_signal_nbi_work_groupvPvPKv6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_putmem_signal_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv430ishmemx_putmem_signal_on_queuePvPKv6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putmem_signal_on_queue (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv424ishmemx_putmem_signal_qpPvPKv6size_tP8uint64_t8uint64_tiij">ishmemx_putmem_signal_qp (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E32ishmemx_putmem_signal_work_groupvPvPKv6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_putmem_signal_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E35ishmemx_putmem_signal_work_group_qpvPvPKv6size_tP8uint64_t8uint64_tiiRK5Groupj">ishmemx_putmem_signal_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E25ishmemx_putmem_work_groupvPvPKv6size_tiRK5Group">ishmemx_putmem_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E28ishmemx_putmem_work_group_qpvPvPKv6size_tiRK5Groupj">ishmemx_putmem_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv428ishmemx_putSIZE_nbi_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putSIZE_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E30ishmemx_putSIZE_nbi_work_groupvPvPKv6size_ti">ishmemx_putSIZE_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv424ishmemx_putSIZE_on_queuePvPKv6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putSIZE_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv435ishmemx_putSIZE_signal_nbi_on_queuePvPKv6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putSIZE_signal_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E37ishmemx_putSIZE_signal_nbi_work_groupvPvPKv6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_putSIZE_signal_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv431ishmemx_putSIZE_signal_on_queuePvPKv6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_putSIZE_signal_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E33ishmemx_putSIZE_signal_work_groupvPvPKv6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_putSIZE_signal_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E26ishmemx_putSIZE_work_groupvPvPKv6size_tiRK5Group">ishmemx_putSIZE_work_group (C++ function)</a>
+</li>
+      <li><a href="memory_ordering.html#_CPPv422ishmemx_quiet_on_queueRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_quiet_on_queue (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv416ishmemx_quiet_qpij">ishmemx_quiet_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv425ishmemx_quiet_subgroup_qpiRKN4sycl9sub_groupEj">ishmemx_quiet_subgroup_qp (C++ function)</a>
+</li>
+      <li><a href="memory_ordering.html#_CPPv424ishmemx_quiet_work_groupRK5Group">ishmemx_quiet_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E27ishmemx_quiet_work_group_qpviRK5Groupj">ishmemx_quiet_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv422ishmemx_runtime_type_t">ishmemx_runtime_type_t (C++ enum)</a>
+</li>
+      <li><a href="signaling.html#_CPPv418ishmemx_signal_addP8uint64_t8uint64_ti">ishmemx_signal_add (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv418ishmemx_signal_setP8uint64_t8uint64_ti">ishmemx_signal_set (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv434ishmemx_signal_wait_until_on_queueP8uint64_ti8uint64_tP8uint64_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_signal_wait_until_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv436ishmemx_signal_wait_until_work_groupP8uint64_ti8uint64_tRK5Group">ishmemx_signal_wait_until_work_group (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E39ishmemx_signal_wait_until_work_group_qp8uint64_tP8uint64_ti8uint64_tiRK5Groupj">ishmemx_signal_wait_until_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_sum_exscan_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_sum_exscan_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_sum_exscan_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_sum_inscan_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_sum_inscan_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_sum_inscan_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_sum_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_sum_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_sum_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E29ishmemx_sum_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_sum_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E29ishmemx_sum_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv425ishmemx_sync_all_on_queueRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_sync_all_on_queue (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_sync_all_work_groupvRK5Group">ishmemx_sync_all_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv426ishmemx_team_sync_on_queue13ishmem_team_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_team_sync_on_queue (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E28ishmemx_team_sync_work_groupv13ishmem_team_tRK5Group">ishmemx_team_sync_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E34ishmemx_test_all_vector_work_groupiP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_test_all_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E27ishmemx_test_all_work_groupiP4TYPE6size_tPKii4TYPERK5Group">ishmemx_test_all_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E34ishmemx_test_any_vector_work_group6size_tP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_test_any_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E27ishmemx_test_any_work_group6size_tP4TYPE6size_tPKii4TYPERK5Group">ishmemx_test_any_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E35ishmemx_test_some_vector_work_group6size_tP4TYPE6size_tP6size_tPKiiPK4TYPERK5Group">ishmemx_test_some_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E28ishmemx_test_some_work_group6size_tP4TYPE6size_tP6size_tPKii4TYPERK5Group">ishmemx_test_some_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E23ishmemx_test_work_groupiP4TYPEi4TYPERK5Group">ishmemx_test_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv434ishmemx_TYPENAME_alltoall_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_alltoall_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv434ishmemx_TYPENAME_alltoall_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E36ishmemx_TYPENAME_alltoall_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_alltoall_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E36ishmemx_TYPENAME_alltoall_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_and_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_and_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_and_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_and_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_and_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_and_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv435ishmemx_TYPENAME_broadcast_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tiPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_broadcast_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv435ishmemx_TYPENAME_broadcast_on_queueP4TYPEPK4TYPE6size_tiPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E37ishmemx_TYPENAME_broadcast_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_TYPENAME_broadcast_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E37ishmemx_TYPENAME_broadcast_work_groupiP4TYPEPK4TYPE6size_tiRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv433ishmemx_TYPENAME_collect_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_collect_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv433ishmemx_TYPENAME_collect_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E35ishmemx_TYPENAME_collect_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_collect_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E35ishmemx_TYPENAME_collect_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv434ishmemx_TYPENAME_fcollect_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_fcollect_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv434ishmemx_TYPENAME_fcollect_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E36ishmemx_TYPENAME_fcollect_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_fcollect_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E36ishmemx_TYPENAME_fcollect_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv433ishmemx_TYPENAME_get_nbi_on_queueP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_get_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E35ishmemx_TYPENAME_get_nbi_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_TYPENAME_get_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv429ishmemx_TYPENAME_get_on_queueP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_get_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E31ishmemx_TYPENAME_get_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_TYPENAME_get_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv422ishmemx_TYPENAME_ibgetP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_ti">ishmemx_TYPENAME_ibget (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv431ishmemx_TYPENAME_ibget_on_queueP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_ibget_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E33ishmemx_TYPENAME_ibget_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRK5Group">ishmemx_TYPENAME_ibget_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv422ishmemx_TYPENAME_ibputP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_ti">ishmemx_TYPENAME_ibput (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv431ishmemx_TYPENAME_ibput_on_queueP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_ibput_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E33ishmemx_TYPENAME_ibput_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_t6size_tiRK5Group">ishmemx_TYPENAME_ibput_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv430ishmemx_TYPENAME_iget_on_queueP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_iget_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E32ishmemx_TYPENAME_iget_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRK5Group">ishmemx_TYPENAME_iget_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv430ishmemx_TYPENAME_iput_on_queueP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_iput_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E32ishmemx_TYPENAME_iput_work_groupvP4TYPEPK4TYPE9ptrdiff_t9ptrdiff_t6size_tiRK5Group">ishmemx_TYPENAME_iput_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_max_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_max_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_max_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_max_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_max_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_max_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_min_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_min_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_min_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_min_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_min_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_min_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv435ishmemx_TYPENAME_or_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_or_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv435ishmemx_TYPENAME_or_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E37ishmemx_TYPENAME_or_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_or_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E37ishmemx_TYPENAME_or_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv437ishmemx_TYPENAME_prod_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_prod_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv437ishmemx_TYPENAME_prod_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E39ishmemx_TYPENAME_prod_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_prod_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E39ishmemx_TYPENAME_prod_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="rma.html#_CPPv433ishmemx_TYPENAME_put_nbi_on_queueP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_put_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E35ishmemx_TYPENAME_put_nbi_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_TYPENAME_put_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv429ishmemx_TYPENAME_put_on_queueP4TYPEPK4TYPE6size_tiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_put_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv440ishmemx_TYPENAME_put_signal_nbi_on_queueP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_put_signal_nbi_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E42ishmemx_TYPENAME_put_signal_nbi_work_groupvP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_TYPENAME_put_signal_nbi_work_group (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv436ishmemx_TYPENAME_put_signal_on_queueP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_put_signal_on_queue (C++ function)</a>
+</li>
+      <li><a href="signaling.html#_CPPv4I0E38ishmemx_TYPENAME_put_signal_work_groupvP4TYPEPK4TYPE6size_tP8uint64_t8uint64_tiiRK5Group">ishmemx_TYPENAME_put_signal_work_group (C++ function)</a>
+</li>
+      <li><a href="rma.html#_CPPv4I0E31ishmemx_TYPENAME_put_work_groupvP4TYPEPK4TYPE6size_tiRK5Group">ishmemx_TYPENAME_put_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_sum_exscan_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_sum_exscan_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_sum_exscan_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_sum_inscan_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_sum_inscan_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_sum_inscan_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_sum_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_sum_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_sum_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_sum_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_sum_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_sum_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E43ishmemx_TYPENAME_test_all_vector_work_groupiP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_TYPENAME_test_all_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E36ishmemx_TYPENAME_test_all_work_groupiP4TYPE6size_tPKii4TYPERK5Group">ishmemx_TYPENAME_test_all_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E43ishmemx_TYPENAME_test_any_vector_work_group6size_tP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_TYPENAME_test_any_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E36ishmemx_TYPENAME_test_any_work_group6size_tP4TYPE6size_tPKii4TYPERK5Group">ishmemx_TYPENAME_test_any_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E44ishmemx_TYPENAME_test_some_vector_work_group6size_tP4TYPE6size_tP6size_tPKiiPK4TYPERK5Group">ishmemx_TYPENAME_test_some_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E37ishmemx_TYPENAME_test_some_work_group6size_tP4TYPE6size_tP6size_tPKii4TYPERK5Group">ishmemx_TYPENAME_test_some_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E32ishmemx_TYPENAME_test_work_groupiP4TYPEi4TYPERK5Group">ishmemx_TYPENAME_test_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv440ishmemx_TYPENAME_wait_until_all_on_queueP4TYPE6size_tPKii4TYPERN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_all_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv447ishmemx_TYPENAME_wait_until_all_on_vector_queueP4TYPE6size_tPKiiPK4TYPERN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_all_on_vector_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E49ishmemx_TYPENAME_wait_until_all_vector_work_groupvP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_TYPENAME_wait_until_all_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E42ishmemx_TYPENAME_wait_until_all_work_groupvP4TYPE6size_tPKii4TYPERK5Group">ishmemx_TYPENAME_wait_until_all_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv440ishmemx_TYPENAME_wait_until_any_on_queueP4TYPE6size_tPKii4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_any_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv447ishmemx_TYPENAME_wait_until_any_vector_on_queueP4TYPE6size_tPKiiPK4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_any_vector_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E49ishmemx_TYPENAME_wait_until_any_vector_work_group6size_tP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_TYPENAME_wait_until_any_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E42ishmemx_TYPENAME_wait_until_any_work_group6size_tP4TYPE6size_tPKii4TYPERK5Group">ishmemx_TYPENAME_wait_until_any_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv436ishmemx_TYPENAME_wait_until_on_queueP4TYPEi4TYPERN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv441ishmemx_TYPENAME_wait_until_some_on_queueP4TYPE6size_tP6size_tPKii4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_some_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv448ishmemx_TYPENAME_wait_until_some_vector_on_queueP4TYPE6size_tP6size_tPKiiPK4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_wait_until_some_vector_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E50ishmemx_TYPENAME_wait_until_some_vector_work_group6size_tP4TYPE6size_tP6size_tPKiiPK4TYPERK5Group">ishmemx_TYPENAME_wait_until_some_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E43ishmemx_TYPENAME_wait_until_some_work_group6size_tP4TYPE6size_tP6size_tPKii4TYPERK5Group">ishmemx_TYPENAME_wait_until_some_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E38ishmemx_TYPENAME_wait_until_work_groupvP4TYPEi4TYPERK5Group">ishmemx_TYPENAME_wait_until_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv436ishmemx_TYPENAME_xor_reduce_on_queue13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_TYPENAME_xor_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv436ishmemx_TYPENAME_xor_reduce_on_queueP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_xor_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_TYPENAME_xor_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I0E38ishmemx_TYPENAME_xor_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv432ishmemx_uint64_atomic_add_nbi_qpP8uint64_t8uint64_tij">ishmemx_uint64_atomic_add_nbi_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv432ishmemx_uint64_atomic_set_nbi_qpP8uint64_t8uint64_tij">ishmemx_uint64_atomic_set_nbi_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E43ishmemx_uint64_atomic_set_nbi_work_group_qpvP8uint64_t8uint64_tiRK5Groupj">ishmemx_uint64_atomic_set_nbi_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv428ishmemx_uint64_wait_until_qpP8uint64_ti8uint64_tij">ishmemx_uint64_wait_until_qp (C++ function)</a>
+</li>
+      <li><a href="qp_pinned.html#_CPPv4I0E39ishmemx_uint64_wait_until_work_group_qpvP8uint64_ti8uint64_tiRK5Groupj">ishmemx_uint64_wait_until_work_group_qp (C++ function)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#_CPPv418ishmemx_uniqueid_t">ishmemx_uniqueid_t (C++ struct)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E31ishmemx_wait_until_all_on_queueN4sycl5eventEP4TYPE6size_tPKii4TYPERN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_all_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E38ishmemx_wait_until_all_vector_on_queueN4sycl5eventEP4TYPE6size_tPKiiPK4TYPERN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_all_vector_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E40ishmemx_wait_until_all_vector_work_groupvP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_wait_until_all_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E33ishmemx_wait_until_all_work_groupvP4TYPE6size_tPKii4TYPERK5Group">ishmemx_wait_until_all_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E31ishmemx_wait_until_any_on_queueN4sycl5eventEP4TYPE6size_tPKii4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_any_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E38ishmemx_wait_until_any_vector_on_queueN4sycl5eventEP4TYPE6size_tPKiiPK4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_any_vector_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E40ishmemx_wait_until_any_vector_work_group6size_tP4TYPE6size_tPKiiPK4TYPERK5Group">ishmemx_wait_until_any_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E33ishmemx_wait_until_any_work_group6size_tP4TYPE6size_tPKii4TYPERK5Group">ishmemx_wait_until_any_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E27ishmemx_wait_until_on_queueN4sycl5eventEP4TYPEi4TYPERN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E32ishmemx_wait_until_some_on_queueN4sycl5eventEP4TYPE6size_tP6size_tPKii4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_some_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I0E39ishmemx_wait_until_some_vector_on_queueN4sycl5eventEP4TYPE6size_tP6size_tPKiiPK4TYPEP6size_tRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_wait_until_some_vector_on_queue (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E41ishmemx_wait_until_some_vector_work_group6size_tP4TYPE6size_tP6size_tPKiiPK4TYPERK5Group">ishmemx_wait_until_some_vector_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E34ishmemx_wait_until_some_work_group6size_tP4TYPE6size_tP6size_tPKii4TYPERK5Group">ishmemx_wait_until_some_work_group (C++ function)</a>
+</li>
+      <li><a href="pt2pt_sync.html#_CPPv4I00E29ishmemx_wait_until_work_groupvP4TYPEi4TYPERK5Group">ishmemx_wait_until_work_group (C++ function)</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I0E27ishmemx_xor_reduce_on_queueN4sycl5eventE13ishmem_team_tP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">ishmemx_xor_reduce_on_queue (C++ function)</a>, <a href="collectives.html#_CPPv4I0E27ishmemx_xor_reduce_on_queueN4sycl5eventEP4TYPEPK4TYPE6size_tPiRN4sycl5queueERKNSt6vectorIN4sycl5eventEEE">[1]</a>
+</li>
+      <li><a href="collectives.html#_CPPv4I00E29ishmemx_xor_reduce_work_groupi13ishmem_team_tP4TYPEPK4TYPE6size_tRK5Group">ishmemx_xor_reduce_work_group (C++ function)</a>, <a href="collectives.html#_CPPv4I00E29ishmemx_xor_reduce_work_groupiP4TYPEPK4TYPE6size_tRK5Group">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.kind">kind (ishmem4py.Buffer property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_setup.html#ishmem4py.Version.libishmem_version">libishmem_version (ishmem4py.Version attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.BufferKind.LOCAL">LOCAL (ishmem4py.BufferKind attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.memory_resource">memory_resource (ishmem4py.Buffer property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="library_setup_exit_query.html#c.mpi_comm">mpi_comm (C var)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.my_pe">my_pe() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_setup.html#ishmem4py.n_pes">n_pes() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.Team.name">name (ishmem4py.Team attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="library_setup_exit_query.html#c.nranks">nranks (C var)</a>
+</li>
+      <li><a href="teams.html#c.num_contexts">num_contexts (C var)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.owner">owner (ishmem4py.Buffer property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.BufferKind.PEER">PEER (ishmem4py.BufferKind attribute)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.peer">peer() (ishmem4py.Buffer method)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.ptr">ptr (ishmem4py.Buffer property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.ptr">ptr() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_rma.html#ishmem4py.put">put() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_rma.html#ishmem4py.putmem">putmem() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_rma.html#ishmem4py.Queue">Queue (class in ishmem4py)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory_ordering.html#ishmem4py.quiet">quiet() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="library_setup_exit_query.html#c.rank">rank (C var)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.read">read() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.reduce">reduce() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.reducescatter">reducescatter() (in module ishmem4py)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.runtime">runtime (C var)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.size">size (ishmem4py.Buffer property)</a>
+</li>
+      <li><a href="ishmem4py_rma.html#ishmem4py.Queue.sycl_queue">sycl_queue (ishmem4py.Queue property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.BufferKind.SYMMETRIC">SYMMETRIC (ishmem4py.BufferKind attribute)</a>
+</li>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.sync">sync() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_collectives.html#ishmem4py.sync_all">sync_all() (in module ishmem4py)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_teams.html#ishmem4py.Team">Team (class in ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.TEAM_INVALID">TEAM_INVALID (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.team_my_pe">team_my_pe() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.team_n_pes">team_n_pes() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.TEAM_SHARED">TEAM_SHARED (in module ishmem4py)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_teams.html#ishmem4py.team_sync">team_sync() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.team_translate_pe">team_translate_pe() (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_teams.html#ishmem4py.TEAM_WORLD">TEAM_WORLD (in module ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_torch.html#ishmem4py.torch.tensor">tensor() (in module ishmem4py.torch)</a>
+</li>
+      <li><a href="ishmem4py_torch.html#ishmem4py.torch.tensor_base">tensor_base() (in module ishmem4py.torch)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="library_setup_exit_query.html#c.uid">uid (C var)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.InitStatus.UNINITIALIZED">UNINITIALIZED (ishmem4py.InitStatus attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="library_setup_exit_query.html#c.uniqueid">uniqueid (C var)</a>
+</li>
+      <li><a href="library_setup_exit_query.html#c.use_uid">use_uid (C var)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_teams.html#ishmem4py.Team.valid">valid (ishmem4py.Team property)</a>
+</li>
+      <li><a href="ishmem4py_setup.html#ishmem4py.Version.vendor_name">vendor_name (ishmem4py.Version attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_setup.html#ishmem4py.Version">Version (class in ishmem4py)</a>
+</li>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.view">view() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_rma.html#ishmem4py.Queue.wait">wait() (ishmem4py.Queue method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ishmem4py_memory.html#ishmem4py.Buffer.write">write() (ishmem4py.Buffer method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

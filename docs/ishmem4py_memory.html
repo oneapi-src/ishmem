@@ -1,0 +1,1633 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Memory Management (ishmem4py) &#8212; Intel SHMEM Programming Guide and API Reference</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=2572fa48"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ishmem4py_memory';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="oneapi-src.github.io/ishmem/ishmem4py_memory.html" />
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Teams (ishmem4py)" href="ishmem4py_teams.html" />
+    <link rel="prev" title="Library Setup, Exit, and Query (ishmem4py)" href="ishmem4py_setup.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.6.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-light" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+    <img src="_static/logo-classicblue-400px.png" class="logo__image only-dark pst-js-only" alt="Intel SHMEM Programming Guide and API Reference - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction / Essentials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming_model.html">Programming Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_model.html">Memory Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="execution_model.html">Execution Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported/Unsupported Features</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library Constants and Env Vars</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_constants.html">Library Constants</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Intel® SHMEM API</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="library_setup_exit_query.html">Library Setup, Exit, and Query Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thread_support.html">Thread Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_management.html">Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teams.html">Team Management Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rma.html">Remote Memory Access (RMA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="atomics.html">Atomic Memory Operations (AMO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signaling.html">Signaling Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collectives.html">Collective Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pt2pt_sync.html">Point-To-Point Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_ordering.html">Memory Ordering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qp_pinned.html">QP-Pinned Extensions (IBGDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">Utility Routines</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build, Write, and Run Programs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="building_ishmem.html">Building Intel® SHMEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_programs.html">Writing Intel® SHMEM Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling_and_running_programs.html">Compiling and Running Programs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Bindings (ishmem4py)</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py.html">Overview and Contents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_building.html">Building and Installing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_testing.html">Testing (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_setup.html">Library Setup, Exit, and Query (ishmem4py)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Memory Management (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_teams.html">Teams (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_rma.html">Remote Memory Access (RMA) (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_memory_ordering.html">Memory Ordering (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_collectives.html">Collectives (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_torch.html">Torch/XPU Interoperability (ishmem4py)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ishmem4py_types.html">Types and Exceptions (ishmem4py)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Acknowledgements / Copyright</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/ishmem4py_memory.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Memory Management (ishmem4py)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-buffer-object">The Buffer object</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-heap-itself">The heap itself</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#peer-buffers">Peer buffers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routines">Routines</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.buffer"><code class="docutils literal notranslate"><span class="pre">buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.free"><code class="docutils literal notranslate"><span class="pre">free()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.get_peer_buffer"><code class="docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.ptr"><code class="docutils literal notranslate"><span class="pre">ptr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.ishmem_ptr"><code class="docutils literal notranslate"><span class="pre">ishmem_ptr()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer"><code class="docutils literal notranslate"><span class="pre">Buffer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.from_handle"><code class="docutils literal notranslate"><span class="pre">Buffer.from_handle()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.handle"><code class="docutils literal notranslate"><span class="pre">Buffer.handle</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.ptr"><code class="docutils literal notranslate"><span class="pre">Buffer.ptr</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.size"><code class="docutils literal notranslate"><span class="pre">Buffer.size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.kind"><code class="docutils literal notranslate"><span class="pre">Buffer.kind</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.memory_resource"><code class="docutils literal notranslate"><span class="pre">Buffer.memory_resource</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.owner"><code class="docutils literal notranslate"><span class="pre">Buffer.owner</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.base"><code class="docutils literal notranslate"><span class="pre">Buffer.base</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.device_id"><code class="docutils literal notranslate"><span class="pre">Buffer.device_id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_device_accessible"><code class="docutils literal notranslate"><span class="pre">Buffer.is_device_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_host_accessible"><code class="docutils literal notranslate"><span class="pre">Buffer.is_host_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_managed"><code class="docutils literal notranslate"><span class="pre">Buffer.is_managed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_mapped"><code class="docutils literal notranslate"><span class="pre">Buffer.is_mapped</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.freed"><code class="docutils literal notranslate"><span class="pre">Buffer.freed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.view"><code class="docutils literal notranslate"><span class="pre">Buffer.view()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.__getitem__"><code class="docutils literal notranslate"><span class="pre">Buffer.__getitem__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.peer"><code class="docutils literal notranslate"><span class="pre">Buffer.peer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.as_tensor"><code class="docutils literal notranslate"><span class="pre">Buffer.as_tensor()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.read"><code class="docutils literal notranslate"><span class="pre">Buffer.read()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.write"><code class="docutils literal notranslate"><span class="pre">Buffer.write()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.copy_to"><code class="docutils literal notranslate"><span class="pre">Buffer.copy_to()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.copy_from"><code class="docutils literal notranslate"><span class="pre">Buffer.copy_from()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.fill"><code class="docutils literal notranslate"><span class="pre">Buffer.fill()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.__dlpack__"><code class="docutils literal notranslate"><span class="pre">Buffer.__dlpack__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.__dlpack_device__"><code class="docutils literal notranslate"><span class="pre">Buffer.__dlpack_device__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.close"><code class="docutils literal notranslate"><span class="pre">Buffer.close()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind"><code class="docutils literal notranslate"><span class="pre">BufferKind</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind.SYMMETRIC"><code class="docutils literal notranslate"><span class="pre">BufferKind.SYMMETRIC</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind.PEER"><code class="docutils literal notranslate"><span class="pre">BufferKind.PEER</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind.LOCAL"><code class="docutils literal notranslate"><span class="pre">BufferKind.LOCAL</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.allocate"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.allocate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.deallocate"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.deallocate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.device_id"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.device_id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.is_device_accessible"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_device_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.is_host_accessible"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_host_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.is_managed"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_managed</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="memory-management-ishmem4py">
+<span id="ishmem4py-memory"></span><h1>Memory Management (ishmem4py)<a class="headerlink" href="#memory-management-ishmem4py" title="Link to this heading">#</a></h1>
+<p>Allocation and release of symmetric heap storage.</p>
+<p><a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a> is the only allocator in the Python surface; it covers both
+<code class="docutils literal notranslate"><span class="pre">ishmem_malloc</span></code> and <code class="docutils literal notranslate"><span class="pre">ishmem_calloc</span></code> through its <code class="docutils literal notranslate"><span class="pre">zero</span></code> keyword.
+Allocation and release are collective: every PE must call <a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a> and
+<a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> the same number of times and in the same order, because that is
+what places the allocations at matching offsets across PEs.</p>
+<section id="the-buffer-object">
+<h2>The Buffer object<a class="headerlink" href="#the-buffer-object" title="Link to this heading">#</a></h2>
+<p>Everything symmetric is a <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a>. Symmetric memory is not exposed as
+a Python buffer, since it is not host-dereferenceable in every runtime mode, so
+move data with <a class="reference internal" href="#ishmem4py.Buffer.read" title="ishmem4py.Buffer.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.read()</span></code></a> and <a class="reference internal" href="#ishmem4py.Buffer.write" title="ishmem4py.Buffer.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.write()</span></code></a>, buffer to
+buffer with <a class="reference internal" href="#ishmem4py.Buffer.copy_to" title="ishmem4py.Buffer.copy_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.copy_to()</span></code></a> and <a class="reference internal" href="#ishmem4py.Buffer.copy_from" title="ishmem4py.Buffer.copy_from"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.copy_from()</span></code></a>, hand the
+object to the <a class="reference internal" href="ishmem4py_rma.html#ishmem4py-rma"><span class="std std-ref">RMA routines</span></a>, or export it to a framework
+with <a class="reference internal" href="#ishmem4py.Buffer.__dlpack__" title="ishmem4py.Buffer.__dlpack__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.__dlpack__()</span></code></a>. For symmetric storage that is also a
+<code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code>, see <a class="reference internal" href="ishmem4py_torch.html#ishmem4py-torch"><span class="std std-ref">Torch/XPU Interoperability (ishmem4py)</span></a>.</p>
+<p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> records an address
+(<a class="reference internal" href="#ishmem4py.Buffer.handle" title="ishmem4py.Buffer.handle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">handle</span></code></a>), a <a class="reference internal" href="#ishmem4py.Buffer.size" title="ishmem4py.Buffer.size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">size</span></code></a>, and the
+<a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">memory_resource</span></code></a> that produced them. It is constructed through
+<a class="reference internal" href="#ishmem4py.Buffer.from_handle" title="ishmem4py.Buffer.from_handle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_handle()</span></code></a> rather than by calling the class itself.
+The accessibility properties — <a class="reference internal" href="#ishmem4py.Buffer.is_device_accessible" title="ishmem4py.Buffer.is_device_accessible"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_device_accessible</span></code></a>,
+<a class="reference internal" href="#ishmem4py.Buffer.is_host_accessible" title="ishmem4py.Buffer.is_host_accessible"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_host_accessible</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.is_managed" title="ishmem4py.Buffer.is_managed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_managed</span></code></a>,
+<a class="reference internal" href="#ishmem4py.Buffer.is_mapped" title="ishmem4py.Buffer.is_mapped"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_mapped</span></code></a> — describe how the storage can be accessed.
+Symmetric heap storage has the following requirements and operations:</p>
+<ul class="simple">
+<li><p>Allocation and release are <strong>collective</strong>, so nothing is ever released
+implicitly. A free that ran on one PE and not another would hang the job, so
+<code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> requires <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.close" title="ishmem4py.Buffer.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.close()</span></code></a>, or a <code class="docutils literal notranslate"><span class="pre">with</span></code>
+block, and <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a> reports anything still live.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">queue</span></code> argument is ignored by allocation and release: they are host
+operations that no queue orders. Before freeing an allocation or exiting
+its <code class="docutils literal notranslate"><span class="pre">with</span></code> block, complete all queued operations that use its storage,
+including through views or tensors. See <a class="reference internal" href="ishmem4py_memory_ordering.html#ishmem4py-queued-buffer-lifetime"><span class="std std-ref">Buffer lifetime for queued operations</span></a>.</p></li>
+<li><p><a class="reference internal" href="#ishmem4py.Buffer.kind" title="ishmem4py.Buffer.kind"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kind</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.view" title="ishmem4py.Buffer.view"><code class="xref py py-meth docutils literal notranslate"><span class="pre">view()</span></code></a> and slicing,
+<a class="reference internal" href="#ishmem4py.Buffer.peer" title="ishmem4py.Buffer.peer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">peer()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.read" title="ishmem4py.Buffer.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.write" title="ishmem4py.Buffer.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a>,
+and <a class="reference internal" href="#ishmem4py.Buffer.as_tensor" title="ishmem4py.Buffer.as_tensor"><code class="xref py py-meth docutils literal notranslate"><span class="pre">as_tensor()</span></code></a> describe and manipulate the storage.
+<a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a> provides direct access to a peer’s allocation
+when supported by the runtime and topology.</p></li>
+</ul>
+<p>A buffer’s <a class="reference internal" href="#ishmem4py.Buffer.kind" title="ishmem4py.Buffer.kind"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kind</span></code></a> says what it refers to and who owns the
+storage:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SYMMETRIC</span></code></p></td>
+<td><p>An allocation of this PE’s symmetric heap, from <a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a>.
+Freeing it releases the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PEER</span></code></p></td>
+<td><p>A directly addressable window onto a peer’s copy, from
+<a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>. Device kernels load and store through
+<a class="reference internal" href="#ishmem4py.Buffer.handle" title="ishmem4py.Buffer.handle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">handle</span></code></a> with no RMA call. Freeing it does nothing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LOCAL</span></code></p></td>
+<td><p>A sub-range of another buffer, from <a class="reference internal" href="#ishmem4py.Buffer.view" title="ishmem4py.Buffer.view"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.view()</span></code></a> or a slice.
+Freeing it releases the whole <a class="reference internal" href="#ishmem4py.Buffer.base" title="ishmem4py.Buffer.base"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base</span></code></a> allocation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Views and peer windows borrow their storage rather than owning it: they name the
+allocation they came from as their <a class="reference internal" href="#ishmem4py.Buffer.owner" title="ishmem4py.Buffer.owner"><code class="xref py py-attr docutils literal notranslate"><span class="pre">owner</span></code></a>, and report
+<a class="reference internal" href="#ishmem4py.Buffer.freed" title="ishmem4py.Buffer.freed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freed</span></code></a> as soon as it is released — so a window left over from
+a freed allocation raises instead of reading memory that is no longer there. An
+allocation has no <a class="reference internal" href="#ishmem4py.Buffer.owner" title="ishmem4py.Buffer.owner"><code class="xref py py-attr docutils literal notranslate"><span class="pre">owner</span></code></a>;
+<a class="reference internal" href="#ishmem4py.Buffer.base" title="ishmem4py.Buffer.base"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base</span></code></a> is the same relation with the allocation itself
+substituted for <code class="docutils literal notranslate"><span class="pre">None</span></code>, so it always names a buffer.</p>
+<p><a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> closes every handle onto the allocation. A closed handle still
+answers <a class="reference internal" href="#ishmem4py.Buffer.freed" title="ishmem4py.Buffer.freed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freed</span></code></a> and <code class="docutils literal notranslate"><span class="pre">repr()</span></code>, and reports a
+<a class="reference internal" href="#ishmem4py.Buffer.size" title="ishmem4py.Buffer.size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">size</span></code></a> of zero, but operating on it raises
+<a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IshmemStateError</span></code></a> — and so does reading its <a class="reference internal" href="#ishmem4py.Buffer.handle" title="ishmem4py.Buffer.handle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">handle</span></code></a>,
+which would otherwise hand a stale address to a kernel or a native call long
+after the storage went away. A symmetric tensor backed by the allocation is
+emptied in place at the same time, for the same reason; see
+<a class="reference internal" href="ishmem4py_torch.html#ishmem4py-torch"><span class="std std-ref">Torch/XPU Interoperability (ishmem4py)</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span> <span class="k">as</span> <span class="n">buf</span><span class="p">:</span>
+    <span class="n">header</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">buf</span><span class="p">[:</span><span class="mi">64</span><span class="p">],</span> <span class="n">buf</span><span class="p">[</span><span class="mi">64</span><span class="p">:]</span>
+    <span class="n">header</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">descriptor</span><span class="p">)</span>
+
+    <span class="n">window</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">peer</span><span class="p">(</span><span class="n">pe</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">window</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">kernel</span><span class="p">(</span><span class="n">window</span><span class="o">.</span><span class="n">handle</span><span class="p">)</span>     <span class="c1"># device-side stores, no put()</span>
+</pre></div>
+</div>
+<p>A window’s <a class="reference internal" href="#ishmem4py.Buffer.handle" title="ishmem4py.Buffer.handle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">handle</span></code></a> is what a device kernel dereferences; it is
+not part of the calling PE’s symmetric heap and is not host-addressable — hence
+<a class="reference internal" href="#ishmem4py.Buffer.is_mapped" title="ishmem4py.Buffer.is_mapped"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_mapped</span></code></a> and never
+<a class="reference internal" href="#ishmem4py.Buffer.is_host_accessible" title="ishmem4py.Buffer.is_host_accessible"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_host_accessible</span></code></a>. A window is therefore a device-side object
+only: <a class="reference internal" href="#ishmem4py.Buffer.read" title="ishmem4py.Buffer.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.write" title="ishmem4py.Buffer.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.fill" title="ishmem4py.Buffer.fill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fill()</span></code></a>,
+and the copies raise on one. Reach the same bytes from the host through the local
+allocation the window came from, naming the peer explicitly —
+<code class="docutils literal notranslate"><span class="pre">buf.read(4,</span> <span class="pre">pe=1)</span></code>.</p>
+<p>A buffer records where memory lives, not which PE it belongs to. The PE is an
+argument to <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.put" title="ishmem4py.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>, <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.get" title="ishmem4py.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.peer" title="ishmem4py.Buffer.peer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">peer()</span></code></a>, and the
+copies, and is never carried on the handle.</p>
+<p>Slicing and <a class="reference internal" href="#ishmem4py.Buffer.view" title="ishmem4py.Buffer.view"><code class="xref py py-meth docutils literal notranslate"><span class="pre">view()</span></code></a> are the idiomatic way to address part of an
+allocation. The <code class="docutils literal notranslate"><span class="pre">dest_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">src_offset</span></code> arguments carried by
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.put" title="ishmem4py.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>, <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.get" title="ishmem4py.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a>, and the collectives predate them and are
+retained for compatibility.</p>
+</section>
+<section id="the-heap-itself">
+<h2>The heap itself<a class="headerlink" href="#the-heap-itself" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="#ishmem4py.IshmemMemoryResource" title="ishmem4py.IshmemMemoryResource"><code class="xref py py-class docutils literal notranslate"><span class="pre">IshmemMemoryResource</span></code></a> is the allocator <a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a> calls. There
+is one per PE, bound to the device selected by <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>. Every
+<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> carries it as its
+<a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">memory_resource</span></code></a>, and it is where to ask what the heap is made
+of — in particular <a class="reference internal" href="#ishmem4py.IshmemMemoryResource.is_host_accessible" title="ishmem4py.IshmemMemoryResource.is_host_accessible"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_host_accessible</span></code></a>, which
+follows <code class="docutils literal notranslate"><span class="pre">ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP</span></code>. Reach it through a buffer rather
+than constructing one:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">heap</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">memory_resource</span>
+<span class="n">heap</span><span class="o">.</span><span class="n">is_host_accessible</span>      <span class="c1"># False unless the heap is host USM</span>
+</pre></div>
+</div>
+</section>
+<section id="peer-buffers">
+<h2>Peer buffers<a class="headerlink" href="#peer-buffers" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a> is the Python spelling of <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code>. Whether a
+peer is directly addressable depends on the runtime and the topology, so it
+returns <code class="docutils literal notranslate"><span class="pre">None</span></code> rather than raising when it is not — treat it as an
+optimization to probe for, never something to depend on. <a class="reference internal" href="#ishmem4py.ptr" title="ishmem4py.ptr"><code class="xref py py-func docutils literal notranslate"><span class="pre">ptr()</span></code></a> and
+<a class="reference internal" href="#ishmem4py.ishmem_ptr" title="ishmem4py.ishmem_ptr"><code class="xref py py-func docutils literal notranslate"><span class="pre">ishmem_ptr()</span></code></a> are aliases, kept for the C naming.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">buffer</span></code></a></p></td>
+<td><p>Allocate <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes from the symmetric heap.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-obj docutils literal notranslate"><span class="pre">free</span></code></a></p></td>
+<td><p>Free a symmetric allocation previously returned by <a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_peer_buffer</span></code></a></p></td>
+<td><p>Return a directly addressable window onto <code class="docutils literal notranslate"><span class="pre">pe</span></code>'s copy of <code class="docutils literal notranslate"><span class="pre">buf</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ishmem4py.ptr" title="ishmem4py.ptr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ptr</span></code></a></p></td>
+<td><p>Alias for <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>, matching <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code>'s role.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ishmem4py.ishmem_ptr" title="ishmem4py.ishmem_ptr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ishmem_ptr</span></code></a></p></td>
+<td><p>Alias for <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>, matching Intel SHMEM's <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code> naming.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ishmem4py.IshmemMemoryResource" title="ishmem4py.IshmemMemoryResource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IshmemMemoryResource</span></code></a></p></td>
+<td><p>Allocator for this PE's Intel SHMEM symmetric heap.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="routines">
+<h2>Routines<a class="headerlink" href="#routines" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.buffer">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/memory.html#buffer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.buffer" title="Link to this definition">#</a></dt>
+<dd><p>Allocate <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes from the symmetric heap.</p>
+<p>Symmetric allocation is collective: every PE must call this the same number
+of times, in the same order, with the same sizes. The resulting allocations
+are at matching offsets on every PE, which is what makes them addressable
+as remote targets.</p>
+<p>Shorthand for <a class="reference internal" href="#ishmem4py.IshmemMemoryResource.allocate" title="ishmem4py.IshmemMemoryResource.allocate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">IshmemMemoryResource.allocate</span></code></a> on this PE’s initialized heap,
+and the allocator to reach for; the resource is there when you want to ask
+the heap about itself. The device is selected by <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>
+and cannot be changed by an allocation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>int</em>) – Number of bytes to allocate. Zero is valid and yields an empty
+allocation.</p></li>
+<li><p><strong>zero</strong> (<em>bool</em>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, the storage is zero-filled, as <code class="docutils literal notranslate"><span class="pre">ishmem_calloc</span></code>
+does. The default leaves the contents uninitialized.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#ishmem4py.BufferKind.SYMMETRIC" title="ishmem4py.BufferKind.SYMMETRIC"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SYMMETRIC</span></code></a> handle to the new
+allocation, to be released with <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">size</span></code> is negative.</p></li>
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemError" title="ishmem4py.IshmemError"><strong>IshmemError</strong></a> – If the symmetric heap could not satisfy the request.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">buf</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">counters</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="mi">8</span><span class="p">,</span> <span class="n">zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.free">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">free</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/memory.html#free"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.free" title="Link to this definition">#</a></dt>
+<dd><p>Free a symmetric allocation previously returned by <a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a>.</p>
+<p>Collective, like allocation: every PE must free the same allocations in the
+same order. All symmetric allocations must be freed before
+<a class="reference internal" href="ishmem4py_setup.html#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a>.</p>
+<p>Every handle onto the allocation is closed by this, including views and peer
+windows derived from it: they report <a class="reference internal" href="#ishmem4py.Buffer.freed" title="ishmem4py.Buffer.freed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freed</span></code></a>, and
+using one — or reading its <a class="reference internal" href="#ishmem4py.Buffer.ptr" title="ishmem4py.Buffer.ptr"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ptr</span></code></a> — raises. A
+symmetric tensor backed by the allocation is emptied in place, so that it
+cannot be read or written through afterwards. Tensor <em>views</em> the caller took
+of it cannot be reached from here and are left dangling; do not use them
+after freeing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>obj</strong> – The allocation to release. A view of an allocation is accepted and
+releases the whole allocation it belongs to, as is a symmetric
+tensor. Passing a <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> window does
+nothing, since the peer owns that storage.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or the allocation
+    has already been freed.</p></li>
+<li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">obj</span></code> is neither a <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> nor a
+    symmetric tensor.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.get_peer_buffer">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">get_peer_buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/memory.html#get_peer_buffer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.get_peer_buffer" title="Link to this definition">#</a></dt>
+<dd><p>Return a directly addressable window onto <code class="docutils literal notranslate"><span class="pre">pe</span></code>’s copy of <code class="docutils literal notranslate"><span class="pre">buf</span></code>.</p>
+<p>Some PE pairs — typically ranks sharing a node or a device — can address
+each other’s symmetric memory directly, which lets you bypass
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.put" title="ishmem4py.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a> and <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.get" title="ishmem4py.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a> and simply load and store.
+Whether that is possible depends on the runtime and the topology, so this is
+an optimization to probe for, never something to depend on.</p>
+<p>The window borrows the peer’s storage, so it does not need to be freed. It
+stops being usable when the local allocation it was derived from is freed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>buf</strong> (<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a>) – A live local symmetric allocation, or a view of one.</p></li>
+<li><p><strong>pe</strong> (<em>int</em>) – PE whose copy of <code class="docutils literal notranslate"><span class="pre">buf</span></code> should be addressed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> buffer covering the
+same span on <code class="docutils literal notranslate"><span class="pre">pe</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it is not directly addressable
+from this PE.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a> | None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or <code class="docutils literal notranslate"><span class="pre">buf</span></code> has
+    already been freed.</p></li>
+<li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">buf</span></code> is not a <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a>.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">buf</span></code> is itself a <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a>
+    window. Only a local allocation has a peer to resolve.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">window</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">get_peer_buffer</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">pe</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">window</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">window</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.ptr">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">ptr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/memory.html#ptr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.ptr" title="Link to this definition">#</a></dt>
+<dd><p>Alias for <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>, matching <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code>’s role.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symm</strong> (<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a>) – A live local symmetric allocation.</p></li>
+<li><p><strong>pe</strong> (<em>int</em>) – PE whose copy of <code class="docutils literal notranslate"><span class="pre">symm</span></code> should be addressed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whatever <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a> returns.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ishmem4py.ishmem_ptr">
+<span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">ishmem_ptr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/memory.html#ishmem_ptr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.ishmem_ptr" title="Link to this definition">#</a></dt>
+<dd><p>Alias for <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>, matching Intel SHMEM’s <code class="docutils literal notranslate"><span class="pre">ishmem_ptr</span></code> naming.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symm</strong> (<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a>) – A live local symmetric allocation.</p></li>
+<li><p><strong>pe</strong> (<em>int</em>) – PE whose copy of <code class="docutils literal notranslate"><span class="pre">symm</span></code> should be addressed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whatever <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a> returns.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ishmem4py.Buffer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">Buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A handle to a span of Intel SHMEM symmetric memory.</p>
+<p>Records an address, a size, and the <a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">memory_resource</span></code></a> that produced
+them. Constructed through <a class="reference internal" href="#ishmem4py.Buffer.from_handle" title="ishmem4py.Buffer.from_handle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_handle()</span></code></a> rather than by calling the
+class. Symmetric memory is not
+exposed as a Python buffer because it may not be host-dereferenceable in
+every runtime mode; move data with <a class="reference internal" href="#ishmem4py.Buffer.read" title="ishmem4py.Buffer.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a>, <a class="reference internal" href="#ishmem4py.Buffer.write" title="ishmem4py.Buffer.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a>,
+<a class="reference internal" href="#ishmem4py.Buffer.copy_to" title="ishmem4py.Buffer.copy_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">copy_to()</span></code></a>, and <a class="reference internal" href="#ishmem4py.Buffer.copy_from" title="ishmem4py.Buffer.copy_from"><code class="xref py py-meth docutils literal notranslate"><span class="pre">copy_from()</span></code></a>, or pass the object to
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.put" title="ishmem4py.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>, <a class="reference internal" href="ishmem4py_rma.html#ishmem4py.get" title="ishmem4py.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a>, and the collectives.</p>
+<p>What a handle refers to is given by <a class="reference internal" href="#ishmem4py.Buffer.kind" title="ishmem4py.Buffer.kind"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kind</span></code></a>.
+Only a <a class="reference internal" href="#ishmem4py.BufferKind.SYMMETRIC" title="ishmem4py.BufferKind.SYMMETRIC"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SYMMETRIC</span></code></a> buffer
+owns storage; views and peer windows borrow it from their <a class="reference internal" href="#ishmem4py.Buffer.owner" title="ishmem4py.Buffer.owner"><code class="xref py py-attr docutils literal notranslate"><span class="pre">owner</span></code></a> and
+report <a class="reference internal" href="#ishmem4py.Buffer.freed" title="ishmem4py.Buffer.freed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freed</span></code></a> as soon as that allocation is released.</p>
+<p>Symmetric allocation and release are <strong>collective</strong>: a free that ran on
+one PE and not another would hang the job. So nothing here is released
+implicitly. Every allocation must be released with <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> —
+or <a class="reference internal" href="#ishmem4py.Buffer.close" title="ishmem4py.Buffer.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a>, or a <code class="docutils literal notranslate"><span class="pre">with</span></code> block — before <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.finalize" title="ishmem4py.finalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">finalize()</span></code></a>,
+which reports anything still live.</p>
+<p>Releasing an allocation closes every handle onto it. A closed handle keeps
+answering <a class="reference internal" href="#ishmem4py.Buffer.freed" title="ishmem4py.Buffer.freed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freed</span></code></a> and <code class="docutils literal notranslate"><span class="pre">repr()</span></code>, and reports a <a class="reference internal" href="#ishmem4py.Buffer.size" title="ishmem4py.Buffer.size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">size</span></code></a> of zero,
+but every operation on it raises <a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><code class="xref py py-class docutils literal notranslate"><span class="pre">IshmemStateError</span></code></a> — and
+so does reading <a class="reference internal" href="#ishmem4py.Buffer.handle" title="ishmem4py.Buffer.handle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">handle</span></code></a>, rather than handing out an address that no
+longer refers to anything.</p>
+<p class="rubric">Example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span> <span class="k">as</span> <span class="n">buf</span><span class="p">:</span>
+    <span class="n">buf</span><span class="p">[:</span><span class="mi">16</span><span class="p">]</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+    <span class="n">window</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">peer</span><span class="p">(</span><span class="n">pe</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.from_handle">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.BufferKind" title="ishmem4py._common.BufferKind"><span class="pre">BufferKind</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">BufferKind.SYMMETRIC</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.from_handle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.from_handle" title="Link to this definition">#</a></dt>
+<dd><p>Wrap an existing symmetric address as a <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a>.</p>
+<p>Nothing is allocated or validated: the caller is asserting that
+<code class="docutils literal notranslate"><span class="pre">[ptr,</span> <span class="pre">ptr</span> <span class="pre">+</span> <span class="pre">size)</span></code> is symmetric memory that will outlive the handle.
+Allocating instead —
+<a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a>, or
+<a class="reference internal" href="#ishmem4py.IshmemMemoryResource.allocate" title="ishmem4py.IshmemMemoryResource.allocate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">IshmemMemoryResource.allocate</span></code></a> — is almost always what you
+want; this exists for memory that reached Python by another route.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ptr</strong> (<em>int</em>) – Address of the span, in the calling PE’s address space.</p></li>
+<li><p><strong>size</strong> (<em>int</em>) – Length of the span in bytes.</p></li>
+<li><p><strong>mr</strong> – The <a class="reference internal" href="#ishmem4py.IshmemMemoryResource" title="ishmem4py.IshmemMemoryResource"><code class="xref py py-class docutils literal notranslate"><span class="pre">IshmemMemoryResource</span></code></a> this memory came
+from, which is also what makes the buffer releasable: without
+one, <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> and <a class="reference internal" href="#ishmem4py.Buffer.close" title="ishmem4py.Buffer.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a> close the handle
+but free nothing, since there is no allocator to hand the
+storage back to. <code class="docutils literal notranslate"><span class="pre">None</span></code> also makes <a class="reference internal" href="#ishmem4py.Buffer.device_id" title="ishmem4py.Buffer.device_id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">device_id</span></code></a> fall back
+to the device <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a> bound.</p></li>
+<li><p><strong>owner</strong> (<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a><em> | </em><em>None</em>) – The allocation this span borrows from, for a view or a peer
+window. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the buffer owns its own storage.</p></li>
+<li><p><strong>kind</strong> (<a class="reference internal" href="#ishmem4py.BufferKind" title="ishmem4py._common.BufferKind"><em>BufferKind</em></a>) – Which <a class="reference internal" href="#ishmem4py.BufferKind" title="ishmem4py.BufferKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">BufferKind</span></code></a> of handle to make. An
+<code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> extension; the default owns its storage and is
+released by <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new handle.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.handle">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#ishmem4py.Buffer.handle" title="Link to this definition">#</a></dt>
+<dd><p>Address of this span in the calling PE’s address space.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If the underlying allocation has been freed. The
+    address would dangle, so a closed handle refuses to produce one
+    rather than let it reach a kernel or a native call.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.ptr">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ptr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#ishmem4py.Buffer.ptr" title="Link to this definition">#</a></dt>
+<dd><p>Alias for <a class="reference internal" href="#ishmem4py.Buffer.handle" title="ishmem4py.Buffer.handle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">handle</span></code></a>, matching Intel SHMEM’s pointer naming.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.size">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#ishmem4py.Buffer.size" title="Link to this definition">#</a></dt>
+<dd><p>Size of this span in bytes, or zero once it has been freed.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.kind">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#ishmem4py.BufferKind" title="ishmem4py._common.BufferKind"><span class="pre">BufferKind</span></a></span><a class="headerlink" href="#ishmem4py.Buffer.kind" title="Link to this definition">#</a></dt>
+<dd><p>Which <a class="reference internal" href="#ishmem4py.BufferKind" title="ishmem4py.BufferKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">BufferKind</span></code></a> of handle this is.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.memory_resource">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">memory_resource</span></span><a class="headerlink" href="#ishmem4py.Buffer.memory_resource" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="#ishmem4py.IshmemMemoryResource" title="ishmem4py.IshmemMemoryResource"><code class="xref py py-class docutils literal notranslate"><span class="pre">IshmemMemoryResource</span></code></a> this span came from.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> for a buffer built by <a class="reference internal" href="#ishmem4py.Buffer.from_handle" title="ishmem4py.Buffer.from_handle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_handle()</span></code></a> without one.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.owner">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">owner</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ishmem4py.Buffer.owner" title="Link to this definition">#</a></dt>
+<dd><p>The allocation this span borrows storage from.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> when this buffer owns its own storage. A view or a peer window
+reports the allocation it came from. See
+<a class="reference internal" href="#ishmem4py.Buffer.base" title="ishmem4py.Buffer.base"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base</span></code></a> for the same relation resolved to a buffer in every case.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.base">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">base</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span><a class="headerlink" href="#ishmem4py.Buffer.base" title="Link to this definition">#</a></dt>
+<dd><p>The owning allocation this span belongs to, or <code class="docutils literal notranslate"><span class="pre">self</span></code> if it is one.</p>
+<p><a class="reference internal" href="#ishmem4py.Buffer.owner" title="ishmem4py.Buffer.owner"><code class="xref py py-attr docutils literal notranslate"><span class="pre">owner</span></code></a> with <code class="docutils literal notranslate"><span class="pre">self</span></code> substituted for <code class="docutils literal notranslate"><span class="pre">None</span></code>, so that
+<code class="docutils literal notranslate"><span class="pre">buf.base</span></code> always names the allocation whose lifetime governs this
+handle.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.device_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">device_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#ishmem4py.Buffer.device_id" title="Link to this definition">#</a></dt>
+<dd><p>XPU device ordinal this memory lives on.</p>
+<p>Taken from the buffer’s <a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">memory_resource</span></code></a>, falling back to the
+device <a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a> selected when there is none.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.is_device_accessible">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_device_accessible</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.Buffer.is_device_accessible" title="Link to this definition">#</a></dt>
+<dd><p>Always <code class="docutils literal notranslate"><span class="pre">True</span></code>. The symmetric heap exists to be read by kernels.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.is_host_accessible">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_host_accessible</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.Buffer.is_host_accessible" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when this buffer’s address can be dereferenced on the host.</p>
+<p>Follows the heap’s <a class="reference internal" href="#ishmem4py.IshmemMemoryResource.is_host_accessible" title="ishmem4py.IshmemMemoryResource.is_host_accessible"><code class="xref py py-attr docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_host_accessible</span></code></a> — that is,
+<code class="docutils literal notranslate"><span class="pre">ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP</span></code>. Two cases answer <code class="docutils literal notranslate"><span class="pre">False</span></code>
+without asking: a <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> window, whose
+address is mapped for device kernels only, and a buffer with no
+<a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">memory_resource</span></code></a>, which has no heap to answer for it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p></li>
+<li><p><strong>RuntimeError</strong> – If the native queue bridge is unavailable.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.is_managed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_managed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.Buffer.is_managed" title="Link to this definition">#</a></dt>
+<dd><p>Always <code class="docutils literal notranslate"><span class="pre">False</span></code>. The symmetric heap is never shared USM.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.is_mapped">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_mapped</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.Buffer.is_mapped" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for a peer window, which is a mapping of a peer’s storage.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.freed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">freed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.Buffer.freed" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> once the underlying allocation has been released.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.view">
+<span class="sig-name descname"><span class="pre">view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.view"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.view" title="Link to this definition">#</a></dt>
+<dd><p>Return a handle to a sub-range of this buffer, without copying.</p>
+<p>The view borrows this buffer’s storage: it does not need to be freed,
+and it stops being usable when the underlying allocation is. A view of a
+<a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> window is itself a peer window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>offset</strong> (<em>int</em>) – Byte offset into this buffer where the view starts.</p></li>
+<li><p><strong>size</strong> (<em>int</em><em> | </em><em>None</em>) – Length of the view in bytes. <code class="docutils literal notranslate"><span class="pre">None</span></code> runs to the end.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The sub-range.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If the underlying allocation has been freed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">offset</span></code> is negative or the span extends past the
+    end of this buffer.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.__getitem__">
+<span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.__getitem__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.__getitem__" title="Link to this definition">#</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">self.view(...)</span></code> for a contiguous byte slice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.peer">
+<span class="sig-name descname"><span class="pre">peer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.peer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.peer" title="Link to this definition">#</a></dt>
+<dd><p>Return a directly addressable window onto <code class="docutils literal notranslate"><span class="pre">pe</span></code>’s copy of this span.</p>
+<p>See <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>, which this forwards to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pe</strong> (<em>int</em>) – PE whose copy of this allocation should be addressed.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> buffer, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> when <code class="docutils literal notranslate"><span class="pre">pe</span></code> is not directly addressable from this PE.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.as_tensor">
+<span class="sig-name descname"><span class="pre">as_tensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.as_tensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.as_tensor" title="Link to this definition">#</a></dt>
+<dd><p>View this buffer’s storage as a <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code>, without copying.</p>
+<p>The inverse of <a class="reference internal" href="ishmem4py_torch.html#ishmem4py.torch.buffer_of" title="ishmem4py.torch.buffer_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer_of()</span></code></a>. The tensor aliases the
+symmetric memory rather than owning it, so it dangles if the allocation
+is freed while the tensor is still in use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shape</strong> – Tensor shape, as an <code class="docutils literal notranslate"><span class="pre">int</span></code> or an iterable of <code class="docutils literal notranslate"><span class="pre">int</span></code>.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> gives a one-dimensional tensor spanning the buffer.</p></li>
+<li><p><strong>dtype</strong> – Element type. Defaults to <code class="docutils literal notranslate"><span class="pre">torch.get_default_dtype()</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An XPU tensor over this buffer’s storage.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If the underlying allocation has been freed.</p></li>
+<li><p><strong>RuntimeError</strong> – If PyTorch is not installed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">shape</span></code> and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> need more bytes than the
+    buffer holds, or the buffer does not hold a whole number of
+    elements.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.read" title="Link to this definition">#</a></dt>
+<dd><p>Fetch bytes from this buffer into a new <code class="docutils literal notranslate"><span class="pre">bytes</span></code> object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>int</em><em> | </em><em>None</em>) – Number of bytes to read. <code class="docutils literal notranslate"><span class="pre">None</span></code> reads from <code class="docutils literal notranslate"><span class="pre">offset</span></code> to
+the end of the buffer.</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) – Byte offset into this buffer to read from.</p></li>
+<li><p><strong>pe</strong> (<em>int</em><em> | </em><em>None</em>) – PE to read from. Defaults to the calling PE, which makes this a
+local read; pass a peer rank to fetch remote data.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bytes that were read.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> window cannot be read from the
+host: its <a class="reference internal" href="#ishmem4py.ptr" title="ishmem4py.ptr"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ptr</span></code></a> is addressable from device kernels, but it is
+not a symmetric operand. Read the local allocation the window came
+from, naming the peer explicitly with <code class="docutils literal notranslate"><span class="pre">pe</span></code>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or the
+    underlying allocation has already been freed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">offset</span></code> is negative, the requested span extends
+    past the end of the buffer, or this is a peer window.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.write" title="Link to this definition">#</a></dt>
+<dd><p>Store bytes from a Python buffer into this buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Any contiguous buffer to copy from — <code class="docutils literal notranslate"><span class="pre">bytes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bytearray</span></code>, <code class="docutils literal notranslate"><span class="pre">memoryview</span></code>, another <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a>, or a
+symmetric tensor.</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) – Byte offset into this buffer to write at.</p></li>
+<li><p><strong>pe</strong> (<em>int</em><em> | </em><em>None</em>) – PE to write to. Defaults to the calling PE, which makes this a
+local write; pass a peer rank to push data remotely.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of bytes written.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or the
+    underlying allocation has already been freed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">offset</span></code> is negative, <code class="docutils literal notranslate"><span class="pre">data</span></code> extends past the end
+    of the buffer, or this is a peer window.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A <a class="reference internal" href="#ishmem4py.BufferKind.PEER" title="ishmem4py.BufferKind.PEER"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PEER</span></code></a> window cannot be written from
+the host: its <a class="reference internal" href="#ishmem4py.ptr" title="ishmem4py.ptr"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ptr</span></code></a> is addressable from device kernels, but it
+is not a symmetric operand. Write the local allocation the window
+came from, naming the peer explicitly with <code class="docutils literal notranslate"><span class="pre">pe</span></code>.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.copy_to">
+<span class="sig-name descname"><span class="pre">copy_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.copy_to"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.copy_to" title="Link to this definition">#</a></dt>
+<dd><p>Copy this buffer’s contents into <code class="docutils literal notranslate"><span class="pre">dst</span></code>, without going through the host.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pe</span></code> says whose copy of <code class="docutils literal notranslate"><span class="pre">dst</span></code> to write into, and defaults to the
+calling PE.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dst</strong> (<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a><em> | </em><em>None</em>) – Destination buffer. Must be at least <a class="reference internal" href="#ishmem4py.Buffer.size" title="ishmem4py.Buffer.size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">size</span></code></a> bytes.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> allocates one from this buffer’s
+<a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">memory_resource</span></code></a> — which is <strong>collective</strong>, so every PE
+must reach that call together; pass an existing <code class="docutils literal notranslate"><span class="pre">dst</span></code> if that
+is not what you want.</p></li>
+<li><p><strong>pe</strong> (<em>int</em><em> | </em><em>None</em>) – PE whose copy of <code class="docutils literal notranslate"><span class="pre">dst</span></code> to write into. Defaults to the calling
+PE, which makes this a local copy.</p></li>
+<li><p><strong>queue</strong> – Optional <code class="docutils literal notranslate"><span class="pre">torch.xpu.Stream</span></code> or
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.Queue" title="ishmem4py.Queue"><code class="xref py py-class docutils literal notranslate"><span class="pre">Queue</span></code></a>. When given, the copy is enqueued
+rather than issued on the host.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">dst</span></code>, or the buffer that was allocated for it.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or either
+    buffer has been freed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">dst</span></code> is too small, or either side is a peer window.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.copy_from">
+<span class="sig-name descname"><span class="pre">copy_from</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.copy_from"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.copy_from" title="Link to this definition">#</a></dt>
+<dd><p>Copy <code class="docutils literal notranslate"><span class="pre">src</span></code>’s contents into this buffer, without going through the host.</p>
+<p>The mirror of <a class="reference internal" href="#ishmem4py.Buffer.copy_to" title="ishmem4py.Buffer.copy_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">copy_to()</span></code></a>, and the direction that reads remotely:
+<code class="docutils literal notranslate"><span class="pre">pe</span></code> names whose copy of <code class="docutils literal notranslate"><span class="pre">src</span></code> to pull from.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>src</strong> (<a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><em>Buffer</em></a>) – Source buffer. Must be no larger than <a class="reference internal" href="#ishmem4py.Buffer.size" title="ishmem4py.Buffer.size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">size</span></code></a>.</p></li>
+<li><p><strong>pe</strong> (<em>int</em><em> | </em><em>None</em>) – PE whose copy of <code class="docutils literal notranslate"><span class="pre">src</span></code> to read. Defaults to the calling PE.</p></li>
+<li><p><strong>queue</strong> – Optional <code class="docutils literal notranslate"><span class="pre">torch.xpu.Stream</span></code> or
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.Queue" title="ishmem4py.Queue"><code class="xref py py-class docutils literal notranslate"><span class="pre">Queue</span></code></a>. When given, the copy is enqueued
+rather than issued on the host.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or either
+    buffer has been freed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">src</span></code> is too large, or either side is a peer window.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.fill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.fill" title="Link to this definition">#</a></dt>
+<dd><p>Fill this buffer with a repeating byte pattern.</p>
+<p>The pattern is built on the host and written with a single
+<a class="reference internal" href="ishmem4py_rma.html#ishmem4py.put" title="ishmem4py.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>, so there is no queue to order it against.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – An <code class="docutils literal notranslate"><span class="pre">int</span></code> in <code class="docutils literal notranslate"><span class="pre">range(256)</span></code>, or a contiguous byte pattern
+that divides this buffer’s <a class="reference internal" href="#ishmem4py.Buffer.size" title="ishmem4py.Buffer.size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">size</span></code></a> evenly.</p></li>
+<li><p><strong>pe</strong> (<em>int</em><em> | </em><em>None</em>) – PE whose copy of this buffer to fill. Defaults to the calling PE.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized, or the
+    underlying allocation has been freed.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">value</span></code> is out of range, empty, or does not tile
+    this buffer exactly, or this is a peer window.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.__dlpack__">
+<span class="sig-name descname"><span class="pre">__dlpack__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dl_device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.__dlpack__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.__dlpack__" title="Link to this definition">#</a></dt>
+<dd><p>Export this buffer to a DLPack consumer, without copying.</p>
+<p>The buffer is described as a one-dimensional <code class="docutils literal notranslate"><span class="pre">uint8</span></code> array on its
+<a class="reference internal" href="#ishmem4py.Buffer.device_id" title="ishmem4py.Buffer.device_id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">device_id</span></code></a>, which the consumer reinterprets:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">dlpack</span><span class="o">.</span><span class="n">from_dlpack</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stream</strong> – Accepted and ignored. Intel SHMEM completion is host-driven,
+so order device work with <a class="reference internal" href="ishmem4py_memory_ordering.html#ishmem4py.quiet" title="ishmem4py.quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">quiet()</span></code></a> and the
+framework’s own stream APIs rather than through DLPack.</p></li>
+<li><p><strong>max_version</strong> – Accepted and ignored; this exporter always produces an
+unversioned <code class="docutils literal notranslate"><span class="pre">dltensor</span></code> capsule, which consumers must accept as
+the fallback.</p></li>
+<li><p><strong>dl_device</strong> – Must be <code class="docutils literal notranslate"><span class="pre">None</span></code> or this buffer’s own device; symmetric
+memory cannot be exported onto a different one.</p></li>
+<li><p><strong>copy</strong> – Must be <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>. Exporting is always a view.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <code class="docutils literal notranslate"><span class="pre">dltensor</span></code> <code class="docutils literal notranslate"><span class="pre">PyCapsule</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If the underlying allocation has been freed.</p></li>
+<li><p><strong>BufferError</strong> – If <code class="docutils literal notranslate"><span class="pre">dl_device</span></code> or <code class="docutils literal notranslate"><span class="pre">copy</span></code> ask for something this
+    exporter cannot do.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.__dlpack_device__">
+<span class="sig-name descname"><span class="pre">__dlpack_device__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.__dlpack_device__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.__dlpack_device__" title="Link to this definition">#</a></dt>
+<dd><p>Return the DLPack <code class="docutils literal notranslate"><span class="pre">(device_type,</span> <span class="pre">device_id)</span></code> for this buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">kDLOneAPI</span></code> (14) and the XPU ordinal.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, int]</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If the underlying allocation has been freed.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.Buffer.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/_common.html#Buffer.close"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.Buffer.close" title="Link to this definition">#</a></dt>
+<dd><p>Release this buffer’s allocation if it owns one.</p>
+<p>A no-op for views and peer windows, which borrow their storage, and for
+an allocation that is already freed. This is what <code class="docutils literal notranslate"><span class="pre">with</span></code> blocks call,
+and it is equivalent to <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> for a
+<a class="reference internal" href="#ishmem4py.BufferKind.SYMMETRIC" title="ishmem4py.BufferKind.SYMMETRIC"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SYMMETRIC</span></code></a> buffer.</p>
+<p>Collective, like every symmetric release: every PE must close the same
+allocations in the same order. <code class="docutils literal notranslate"><span class="pre">ishmem4py</span></code> never releases storage
+from the buffer’s finalizer, because a free that ran on one PE and not
+another would hang the job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>queue</strong> – Accepted and ignored. Symmetric release is a collective host
+operation and is not ordered against a queue.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ishmem4py.BufferKind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">BufferKind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ishmem4py/_common.html#BufferKind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.BufferKind" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>What a <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> handle refers to.</p>
+<p>Reported by <a class="reference internal" href="#ishmem4py.Buffer.kind" title="ishmem4py.Buffer.kind"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Buffer.kind</span></code></a>. Only a <code class="docutils literal notranslate"><span class="pre">SYMMETRIC</span></code> buffer owns storage;
+the other two borrow it from <a class="reference internal" href="#ishmem4py.Buffer.base" title="ishmem4py.Buffer.base"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Buffer.base</span></code></a> and become unusable once
+that allocation is freed.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.BufferKind.SYMMETRIC">
+<span class="sig-name descname"><span class="pre">SYMMETRIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#ishmem4py.BufferKind.SYMMETRIC" title="Link to this definition">#</a></dt>
+<dd><p>An allocation of this PE’s symmetric heap, from
+<a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a>. Releasing it releases the storage.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.BufferKind.PEER">
+<span class="sig-name descname"><span class="pre">PEER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#ishmem4py.BufferKind.PEER" title="Link to this definition">#</a></dt>
+<dd><p>A directly addressable window onto a peer PE’s copy of a symmetric
+allocation, from <a class="reference internal" href="#ishmem4py.get_peer_buffer" title="ishmem4py.get_peer_buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a>. Loads and stores
+through it reach the peer without any RMA call. Releasing it does
+nothing; the peer owns the storage.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ishmem4py.BufferKind.LOCAL">
+<span class="sig-name descname"><span class="pre">LOCAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#ishmem4py.BufferKind.LOCAL" title="Link to this definition">#</a></dt>
+<dd><p>A sub-range of another buffer, from <a class="reference internal" href="#ishmem4py.Buffer.view" title="ishmem4py.Buffer.view"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.view()</span></code></a> or a slice.
+Releasing it releases the whole <a class="reference internal" href="#ishmem4py.Buffer.base" title="ishmem4py.Buffer.base"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base</span></code></a> allocation.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ishmem4py.</span></span><span class="sig-name descname"><span class="pre">IshmemMemoryResource</span></span><a class="reference internal" href="_modules/ishmem4py/_resource.html#IshmemMemoryResource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.IshmemMemoryResource" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Allocator for this PE’s Intel SHMEM symmetric heap.</p>
+<p>It turns sizes into <a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Buffer</span></code></a> objects, releases them again,
+and describes what kind of memory the heap is made of. Every buffer carries
+the resource it came from as <a class="reference internal" href="#ishmem4py.Buffer.memory_resource" title="ishmem4py.Buffer.memory_resource"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Buffer.memory_resource</span></code></a>.</p>
+<p>There is one resource per PE, and <a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a> uses it for
+you, so this is a handle to reach for rather than an object to construct:
+<code class="docutils literal notranslate"><span class="pre">ishmem.buffer(n).memory_resource</span></code> is the usual way to get one. Asking for
+the resource twice returns the same instance. Its device is fixed by
+<a class="reference internal" href="ishmem4py_setup.html#ishmem4py.init" title="ishmem4py.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">init()</span></code></a>; constructing a resource requires initialization.</p>
+<p><a class="reference internal" href="#ishmem4py.IshmemMemoryResource.allocate" title="ishmem4py.IshmemMemoryResource.allocate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">allocate()</span></code></a> and <a class="reference internal" href="#ishmem4py.IshmemMemoryResource.deallocate" title="ishmem4py.IshmemMemoryResource.deallocate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">deallocate()</span></code></a> are <strong>collective</strong>.
+Every PE must call them the same number of times, in the same
+order, with the same sizes — that is what places allocations at matching
+offsets across PEs and makes them addressable as remote targets. Nothing here
+is stream-ordered, and no allocation is ever released implicitly, because a
+free that ran on one PE and not another would hang the job.</p>
+<p class="rubric">Example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">buf</span> <span class="o">=</span> <span class="n">ishmem</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+<span class="n">heap</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">memory_resource</span>
+<span class="k">if</span> <span class="n">heap</span><span class="o">.</span><span class="n">is_host_accessible</span><span class="p">:</span>
+    <span class="o">...</span>  <span class="c1"># ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP is set</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.IshmemMemoryResource" title="ishmem4py.IshmemMemoryResource">IshmemMemoryResource</a></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource.allocate">
+<span class="sig-name descname"><span class="pre">allocate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py._common.Buffer"><span class="pre">Buffer</span></a></span></span><a class="reference internal" href="_modules/ishmem4py/_resource.html#IshmemMemoryResource.allocate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.IshmemMemoryResource.allocate" title="Link to this definition">#</a></dt>
+<dd><p>Allocate <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes of symmetric memory.</p>
+<p>Collective; see the class docstring. This is what
+<a class="reference internal" href="#ishmem4py.buffer" title="ishmem4py.buffer"><code class="xref py py-func docutils literal notranslate"><span class="pre">buffer()</span></code></a> calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>int</em>) – Number of bytes to allocate. Zero is valid and yields an empty
+allocation.</p></li>
+<li><p><strong>zero</strong> (<em>bool</em>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, the storage is zero-filled, as
+<code class="docutils literal notranslate"><span class="pre">ishmem_calloc</span></code> does.</p></li>
+<li><p><strong>queue</strong> – Accepted and ignored. Symmetric allocation is a collective
+host operation and is not ordered against a queue.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#ishmem4py.BufferKind.SYMMETRIC" title="ishmem4py.BufferKind.SYMMETRIC"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SYMMETRIC</span></code></a> handle owning the
+new allocation, to be released with <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ishmem4py.Buffer" title="ishmem4py.Buffer">Buffer</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">size</span></code> is negative.</p></li>
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemError" title="ishmem4py.IshmemError"><strong>IshmemError</strong></a> – If the symmetric heap could not satisfy the request.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource.deallocate">
+<span class="sig-name descname"><span class="pre">deallocate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ishmem4py/_resource.html#IshmemMemoryResource.deallocate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ishmem4py.IshmemMemoryResource.deallocate" title="Link to this definition">#</a></dt>
+<dd><p>Release the symmetric allocation at <code class="docutils literal notranslate"><span class="pre">ptr</span></code>.</p>
+<p>Collective; see the class docstring. This is the raw release, without
+the handle bookkeeping <a class="reference internal" href="#ishmem4py.free" title="ishmem4py.free"><code class="xref py py-func docutils literal notranslate"><span class="pre">free()</span></code></a> and
+<a class="reference internal" href="#ishmem4py.Buffer.close" title="ishmem4py.Buffer.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.close</span></code></a> do around it — prefer
+those, which also close views onto the allocation and empty any
+symmetric tensor over it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ptr</strong> (<em>int</em>) – Address returned by <a class="reference internal" href="#ishmem4py.IshmemMemoryResource.allocate" title="ishmem4py.IshmemMemoryResource.allocate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">allocate()</span></code></a>.</p></li>
+<li><p><strong>size</strong> (<em>int</em>) – Size the allocation was made with. Recorded by <code class="docutils literal notranslate"><span class="pre">ishmem_free</span></code>
+itself, so this argument is unused.</p></li>
+<li><p><strong>queue</strong> – Accepted and ignored, as in <a class="reference internal" href="#ishmem4py.IshmemMemoryResource.allocate" title="ishmem4py.IshmemMemoryResource.allocate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">allocate()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource.device_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">device_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#ishmem4py.IshmemMemoryResource.device_id" title="Link to this definition">#</a></dt>
+<dd><p>XPU device ordinal this resource allocates on.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource.is_device_accessible">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_device_accessible</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.IshmemMemoryResource.is_device_accessible" title="Link to this definition">#</a></dt>
+<dd><p>Always <code class="docutils literal notranslate"><span class="pre">True</span></code>. The symmetric heap exists to be read by kernels.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource.is_host_accessible">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_host_accessible</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.IshmemMemoryResource.is_host_accessible" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the heap is host USM, and so host-dereferenceable.</p>
+<p>Follows <code class="docutils literal notranslate"><span class="pre">ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP</span></code>. The default is device
+USM, where a <a class="reference internal" href="#ishmem4py.Buffer.ptr" title="ishmem4py.Buffer.ptr"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Buffer.ptr</span></code></a> is a valid address
+only on the device — which is why <a class="reference internal" href="#ishmem4py.Buffer.read" title="ishmem4py.Buffer.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.read</span></code></a> and <a class="reference internal" href="#ishmem4py.Buffer.write" title="ishmem4py.Buffer.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Buffer.write</span></code></a> go through RMA rather than dereferencing it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ishmem4py_types.html#ishmem4py.IshmemStateError" title="ishmem4py.IshmemStateError"><strong>IshmemStateError</strong></a> – If Intel SHMEM is not initialized. The heap does
+    not exist, and the setting has not been read, until then.</p></li>
+<li><p><strong>RuntimeError</strong> – If the native queue bridge is unavailable.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ishmem4py.IshmemMemoryResource.is_managed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_managed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ishmem4py.IshmemMemoryResource.is_managed" title="Link to this definition">#</a></dt>
+<dd><p>Always <code class="docutils literal notranslate"><span class="pre">False</span></code>. The heap is never shared USM.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ishmem4py_setup.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Library Setup, Exit, and Query (ishmem4py)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ishmem4py_teams.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Teams (ishmem4py)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-buffer-object">The Buffer object</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-heap-itself">The heap itself</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#peer-buffers">Peer buffers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routines">Routines</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.buffer"><code class="docutils literal notranslate"><span class="pre">buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.free"><code class="docutils literal notranslate"><span class="pre">free()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.get_peer_buffer"><code class="docutils literal notranslate"><span class="pre">get_peer_buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.ptr"><code class="docutils literal notranslate"><span class="pre">ptr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.ishmem_ptr"><code class="docutils literal notranslate"><span class="pre">ishmem_ptr()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer"><code class="docutils literal notranslate"><span class="pre">Buffer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.from_handle"><code class="docutils literal notranslate"><span class="pre">Buffer.from_handle()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.handle"><code class="docutils literal notranslate"><span class="pre">Buffer.handle</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.ptr"><code class="docutils literal notranslate"><span class="pre">Buffer.ptr</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.size"><code class="docutils literal notranslate"><span class="pre">Buffer.size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.kind"><code class="docutils literal notranslate"><span class="pre">Buffer.kind</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.memory_resource"><code class="docutils literal notranslate"><span class="pre">Buffer.memory_resource</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.owner"><code class="docutils literal notranslate"><span class="pre">Buffer.owner</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.base"><code class="docutils literal notranslate"><span class="pre">Buffer.base</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.device_id"><code class="docutils literal notranslate"><span class="pre">Buffer.device_id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_device_accessible"><code class="docutils literal notranslate"><span class="pre">Buffer.is_device_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_host_accessible"><code class="docutils literal notranslate"><span class="pre">Buffer.is_host_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_managed"><code class="docutils literal notranslate"><span class="pre">Buffer.is_managed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.is_mapped"><code class="docutils literal notranslate"><span class="pre">Buffer.is_mapped</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.freed"><code class="docutils literal notranslate"><span class="pre">Buffer.freed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.view"><code class="docutils literal notranslate"><span class="pre">Buffer.view()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.__getitem__"><code class="docutils literal notranslate"><span class="pre">Buffer.__getitem__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.peer"><code class="docutils literal notranslate"><span class="pre">Buffer.peer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.as_tensor"><code class="docutils literal notranslate"><span class="pre">Buffer.as_tensor()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.read"><code class="docutils literal notranslate"><span class="pre">Buffer.read()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.write"><code class="docutils literal notranslate"><span class="pre">Buffer.write()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.copy_to"><code class="docutils literal notranslate"><span class="pre">Buffer.copy_to()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.copy_from"><code class="docutils literal notranslate"><span class="pre">Buffer.copy_from()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.fill"><code class="docutils literal notranslate"><span class="pre">Buffer.fill()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.__dlpack__"><code class="docutils literal notranslate"><span class="pre">Buffer.__dlpack__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.__dlpack_device__"><code class="docutils literal notranslate"><span class="pre">Buffer.__dlpack_device__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.Buffer.close"><code class="docutils literal notranslate"><span class="pre">Buffer.close()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind"><code class="docutils literal notranslate"><span class="pre">BufferKind</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind.SYMMETRIC"><code class="docutils literal notranslate"><span class="pre">BufferKind.SYMMETRIC</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind.PEER"><code class="docutils literal notranslate"><span class="pre">BufferKind.PEER</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.BufferKind.LOCAL"><code class="docutils literal notranslate"><span class="pre">BufferKind.LOCAL</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.allocate"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.allocate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.deallocate"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.deallocate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.device_id"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.device_id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.is_device_accessible"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_device_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.is_host_accessible"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_host_accessible</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ishmem4py.IshmemMemoryResource.is_managed"><code class="docutils literal notranslate"><span class="pre">IshmemMemoryResource.is_managed</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Intel Corporation
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Intel Corporation licensed under Creative Commons BY 4.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
