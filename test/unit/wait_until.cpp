@@ -209,8 +209,8 @@
                 break;                                                                             \
         }                                                                                          \
                                                                                                    \
-        ishmem_##                                                                                  \
-            typename##_##testname(((type *) src) + (cmp - 1), static_cast<int>(cmp), cmp_value);   \
+        ishmem_##typename##_##testname(((type *) src) + (cmp - 1), static_cast<int>(cmp),          \
+                                       cmp_value);                                                 \
     }
 
 #define TEST_BRANCH_ON_QUEUE(testname, typeenum, typename, type, op, opname)                       \

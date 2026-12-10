@@ -12,13 +12,18 @@ export ZE_FLAT_DEVICE_HIERARCHY=FLAT
 export ONEAPI_DEVICE_SELECTOR=level_zero:*
 unset ZE_AFFINITY_MASK
 
+# No ishmrun here, so borrow its GPU-specific env (e.g.
+# ISHMEM_ENABLE_DEVICE_ATOMICS=0 on B-Series) without its binding
+script_dir=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+ishmrun="${script_dir}/../ishmrun"
+
 export MASTER_ADDR=localhost
 #export I_MPI_MPCP_SERVER_PORT=35555
 export WORLD_SIZE=$num_pes
 
 # Manual launch (simulates torchrun)
-for ((i=0; i < $num_pes; i++)); do
-    RANK=$i ${test_exe} &
+for ((i = 0; i < $num_pes; i++)); do
+    RANK=$i "${ishmrun}" --disable-bind ${test_exe} &
 done
 
 # Wait for all processes and check if any failed

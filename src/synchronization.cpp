@@ -8,9 +8,34 @@
 #include "ishmem/util.h"
 #include "on_queue.h"
 
+/* Device waits and tests poll the own PE's memory on the GPU when it can: with device atomics, or
+ * with IBGDA, whose uncached loads (use_uc_sync) need no atomics.  Otherwise they are proxy
+ * requests.  With IBGDA they must not be: the proxy's wait handler spins until the condition
+ * holds, and the own-PE AMOs and signals that would satisfy it are proxy requests too, queued
+ * behind it.  Only called from device branches, so the host pass never emits it. */
+[[maybe_unused]] static inline bool ishmemi_device_polls_locally(const ishmemi_info_t *info)
+{
+    return info->device_atomics || (info->ibgda_enabled && info->use_uc_sync);
+}
+
+/* wait/test observe ivar through SYCL system-scope atomics, as they did before
+ * IBGDA.  ishmemi_uc_load (intrinsic.h) is selected at run time on the GPUs that
+ * need it, so every other configuration keeps the pre-IBGDA behaviour. */
+/* These helpers are only defined for the device pass. Every caller reaches them
+ * through `if constexpr (ishmemi_is_device)` or `#ifdef __SYCL_DEVICE_ONLY__`, so
+ * the host pass never instantiates them, and Intel oneAPI 2026.3 compilers warn
+ * with -Wunused-template. If they ever need to be called from a host function,
+ * remove this #ifdef/#endif. */
+#ifdef __SYCL_DEVICE_ONLY__
 template <typename T>
 static inline int ishmemi_device_test(T *ivar, int cmp, T cmp_value)
 {
+    if constexpr (ishmemi_is_device) {
+        if (global_info->use_uc_sync) {
+            T uc_val = ishmemi_uc_load(ivar);
+            return (ishmemi_comparison<T>(uc_val, cmp_value, cmp) > 0);
+        }
+    }
     sycl::atomic_ref<T, sycl::memory_order::seq_cst, sycl::memory_scope::system,
                      sycl::access::address_space::global_space>
         atomic_ivar(*ivar);
@@ -21,6 +46,17 @@ static inline int ishmemi_device_test(T *ivar, int cmp, T cmp_value)
 template <typename T>
 static inline void ishmemi_device_wait(T *ivar, int cmp, T cmp_value)
 {
+    if constexpr (ishmemi_is_device) {
+        if (global_info->use_uc_sync) {
+            T uc_val = 0;
+            do {
+                uc_val = ishmemi_uc_load(ivar);
+                if (ishmemi_comparison<T>(uc_val, cmp_value, cmp) > 0) return;
+                while (ishmemi_uc_load(ivar) == uc_val) {
+                }
+            } while (true);
+        }
+    }
     sycl::atomic_ref<T, sycl::memory_order::seq_cst, sycl::memory_scope::system,
                      sycl::access::address_space::global_space>
         atomic_ivar(*ivar);
@@ -33,6 +69,7 @@ static inline void ishmemi_device_wait(T *ivar, int cmp, T cmp_value)
         }
     } while (true);
 }
+#endif /* __SYCL_DEVICE_ONLY__ */
 
 /* Test */
 template <typename T>
@@ -47,7 +84,7 @@ int ishmem_test(T *ivar, int cmp, T cmp_value)
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             return ishmemi_device_test(ivar, cmp, cmp_value);
         }
     }
@@ -129,7 +166,7 @@ int ishmem_test_all(T *ivars, size_t nelems, const int *status, int cmp, T cmp_v
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             for (size_t i = 0; i < nelems; i++) {
                 if (!status || !status[i]) {
                     if (ishmemi_device_test(&ivars[i], cmp, cmp_value) == 0) return 0;
@@ -175,7 +212,7 @@ int ishmemx_test_all_work_group(T *ivars, size_t nelems, const int *status, int 
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
         sycl::group_barrier(grp);
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             size_t id = grp.get_local_linear_id();
             size_t num_threads = grp.get_local_linear_range();
 
@@ -245,7 +282,7 @@ size_t ishmem_test_any(T *ivars, size_t nelems, const int *status, int cmp, T cm
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             size_t cur_idx = info->sync_last_idx_checked;
             for (size_t i = 0; i < nelems; i++) {
                 cur_idx += 1;
@@ -338,7 +375,7 @@ size_t ishmem_test_some(T *ivars, size_t nelems, size_t *indices, const int *sta
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             for (size_t i = 0; i < nelems; i++) {
                 if (!status || !status[i]) {
                     if (ishmemi_device_test(&ivars[i], cmp, cmp_value) > 0) {
@@ -427,7 +464,7 @@ int ishmem_test_all_vector(T *ivars, size_t nelems, const int *status, int cmp, 
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             for (size_t i = 0; i < nelems; i++) {
                 if (!status || !status[i]) {
                     if (ishmemi_device_test(&ivars[i], cmp, cmp_values[i]) == 0) return 0;
@@ -474,7 +511,7 @@ int ishmemx_test_all_vector_work_group(T *ivars, size_t nelems, const int *statu
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
         sycl::group_barrier(grp);
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             size_t id = grp.get_local_linear_id();
             size_t num_threads = grp.get_local_linear_range();
             for (size_t i = id; i < nelems; i += num_threads) {
@@ -544,7 +581,7 @@ size_t ishmem_test_any_vector(T *ivars, size_t nelems, const int *status, int cm
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             ret = info->sync_last_idx_checked;
             for (size_t i = 0; i < nelems; i++) {
                 ret += 1;
@@ -637,7 +674,7 @@ size_t ishmem_test_some_vector(T *ivars, size_t nelems, size_t *indices, const i
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             for (size_t i = 0; i < nelems; i++) {
                 if (!status || !status[i]) {
                     if (ishmemi_device_test(&ivars[i], cmp, cmp_values[i]) > 0) {
@@ -725,7 +762,7 @@ void ishmem_wait_until(T *ivar, int cmp, T cmp_value)
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             ishmemi_device_wait(ivar, cmp, cmp_value);
             return;
         }
@@ -759,7 +796,7 @@ sycl::event ishmemx_wait_until_on_queue(T *ivar, int cmp, T cmp_value, sycl::que
         set_cmd_grp_dependencies(cgh, entry_already_exists, iter->second->event, deps);
         ishmemi_submit_on_queue<true>([=]() { ishmem_wait_until(ivar, cmp, cmp_value); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -804,6 +841,59 @@ ISHMEMI_API_IMPL_WAIT_UNTIL(uint64, uint64_t)
 ISHMEMI_API_IMPL_WAIT_UNTIL(size, size_t)
 ISHMEMI_API_IMPL_WAIT_UNTIL(ptrdiff, ptrdiff_t)
 
+/* QP-pinned wait_until.  pe and qp_id carry no information for the waiter: the
+ * poll target is local memory either way, so this is ishmem_uint64_wait_until
+ * with the arguments accepted for API symmetry with the other _qp entry points.
+ * ishmemi_device_wait already picks the uncached load when global_info->use_uc_sync
+ * says the incoming write may not invalidate GPU caches. */
+void ishmemx_uint64_wait_until_qp(uint64_t *ivar, int cmp, uint64_t cmp_value, int pe,
+                                  unsigned int qp_id)
+{
+    if constexpr (enable_error_checking) validate_init();
+#ifdef __SYCL_DEVICE_ONLY__
+    (void) pe;
+    (void) qp_id;
+    ishmemi_device_wait(ivar, cmp, cmp_value);
+#else
+    (void) ivar;
+    (void) cmp;
+    (void) cmp_value;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_uint64_wait_until_qp not callable from host\n");
+#endif
+}
+
+/* clang-format off */
+template void ishmemx_uint64_wait_until_work_group_qp<sycl::group<1>>(uint64_t *ivar, int cmp, uint64_t cmp_value, int pe, const sycl::group<1> &grp, unsigned int qp_id);
+template void ishmemx_uint64_wait_until_work_group_qp<sycl::group<2>>(uint64_t *ivar, int cmp, uint64_t cmp_value, int pe, const sycl::group<2> &grp, unsigned int qp_id);
+template void ishmemx_uint64_wait_until_work_group_qp<sycl::group<3>>(uint64_t *ivar, int cmp, uint64_t cmp_value, int pe, const sycl::group<3> &grp, unsigned int qp_id);
+template void ishmemx_uint64_wait_until_work_group_qp<sycl::sub_group>(uint64_t *ivar, int cmp, uint64_t cmp_value, int pe, const sycl::sub_group &grp, unsigned int qp_id);
+/* clang-format on */
+
+template <typename Group>
+void ishmemx_uint64_wait_until_work_group_qp(uint64_t *ivar, int cmp, uint64_t cmp_value, int pe,
+                                             const Group &grp, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+    (void) pe;
+    (void) qp_id;
+    sycl::group_barrier(grp);
+    if (grp.leader()) {
+        ishmemi_device_wait(ivar, cmp, cmp_value);
+    }
+    sycl::group_barrier(grp);
+#else
+    (void) ivar;
+    (void) cmp;
+    (void) cmp_value;
+    (void) pe;
+    (void) grp;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_uint64_wait_until_work_group_qp not callable from host\n");
+#endif
+}
+
 /* Wait-Until-All */
 template <typename T>
 void ishmem_wait_until_all(T *ivars, size_t nelems, const int *status, int cmp, T cmp_value)
@@ -816,7 +906,7 @@ void ishmem_wait_until_all(T *ivars, size_t nelems, const int *status, int cmp, 
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             for (size_t i = 0; i < nelems; i++) {
                 if (!status || !status[i]) {
                     ishmemi_device_wait(&ivars[i], cmp, cmp_value);
@@ -858,7 +948,7 @@ sycl::event ishmemx_wait_until_all_on_queue(T *ivars, size_t nelems, const int *
         ishmemi_submit_on_queue<true>(
             [=]() { ishmem_wait_until_all(ivars, nelems, status, cmp, cmp_value); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -876,7 +966,7 @@ void ishmemx_wait_until_all_work_group(T *ivars, size_t nelems, const int *statu
     if constexpr (ishmemi_is_device) {
         sycl::group_barrier(grp);
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             size_t id = grp.get_local_linear_id();
             size_t num_threads = grp.get_local_linear_range();
             for (size_t idx = id; idx < nelems; idx += num_threads) {
@@ -944,7 +1034,7 @@ size_t ishmem_wait_until_any(T *ivars, size_t nelems, const int *status, int cmp
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             if (nelems != 0) {
                 ret = info->sync_last_idx_checked;
                 do {
@@ -998,7 +1088,7 @@ sycl::event ishmemx_wait_until_any_on_queue(T *ivars, size_t nelems, const int *
         ishmemi_submit_on_queue<true>(
             [=]() { *ret = ishmem_wait_until_any(ivars, nelems, status, cmp, cmp_value); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1062,7 +1152,7 @@ size_t ishmem_wait_until_some(T *ivars, size_t nelems, size_t *indices, const in
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             if (nelems != 0) {
                 do {
                     for (size_t i = 0; i < nelems; i++) {
@@ -1117,7 +1207,7 @@ sycl::event ishmemx_wait_until_some_on_queue(T *ivars, size_t nelems, size_t *in
             },
             cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1179,7 +1269,7 @@ void ishmem_wait_until_all_vector(T *ivars, size_t nelems, const int *status, in
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             for (size_t i = 0; i < nelems; i++) {
                 if (!status || !status[i]) {
                     ishmemi_device_wait(&ivars[i], cmp, cmp_values[i]);
@@ -1221,7 +1311,7 @@ sycl::event ishmemx_wait_until_all_vector_on_queue(T *ivars, size_t nelems, cons
         ishmemi_submit_on_queue<true>(
             [=]() { ishmem_wait_until_all_vector(ivars, nelems, status, cmp, cmp_values); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1239,7 +1329,7 @@ void ishmemx_wait_until_all_vector_work_group(T *ivars, size_t nelems, const int
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
         sycl::group_barrier(grp);
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             size_t id = grp.get_local_linear_id();
             size_t num_threads = grp.get_local_linear_range();
             for (size_t idx = id; idx < nelems; idx += num_threads) {
@@ -1309,7 +1399,7 @@ size_t ishmem_wait_until_any_vector(T *ivars, size_t nelems, const int *status, 
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             if (nelems != 0) {
                 ishmemi_info_t *info = global_info;
                 ret = info->sync_last_idx_checked;
@@ -1366,7 +1456,7 @@ sycl::event ishmemx_wait_until_any_vector_on_queue(T *ivars, size_t nelems, cons
             [=]() { *ret = ishmem_wait_until_any_vector(ivars, nelems, status, cmp, cmp_values); },
             cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1431,7 +1521,7 @@ size_t ishmem_wait_until_some_vector(T *ivars, size_t nelems, size_t *indices, c
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
             if (nelems != 0) {
                 do {
                     for (size_t i = 0; i < nelems; i++) {
@@ -1488,7 +1578,7 @@ sycl::event ishmemx_wait_until_some_vector_on_queue(T *ivars, size_t nelems, siz
             },
             cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1551,7 +1641,18 @@ uint64_t ishmem_signal_wait_until(uint64_t *sig_addr, int cmp, uint64_t cmp_valu
     /* On-device implementation */
     if constexpr (ishmemi_is_device) {
         ishmemi_info_t *info = global_info;
-        if (info->device_atomics) {
+        if (ishmemi_device_polls_locally(info)) {
+            /* This has its own poll loop rather than going through
+             * ishmemi_device_wait, so it needs the uncached-load path too. */
+            if (info->use_uc_sync) {
+                uint64_t uc_val = 0;
+                do {
+                    uc_val = ishmemi_uc_load(sig_addr);
+                    if (ishmemi_comparison<uint64_t>(uc_val, cmp_value, cmp) > 0) return uc_val;
+                    while (ishmemi_uc_load(sig_addr) == uc_val) {
+                    }
+                } while (true);
+            }
             sycl::atomic_ref<uint64_t, sycl::memory_order::seq_cst, sycl::memory_scope::system,
                              sycl::access::address_space::global_space>
                 atomic_sig_addr(*sig_addr);
@@ -1602,7 +1703,7 @@ sycl::event ishmemx_signal_wait_until_on_queue(uint64_t *sig_addr, int cmp, uint
             },
             cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1627,6 +1728,40 @@ uint64_t ishmemx_signal_wait_until_work_group(uint64_t *sig_addr, int cmp, uint6
         return ret;
     } else {
         RAISE_ERROR_MSG("ishmemx_signal_wait_until_work_group not callable from host\n");
+        return UINT64_MAX;
+    }
+}
+
+/* Signal-Wait-Until (work-group QP) */
+/* clang-format off */
+template uint64_t ishmemx_signal_wait_until_work_group_qp<sycl::group<1>>(uint64_t *sig_addr, int cmp, uint64_t cmp_value, int pe, const sycl::group<1> &grp, unsigned int qp_id);
+template uint64_t ishmemx_signal_wait_until_work_group_qp<sycl::group<2>>(uint64_t *sig_addr, int cmp, uint64_t cmp_value, int pe, const sycl::group<2> &grp, unsigned int qp_id);
+template uint64_t ishmemx_signal_wait_until_work_group_qp<sycl::group<3>>(uint64_t *sig_addr, int cmp, uint64_t cmp_value, int pe, const sycl::group<3> &grp, unsigned int qp_id);
+template uint64_t ishmemx_signal_wait_until_work_group_qp<sycl::sub_group>(uint64_t *sig_addr, int cmp, uint64_t cmp_value, int pe, const sycl::sub_group &grp, unsigned int qp_id);
+/* clang-format on */
+
+template <typename Group>
+uint64_t ishmemx_signal_wait_until_work_group_qp(uint64_t *sig_addr, int cmp, uint64_t cmp_value,
+                                                 int pe, const Group &grp, unsigned int qp_id)
+{
+    if constexpr (ishmemi_is_device) {
+        (void) pe;
+        (void) qp_id;
+        uint64_t ret = UINT64_MAX;
+        sycl::group_barrier(grp);
+        if (grp.leader()) {
+            ret = ishmem_signal_wait_until(sig_addr, cmp, cmp_value);
+        }
+        ret = sycl::group_broadcast(grp, ret);
+        return ret;
+    } else {
+        (void) sig_addr;
+        (void) cmp;
+        (void) cmp_value;
+        (void) pe;
+        (void) grp;
+        (void) qp_id;
+        RAISE_ERROR_MSG("ishmemx_signal_wait_until_work_group_qp not callable from host\n");
         return UINT64_MAX;
     }
 }

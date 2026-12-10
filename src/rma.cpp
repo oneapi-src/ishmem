@@ -9,6 +9,9 @@
 #include "rma_impl.h"
 #include "memory.h"
 #include "on_queue.h"
+#if ISHMEM_ENABLE_IBGDA_BUILD
+#include "ibgda_device_impl.h"
+#endif
 
 /* Put */
 template <typename T>
@@ -34,7 +37,7 @@ sycl::event ishmemx_put_on_queue(T *dest, const T *src, size_t nelems, int pe, s
         set_cmd_grp_dependencies(cgh, entry_already_exists, iter->second->event, deps);
         ishmemi_submit_on_queue<false>([=]() { ishmem_put(dest, src, nelems, pe); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -185,7 +188,7 @@ sycl::event ishmemx_iput_on_queue(T *dest, const T *src, ptrdiff_t dst, ptrdiff_
                                            cgh);
         }
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -351,7 +354,7 @@ sycl::event ishmemx_ibput_on_queue(T *dest, const T *src, ptrdiff_t dst, ptrdiff
                 [=]() { ishmemx_ibput(dest, src, dst, sst, bsize, nblocks, pe); }, cgh);
         }
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -468,6 +471,26 @@ void ishmem_p(T *dest, T val, int pe)
         }
     }
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* GPU-direct IBGDA path: inline RDMA WRITE (no source MR needed) */
+    if constexpr (ishmemi_is_device) {
+        if (global_info->ibgda_enabled && global_info->ibgda_direct_doorbell) {
+            if constexpr (sizeof(T) == 8) {
+                uint64_t val64;
+                __builtin_memcpy(&val64, &val, 8);
+                if (ishmemi_ibgda_device_post_signal_set_inline(reinterpret_cast<uint64_t *>(dest),
+                                                                val64, pe)) {
+                    return;
+                }
+            } else {
+                if (ishmemi_ibgda_device_post_p_inline<T>(dest, val, pe)) {
+                    return;
+                }
+            }
+        }
+    }
+#endif
+
     /* Otherwise */
     ishmemi_request_t req;
     req.dest_pe = pe;
@@ -542,7 +565,7 @@ sycl::event ishmemx_get_on_queue(T *dest, const T *src, size_t nelems, int pe, s
         set_cmd_grp_dependencies(cgh, entry_already_exists, iter->second->event, deps);
         ishmemi_submit_on_queue<false>([=]() { ishmem_get(dest, src, nelems, pe); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -693,7 +716,7 @@ sycl::event ishmemx_iget_on_queue(T *dest, const T *src, ptrdiff_t dst, ptrdiff_
                                            cgh);
         }
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -859,7 +882,7 @@ sycl::event ishmemx_ibget_on_queue(T *dest, const T *src, ptrdiff_t dst, ptrdiff
                 [=]() { ishmemx_ibget(dest, src, dst, sst, bsize, nblocks, pe); }, cgh);
         }
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -1029,3 +1052,85 @@ ISHMEMI_API_IMPL_G(size, size_t)
 ISHMEMI_API_IMPL_G(ptrdiff, ptrdiff_t)
 #undef ISHMEM_INSTANTIATE_TYPE
 /* clang-format on */
+
+/* QP-pinned blocking PUT: posts on a specific QP, waits for CQ completion. */
+void ishmemx_putmem_qp(void *dest, const void *src, size_t nelems, int pe, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    ishmemi_info_t *info = global_info;
+    /* The QP-pinned post needs direct doorbell; it never succeeds without it */
+    if (info->ibgda_enabled && info->ibgda_direct_doorbell) {
+        while (!ishmemi_ibgda_device_post_put_qp(src, dest, nelems, pe, qp_id))
+            ;
+        return;
+    }
+#else
+    (void) qp_id;
+#endif
+    /* No IBGDA, or IBGDA inactive: qp_id carries no meaning, so this
+     * degenerates to a plain blocking put routed through the proxy. */
+    ishmemi_request_t req;
+    req.dest_pe = pe;
+    req.src = src;
+    req.dst = dest;
+    req.nelems = nelems;
+    req.op = PUT;
+    req.type = UINT8;
+    ishmemi_proxy_blocking_request(req);
+#else
+    (void) dest;
+    (void) src;
+    (void) nelems;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_putmem_qp is not callable from host\n");
+#endif
+}
+
+/* clang-format off */
+template void ishmemx_putmem_work_group_qp<sycl::group<1>>(void *, const void *, size_t, int, const sycl::group<1> &, unsigned int);
+template void ishmemx_putmem_work_group_qp<sycl::group<2>>(void *, const void *, size_t, int, const sycl::group<2> &, unsigned int);
+template void ishmemx_putmem_work_group_qp<sycl::group<3>>(void *, const void *, size_t, int, const sycl::group<3> &, unsigned int);
+template void ishmemx_putmem_work_group_qp<sycl::sub_group>(void *, const void *, size_t, int, const sycl::sub_group &, unsigned int);
+/* clang-format on */
+
+template <typename Group>
+void ishmemx_putmem_work_group_qp(void *dest, const void *src, size_t nelems, int pe,
+                                  const Group &grp, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+    sycl::group_barrier(grp);
+    if (grp.leader()) {
+#if ISHMEM_ENABLE_IBGDA_BUILD
+        ishmemi_info_t *info = global_info;
+        /* The QP-pinned post needs direct doorbell; it never succeeds without it */
+        if (info->ibgda_enabled && info->ibgda_direct_doorbell) {
+            while (!ishmemi_ibgda_device_post_put_qp(src, dest, nelems, pe, qp_id))
+                ;
+        } else
+#else
+        (void) qp_id;
+#endif
+        {
+            ishmemi_request_t req;
+            req.dest_pe = pe;
+            req.src = src;
+            req.dst = dest;
+            req.nelems = nelems;
+            req.op = PUT;
+            req.type = UINT8;
+            ishmemi_proxy_blocking_request(req);
+        }
+    }
+    sycl::group_barrier(grp);
+#else
+    (void) dest;
+    (void) src;
+    (void) nelems;
+    (void) pe;
+    (void) qp_id;
+    (void) grp;
+    RAISE_ERROR_MSG("ishmemx_putmem_work_group_qp is not callable from host\n");
+#endif
+}

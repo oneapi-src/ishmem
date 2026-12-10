@@ -183,8 +183,8 @@ void *_cmp_values = nullptr;
 
 #define TEST_BRANCH_SINGLE(testname, typeenum, typename, type, op, opname)                         \
     size_t ret = 0;                                                                                \
-    ret = ishmem_##                                                                                \
-        typename##_##testname((type *) src, nelems, NULL, static_cast<int>(cmp), cmp_values);      \
+    ret = ishmem_##typename##_##testname((type *) src, nelems, NULL, static_cast<int>(cmp),        \
+                                         cmp_values);                                              \
                                                                                                    \
     /* Could use memcpy((size_t *) dest + (cmp - 1), &ret, sizeof(size_t)), but this will          \
      * cause seg faults for host_host_device and host_device_device test modes. */                 \

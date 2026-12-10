@@ -8,6 +8,9 @@
 #include "proxy_impl.h"
 #include "ipc.h"
 #include "memory.h"
+#if ISHMEM_ENABLE_IBGDA_BUILD
+#include "ibgda.h"
+#endif
 #include "proxy.h"
 #include "runtime.h"
 #include "collectives/reduce_impl.h"
@@ -174,6 +177,7 @@ void ishmemi_init_op_str()
     ishmemi_op_str[SIGNAL_WAIT_UNTIL] = "signal_wait_until";
     ishmemi_op_str[FENCE] = "fence";
     ishmemi_op_str[QUIET] = "quiet";
+    ishmemi_op_str[QUIET_PE] = "quiet_pe";
     ishmemi_op_str[TEAM_MY_PE] = "team_my_pe";
     ishmemi_op_str[TEAM_N_PES] = "team_n_pes";
     ishmemi_op_str[TEAM_SYNC] = "team_sync";
@@ -253,6 +257,9 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
     int memory_initialized = 0;
     int ipc_initialized = 0;
     int teams_initialized = 0;
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    int ibgda_initialized = 0;
+#endif
     ishmemx_runtime_type_t env_runtime;
     char host_name[256] = "unknown";
 
@@ -297,11 +304,13 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
         attr->runtime = env_runtime;
     }
 
-    /* Only MPI runtime supports uid */
-    ret = (attr->runtime != ISHMEMX_RUNTIME_MPI) && attr->use_uid;
+    /* Only MPI and OpenSHMEM runtimes support uid */
+    ret = (attr->runtime != ISHMEMX_RUNTIME_MPI && attr->runtime != ISHMEMX_RUNTIME_OPENSHMEM) &&
+          attr->use_uid;
     ISHMEM_CHECK_GOTO_MSG(ret, cleanup,
-                          "uid is only supported for the MPI runtime. Set ISHMEM_RUNTIME=MPI "
-                          "or attr.runtime to ISHMEMX_RUNTIME_MPI.\n");
+                          "uid is only supported for MPI and OpenSHMEM runtimes. Please set "
+                          "attr.runtime to ISHMEMX_RUNTIME_MPI or ISHMEMX_RUNTIME_OPENSHMEM to use "
+                          "uid.\n");
 
     /* Initialize the runtime */
     ret = ishmemi_runtime_init(attr);
@@ -330,6 +339,13 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
         }
     }
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* Must precede the heap allocation and heap_create: both of them behave
+     * differently when IBGDA is in use, and this settles whether it is. */
+    ret = ishmemi_ibgda_preinit(attr->gpu);
+    ISHMEM_CHECK_GOTO_MSG(ret, cleanup, "IBGDA-like preinitialization failed '%d'\n", ret);
+#endif
+
     if (attr->gpu) {
         ret = ishmemi_memory_init();
         ISHMEM_CHECK_GOTO_MSG(ret, cleanup, "Memory initialization failed '%d'\n", ret);
@@ -352,6 +368,10 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
     ishmemi_mmap_gpu_info->heap_base = ishmemi_heap_base;
     ishmemi_mmap_gpu_info->heap_length = ishmemi_heap_length;
     ishmemi_mmap_gpu_info->device_atomics = ishmemi_params.ENABLE_DEVICE_ATOMICS;
+    /* No non-blocking request has reached the proxy yet.  The info structure is
+     * mmap'd rather than constructed, so the in-class initializers never run. */
+    ishmemi_mmap_gpu_info->proxy_nbi_count = 0;
+    ishmemi_mmap_gpu_info->proxy_flush_count = 0;
 
     /* Setup local_pes info for host use */
     ishmemi_local_pes = (uint8_t *) ::malloc(static_cast<size_t>(ishmemi_n_pes));
@@ -364,15 +384,36 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
         ishmemi_params.ENABLE_GPU_IPC = 0;
     }
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* With IBGDA every AMO on a heap word goes through the target's NIC, and the NIC's atomics
+     * are not atomic with GPU atomics over IPC on the same word, so IBGDA and GPU IPC are not
+     * used together */
+    if (ishmemi_params.IB_ENABLE_IBGDA) {
+        if (ishmemi_params.ENABLE_GPU_IPC)
+            ISHMEM_WARN_MSG(
+                "Disabling IPC - it is unsupported when IBGDA is enabled "
+                "(set ISHMEM_IB_ENABLE_IBGDA=0 to use IPC)\n");
+        ishmemi_params.ENABLE_GPU_IPC = 0;
+    }
+#endif
+
     ISHMEM_DEBUG_MSG("Init options: IPC=%d, device_atomics=%d, accessible_host_heap=%d\n",
                      ishmemi_params.ENABLE_GPU_IPC, ishmemi_params.ENABLE_DEVICE_ATOMICS,
                      ishmemi_params.ENABLE_ACCESSIBLE_HOST_HEAP);
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    ISHMEM_DEBUG_MSG("IBGDA requested: enabled=%d, direct_doorbell=%d, host_rma=%d\n",
+                     ishmemi_params.IB_ENABLE_IBGDA, ishmemi_params.IBGDA_DIRECT_DOORBELL,
+                     ishmemi_params.IBGDA_HOST_RMA);
+#endif
 
-    if (attr->gpu && ishmemi_params.ENABLE_GPU_IPC) {
+    if (attr->gpu && !ishmemi_params.ENABLE_ACCESSIBLE_HOST_HEAP) {
         ret = ishmemi_ipc_init();
         ISHMEM_CHECK_GOTO_MSG(ret, cleanup, "IPC initialization failed '%d'\n", ret);
         ipc_initialized = 1;
-    } else {
+        ishmemi_ipc_initialized = true;
+    }
+
+    if (!ishmemi_params.ENABLE_GPU_IPC) {
         /* Populate local_pes in info */
         for (int i = 0; i < ishmemi_cpu_info->n_pes; ++i) {
             /* Note: local_pes[i] == 0 means "not local" */
@@ -391,6 +432,31 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
     ISHMEM_CHECK_GOTO_MSG(ret, cleanup, "Teams initialization failed '%d'\n", ret);
     teams_initialized = 1;
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    ret = ishmemi_ibgda_init(attr->gpu);
+    ISHMEM_CHECK_GOTO_MSG(ret, cleanup, "IBGDA-like initialization failed '%d'\n", ret);
+    ibgda_initialized = 1;
+    ishmemi_mmap_gpu_info->ibgda_enabled = ishmemi_ibgda_is_enabled();
+    ishmemi_mmap_gpu_info->ibgda_direct_doorbell = ishmemi_ibgda_direct_doorbell_is_enabled();
+    ishmemi_mmap_gpu_info->ibgda_device_ctx = ishmemi_ibgda_device_context();
+#endif /* ISHMEM_ENABLE_IBGDA_BUILD */
+
+    /* Deliberately not gated on ISHMEM_ENABLE_IBGDA_BUILD: some GPUs need
+     * uncached poll loads with no NIC involved at all, only peer-GPU IPC.
+     * ibgda_enabled is false in a non-IBGDA build, so the expression holds in
+     * both configurations.  Must be settled before the first kernel launch,
+     * which ishmemi_proxy_init below performs. */
+    {
+        const std::string uc_sync = ishmemi_params.ENABLE_UC_SYNC;
+        ishmemi_mmap_gpu_info->use_uc_sync =
+            (uc_sync == "on") ? true
+            : (uc_sync == "off")
+                ? false
+                : (ishmemi_mmap_gpu_info->ibgda_enabled || ishmemi_gpu_requires_uc_sync());
+        ISHMEM_DEBUG_MSG("use_uc_sync = %s (ISHMEM_ENABLE_UC_SYNC=%s)\n",
+                         ishmemi_mmap_gpu_info->use_uc_sync ? "yes" : "no", uc_sync.c_str());
+    }
+
     /* proxy_init will initialize ring data structures */
     ret = ishmemi_proxy_init();
     ISHMEM_CHECK_GOTO_MSG(ret, cleanup, "Proxy initialization failed '%d'\n", ret);
@@ -401,6 +467,43 @@ static void ishmemi_init(ishmemx_attr_t *attr, bool user_attr)
 
     /* we cannot start running until all PEs have finished initializing */
     ishmemi_runtime->barrier_all();
+
+    /*
+     * NIC QP provisioning: MR registration + QPN/GID fcollect exchange +
+     * QP INIT->RTR->RTS. Must run after barrier_all so every PE participates
+     * in the fcollect.  With the MPI runtime, failure is fatal: the MPI window
+     * covers a dummy byte instead of the heap when IBGDA is requested
+     * (ishmemi_runtime_mpi::heap_create), so the runtime fallback cannot reach it.
+     */
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (ishmemi_ibgda_is_enabled()) {
+        bool prov_ok = ishmemi_ibgda_provision_qps();
+        ISHMEM_DEBUG_MSG(
+            "IBGDA provision_qps returned %d, device_ctx flags=0x%x\n", (int) prov_ok,
+            ishmemi_ibgda_device_context() ? ishmemi_ibgda_device_context()->flags : 0xDEAD);
+        if (!prov_ok && attr->runtime == ISHMEMX_RUNTIME_MPI) {
+            ISHMEM_ERROR_MSG(
+                "IBGDA: NIC QP provisioning failed and the MPI runtime cannot reach "
+                "the symmetric heap; set ISHMEM_IB_ENABLE_IBGDA=0 to run without "
+                "IBGDA\n");
+            /* Abort every PE: a PE that failed before the provisioning fcollect leaves the
+             * others waiting in it */
+            ishmemi_runtime->abort(1, "IBGDA: NIC QP provisioning failed");
+        }
+        /* Override MPI AMO upcalls with IBGDA native RDMA atomics.
+         * MPI window is a dummy buffer when IBGDA is enabled, so MPI RMA
+         * (including AMO) cannot operate on the symmetric heap. */
+        ishmemi_ibgda_register_amo_upcalls();
+        ishmemi_mmap_gpu_info->ibgda_own_pe_amo_via_proxy = ishmemi_ibgda_own_pe_amo_via_nic();
+        /* Host-initiated RMA: same dummy-window problem, route it over the host QPs */
+        ishmemi_ibgda_host_rma_install();
+        /* The context is final now: give device code its VRAM copy */
+        ishmemi_mmap_gpu_info->ibgda_device_ctx = ishmemi_ibgda_publish_device_context();
+    }
+    ISHMEM_DEBUG_MSG("IBGDA in effect: enabled=%d, direct_doorbell=%d, host_rma=%d\n",
+                     ishmemi_ibgda_is_enabled(), ishmemi_ibgda_direct_doorbell_is_enabled(),
+                     ishmemi_ibgda_host_rma_is_ready());
+#endif /* ISHMEM_ENABLE_IBGDA_BUILD */
 
     return;
 
@@ -416,6 +519,12 @@ cleanup:
     ISHMEMI_FREE(::free, ishmemi_cpu_info->attr);
     ISHMEMI_FREE(::free, ishmemi_cpu_info);
     ISHMEMI_FREE(::free, ishmemi_local_pes);
+
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (ibgda_initialized) {
+        ishmemi_ibgda_fini();
+    }
+#endif
 
     if (memory_initialized) {
         ishmemi_memory_fini();
@@ -477,10 +586,22 @@ void ishmem_finalize()
     ret = ishmemi_proxy_fini();
     ISHMEM_CHECK_GOTO_MSG(ret, fail, "Proxy finalize failed '%d'\n", ret);
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    ishmemi_ibgda_host_rma_uninstall();
+    ishmemi_ibgda_fini();
+
+    ishmemi_mmap_gpu_info->ibgda_device_ctx = nullptr;
+    ishmemi_mmap_gpu_info->ibgda_direct_doorbell = false;
+    ishmemi_mmap_gpu_info->ibgda_enabled = false;
+    ishmemi_mmap_gpu_info->ibgda_own_pe_amo_via_proxy = false;
+#endif /* ISHMEM_ENABLE_IBGDA_BUILD */
+
+    ishmemi_mmap_gpu_info->use_uc_sync = false;
+
     ret = ishmemi_team_fini();
     ISHMEM_CHECK_GOTO_MSG(ret, fail, "Teams finalize failed '%d'\n", ret);
 
-    if (ishmemi_cpu_info->use_ipc) {
+    if (ishmemi_ipc_initialized) {
         ret = ishmemi_ipc_fini();
         ISHMEM_CHECK_GOTO_MSG(ret, fail, "IPC finalize failed '%d'\n", ret);
     }

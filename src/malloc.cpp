@@ -2734,24 +2734,18 @@ static struct malloc_state _gm_;
 
 /* Return segment holding given address */
 static msegmentptr segment_holding(mstate m, char* addr) {
-  msegmentptr sp = &m->seg;
-  for (;;) {
+  for (msegmentptr sp = &m->seg; sp != 0; sp = sp->next)
     if (addr >= sp->base && addr < sp->base + sp->size)
       return sp;
-    if ((sp = sp->next) == 0)
-      return 0;
-  }
+  return 0;
 }
 
 /* Return true if segment contains a segment link */
 static int has_segment_link(mstate m, msegmentptr ss) {
-  msegmentptr sp = &m->seg;
-  for (;;) {
+  for (msegmentptr sp = &m->seg; sp != 0; sp = sp->next)
     if ((char*)sp >= ss->base && (char*)sp < ss->base + ss->size)
       return 1;
-    if ((sp = sp->next) == 0)
-      return 0;
-  }
+  return 0;
 }
 
 #ifndef MORECORE_CANNOT_TRIM
@@ -3754,7 +3748,8 @@ static void internal_malloc_stats(mstate m) {
   if (X->bk != X) {\
     tchunkptr F = X->fd;\
     R = X->bk;\
-    if (RTCHECK(ok_address(M, F) && F->bk == X && R->fd == X)) {\
+    if (RTCHECK(ok_address(M, F) && F->bk == X &&\
+                ok_address(M, R) && R->fd == X)) {\
       F->bk = R;\
       R->fd = F;\
     }\

@@ -78,9 +78,13 @@ int ishmemi_get_memory_type(const void *ptr, ze_memory_type_t *type);
 /* synchronize level_zero command queues */
 void ishmemi_level_zero_sync();
 
+/* True if this GPU needs uncached (UC) LSC loads in device wait/test poll loops */
+bool ishmemi_gpu_requires_uc_sync();
+
 /* USM memory functions */
 int ishmemi_usm_alloc_host(void **, size_t);
 int ishmemi_usm_alloc_device(void **, size_t);
+int ishmemi_usm_get_dmabuf_fd(void *, int *);
 int ishmemi_usm_free(void *);
 
 /* List/queue helper functions */
@@ -114,7 +118,12 @@ T *ishmemi_get_mmap_address(T *device_ptr, size_t size, ze_ipc_mem_handle_t *ze_
         /* there is a level zero implicit scaling issue with mmap, such that mmap will fail when
          * memory is mapped across two tiles.  If this triggers that is probably the reason. */
     }
-    ISHMEMI_CHECK_RESULT(ret, 0, fn_fail);
+    if (ret != 0) {
+        /* zeMemPutIpcHandle failed after the mapping was made. The caller only sees the
+         * failure, so it cannot unmap the region; do it here. */
+        munmap(base, size);
+        goto fn_fail;
+    }
     return (T *) base;
 fn_fail:
     return (T *) nullptr;

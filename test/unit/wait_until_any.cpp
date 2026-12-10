@@ -239,9 +239,9 @@
                 break;                                                                             \
         }                                                                                          \
                                                                                                    \
-        ishmemx_##                                                                                 \
-            typename##_##testname##_on_queue(((type *) src) + ((cmp - 1) * nelems), nelems, NULL,  \
-                                             static_cast<int>(cmp), cmp_value, (size_t *) res, q); \
+        ishmemx_##typename##_##testname##_on_queue(((type *) src) + ((cmp - 1) * nelems), nelems,  \
+                                                   NULL, static_cast<int>(cmp), cmp_value,         \
+                                                   (size_t *) res, q);                             \
         q.wait_and_throw();                                                                        \
                                                                                                    \
         /* Could use memcpy((size_t *) dest + (i - 1), &ret, sizeof(size_t)), but this will cause  \
@@ -271,9 +271,9 @@
                 cmp_value = 0;                                                                     \
                 break;                                                                             \
         }                                                                                          \
-        ret = ishmemx_##                                                                           \
-            typename##_##testname##_work_group(((type *) src) + ((cmp - 1) * nelems), nelems,      \
-                                               NULL, static_cast<int>(cmp), cmp_value, grp);       \
+        ret = ishmemx_##typename##_##testname##_work_group(((type *) src) + ((cmp - 1) * nelems),  \
+                                                           nelems, NULL, static_cast<int>(cmp),    \
+                                                           cmp_value, grp);                        \
         if (grp.leader()) memcpy((size_t *) dest + (cmp - 1), &ret, sizeof(size_t));               \
     }
 

@@ -56,6 +56,8 @@ extern void *ishmemi_ipc_buffers[MAX_LOCAL_PES + 1];
 
 /* host global for host address of host memory copy of ipc_buffer_delta */
 extern ptrdiff_t ishmemi_ipc_buffer_delta[MAX_LOCAL_PES + 1];
+extern uint8_t ishmemi_ipc_ptr_local_pes[MAX_LOCAL_PES];
+extern ptrdiff_t ishmemi_ipc_ptr_buffer_delta[MAX_LOCAL_PES + 1];
 extern bool ishmemi_only_intra_node;
 
 /* Used to reduce reliance on macros in function definitions */

@@ -1,9 +1,34 @@
 # Copyright (C) 2024-2026 Intel Corporation
 # SPDX-License-Identifier: BSD-3-Clause
 
-cmake_minimum_required(VERSION 3.17)
+cmake_minimum_required(VERSION 3.20)
 
 file(GLOB TEST_SOURCE_FILES *.cpp)
+
+# IBGDA-specific unit tests require the IBGDA feature to be built, and all but
+# ibgda_uc_lane_coverage also need a GPU-Direct-Async capable NIC at run time, so
+# they are only registered when cmake is configured with -DENABLE_IBGDA=ON.
+set(ISHMEM_IBGDA_TEST_FILES
+    amo_ibgda_stress.cpp
+    deepep_dispatch_flag_qp.cpp
+    ibgda_blocking_put_fence_race.cpp
+    ibgda_counter_wrap.cpp
+    ibgda_get_flush_wrap.cpp
+    ibgda_nbi_10k_correctness.cpp
+    ibgda_nbi_concurrency_probe.cpp
+    ibgda_nbi_put_get.cpp
+    ibgda_nbi_then_blocking.cpp
+    ibgda_put_signal_fence_race.cpp
+    ibgda_qp_lanes.cpp
+    ibgda_quiet_qp_concurrent.cpp
+    ibgda_signal_add_work_group.cpp
+    ibgda_uc_lane_coverage.cpp
+    qp_pinned_test.cpp)
+if (NOT ENABLE_IBGDA)
+    foreach (IBGDA_TEST_FILE ${ISHMEM_IBGDA_TEST_FILES})
+        list(REMOVE_ITEM TEST_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/${IBGDA_TEST_FILE}")
+    endforeach()
+endif()
 
 set(PROJECT_NAME "ishmem unit tests")
 set(PROJECT_FULL_NAME "Intel(R) SHMEM unit tests")
@@ -30,8 +55,22 @@ target_link_libraries(ishmem-test-common-unit PUBLIC ${ISHMEM_TEST_LINK_LIBS})
 
 set(ISHMEM_PE_COUNTS_UNIT_TESTS "2" CACHE STRING "Number of PEs to use for each test")
 set(ISHMEM_NON_STANDARD_CTEST_FILES
+    ibgda_counter_wrap
     init_attr_device_idx)
-set(ISHMEM_SKIP_CTEST_FILES "")
+# deepep_dispatch_flag_qp is built but not registered with ctest.  Its default
+# configuration deliberately omits a per-iteration barrier, so it is only correct
+# when the payload puts and the flag AMO share one RC QP and are delivered in
+# order -- which is the property it exists to test.  With IBGDA inactive the two
+# travel separate paths and it reports a payload mismatch, then desynchronises.
+# Run it by hand on a node with a real NIC; DEEPEP_UT_BARRIER=1 makes it pass
+# anywhere but removes the ordering assumption under test.
+# ibgda_nbi_concurrency_probe's full sweep is not registered with ctest: it is a
+# hand-run diagnostic that sweeps thread counts to find where concurrent NBI
+# put/get starts losing data, and exits nonzero as soon as it reproduces that.
+# One short configuration runs as a regression test instead (see below).
+set(ISHMEM_SKIP_CTEST_FILES
+    deepep_dispatch_flag_qp
+    ibgda_nbi_concurrency_probe)
 
 set(ISHMEM_TESTER_MODES host_device_device device)
 set(ISHMEM_TESTER_CTEST_FILES
@@ -184,3 +223,54 @@ foreach(TEST_SOURCE_FILE ${TEST_SOURCE_FILES})
         endforeach()
     endif()
 endforeach()
+
+# ibgda_uc_lane_coverage pins the sub-group size to 32 to cover the width the old
+# fixed-execution-size asm dropped.  Where the device cannot run 32-wide
+# sub-groups it exits 77 so ctest reports a skip rather than a hollow pass.
+if (ENABLE_IBGDA)
+    foreach (N ${ISHMEM_PE_COUNTS_UNIT_TESTS})
+        set_tests_properties(ibgda_uc_lane_coverage-${N} PROPERTIES SKIP_RETURN_CODE 77)
+    endforeach()
+endif()
+
+# A short ibgda_nbi_concurrency_probe configuration (about 2 s) as a regression test for lost
+# NBI puts and gets: it fails on CRI without the PUT WQE flush, and passes with IBGDA
+# disabled at run time.
+if (ENABLE_IBGDA)
+    foreach (N ${ISHMEM_PE_COUNTS_UNIT_TESTS})
+        add_test(NAME ibgda_nbi_concurrency_probe-regress-${N} COMMAND ${CTEST_WRAPPER} ${N}
+            ${ISHMEM_RUN_SCRIPT} ./ibgda_nbi_concurrency_probe --sg-size 32 --min-threads 512
+            --max-threads 4096 --reps 20 COMMAND_EXPAND_LISTS)
+    endforeach()
+endif()
+
+# qp_fence_quiet exits 77 where device waits are proxy requests (no device
+# atomics and no IBGDA uncached polling): they would block the senders' puts.
+foreach (N ${ISHMEM_PE_COUNTS_UNIT_TESTS})
+    set_tests_properties(qp_fence_quiet-${N} PROPERTIES SKIP_RETURN_CODE 77)
+endforeach()
+
+# ibgda_get_flush_wrap starts the SQ counters at 2^32 and skips (77) when the IBGDA direct
+# doorbell is not active.
+if (ENABLE_IBGDA)
+    foreach (N ${ISHMEM_PE_COUNTS_UNIT_TESTS})
+        set_tests_properties(ibgda_get_flush_wrap-${N} PROPERTIES SKIP_RETURN_CODE 77)
+    endforeach()
+endif()
+
+# ibgda_counter_wrap starts the SQ counters at 2^32 - 65536 (ISHMEM_IBGDA_DEBUG_COUNTER_START)
+# so that they cross 2^32 in each run; one run per phase and doorbell batch size: 1 (the
+# default), 0 (deferred) and 16.  It skips (77) when IBGDA is not active.
+if (ENABLE_IBGDA)
+    foreach (N ${ISHMEM_PE_COUNTS_UNIT_TESTS})
+        foreach (PHASE mixed concurrent work_group nbi_only)
+            foreach (BATCH 1 0 16)
+                set(WRAP_TEST ibgda_counter_wrap-${PHASE}-b${BATCH}-${N})
+                add_test(NAME ${WRAP_TEST} COMMAND ${CTEST_WRAPPER} ${N}
+                    ${ISHMEM_RUN_SCRIPT} ./ibgda_counter_wrap${CMAKE_EXECUTABLE_SUFFIX} ${PHASE})
+                set_tests_properties(${WRAP_TEST} PROPERTIES SKIP_RETURN_CODE 77
+                    ENVIRONMENT ISHMEM_IBGDA_DB_BATCH_SIZE=${BATCH})
+            endforeach()
+        endforeach()
+    endforeach()
+endif()

@@ -47,7 +47,7 @@ int ishmemi_memory_init()
 
     /* Allocate symmetric heap, and create mmap access to it */
     if (ishmemi_params.ENABLE_ACCESSIBLE_HOST_HEAP) {
-        /* Host memory alloc */
+        /* Host memory allocation includes DMA-BUF export for IBGDA. */
         ret = ishmemi_usm_alloc_host(&ishmemi_heap_base, ishmemi_heap_length);
         ISHMEMI_CHECK_RESULT(ret, 0, fn_fail);
         ISHMEM_CHECK_GOTO_MSG(ishmemi_heap_base == nullptr, fn_fail,
@@ -59,7 +59,10 @@ int ishmemi_memory_init()
         ::memset(ishmemi_heap_base, 0, ishmemi_heap_length);
         ishmemi_heap_last = (uintptr_t) pointer_offset(ishmemi_heap_base, ishmemi_heap_length - 1);
     } else {
-        /* Device memory alloc */
+        /* Device memory alloc.  ishmemi_usm_alloc_device already chains a
+         * ZE_EXTERNAL_MEMORY_TYPE_FLAG_DMA_BUF export descriptor, so the
+         * resulting allocation can be registered with a NIC via
+         * ibv_reg_dmabuf_mr() for IBGDA GDR. */
         ret = ishmemi_usm_alloc_device(&ishmemi_heap_base, ishmemi_heap_length);
         ISHMEMI_CHECK_RESULT(ret, 0, fn_fail);
         ISHMEM_CHECK_GOTO_MSG(ishmemi_heap_base == nullptr, fn_fail,
@@ -97,7 +100,10 @@ int ishmemi_memory_init()
                          (mem_properties.type == ZE_MEMORY_TYPE_SHARED ? "shared" : "device"));
     }
 
-    /* Allocate info structure */
+    /* Allocate info structure. It is host-mapped below, so it needs its own
+     * backing object rather than a suballocation from a Level Zero pool;
+     * ishmemi_usm_alloc_device already forces that by requesting a DMA-BUF
+     * export, which is what makes ishmemi_get_mmap_address() correct. */
     ishmemi_info_size = sizeof(ishmemi_info_t) + static_cast<size_t>(ishmemi_n_pes);
     ret = ishmemi_usm_alloc_device((void **) &ishmemi_gpu_info, ishmemi_info_size);
     ISHMEMI_CHECK_RESULT(ret, 0, fn_fail);
@@ -202,6 +208,28 @@ fn_fail:
     goto fn_exit;
 }
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+extern bool ishmemi_ibgda_is_enabled(void);
+extern void ishmemi_ibgda_host_device_quiet(void);
+extern int ishmemi_ibgda_host_quiet(void);
+extern int ishmemi_ibgda_host_rma_quiet(void);
+#endif
+
+/* The implicit barrier of allocation and free.  It calls the runtime's barrier directly, so with
+ * IBGDA it must also complete what ishmem_barrier_all does: device-posted operations and the
+ * host QPs, which the runtime does not see */
+static void ishmemi_implicit_barrier_all()
+{
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (ishmemi_ibgda_is_enabled()) {
+        ishmemi_ibgda_host_device_quiet();
+        ishmemi_ibgda_host_quiet();
+        ishmemi_ibgda_host_rma_quiet();
+    }
+#endif
+    ishmemi_runtime->barrier_all();
+}
+
 void *ishmemi_alloc(size_t size, size_t alignment)
 {
     void *host_ret = nullptr;
@@ -236,7 +264,7 @@ void *ishmemi_alloc(size_t size, size_t alignment)
 #endif
     }
 
-    ishmemi_runtime->barrier_all();
+    ishmemi_implicit_barrier_all();
 
 fn_exit:
     return ret;
@@ -288,7 +316,7 @@ void ishmem_free(void *ptr)
 
 void ishmemi_free(void *ptr)
 {
-    ishmemi_runtime->barrier_all();
+    ishmemi_implicit_barrier_all();
     if (ishmemi_params.ENABLE_ACCESSIBLE_HOST_HEAP) {
         if (ptr != nullptr) {
 #ifdef ENABLE_DLMALLOC
@@ -349,6 +377,26 @@ void *ishmem_ptr(const void *dest, int pe)
 {
     if constexpr (enable_error_checking) validate_parameters(pe);
     return ishmemi_ptr(dest, pe);
+}
+
+void *ishmemx_ipc_ptr(const void *dest, int pe)
+{
+    if constexpr (enable_error_checking) validate_parameters(pe);
+    uint8_t local_index =
+#ifdef __SYCL_DEVICE_ONLY__
+        global_info->ipc_ptr_local_pes[pe];
+#else
+        ishmemi_ipc_ptr_local_pes[pe];
+#endif
+    if (local_index == 0) return nullptr;
+
+#ifdef __SYCL_DEVICE_ONLY__
+    return (void *) (reinterpret_cast<ptrdiff_t>(dest) +
+                     static_cast<ptrdiff_t>(global_info->ipc_ptr_buffer_delta[local_index]));
+#else
+    return (void *) (reinterpret_cast<ptrdiff_t>(dest) +
+                     static_cast<ptrdiff_t>(ishmemi_ipc_ptr_buffer_delta[local_index]));
+#endif
 }
 
 void *ishmemi_ptr(const void *dest, int pe)

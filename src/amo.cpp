@@ -3,6 +3,9 @@
  */
 
 #include "amo_impl.h"
+#if ISHMEM_ENABLE_IBGDA_BUILD
+#include "ibgda_device_impl.h"
+#endif
 
 /* Blocking AMOs */
 template <typename T>
@@ -278,3 +281,290 @@ ISHMEMI_API_GENERATE_AMO_BIT_TYPES(ISHMEMI_API_IMPL_ATOMIC_FETCH_OR_NBI)
 ISHMEMI_API_GENERATE_AMO_BIT_TYPES(ISHMEMI_API_IMPL_ATOMIC_FETCH_XOR_NBI)
 #undef ISHMEM_INSTANTIATE_TYPE
 /* clang-format on */
+
+/* ================================================================
+ *  Per-QP non-fetch atomic add.
+ *
+ *  Posts the atomic-add WQE on the SAME QP that ishmemx_putmem_nbi_warp with
+ *  the same qp_id uses (qp_idx = qp_id & (num_qps_per_pe-1)), so RC in-order
+ *  delivery guarantees the flag is delivered AFTER every payload WQE on that QP
+ *  — the barrier-free "flag-after-payload" ordering DeepEP-LL relies on.
+ *  Device-only.
+ * ================================================================ */
+void ishmemx_int_atomic_add_qp(int *dest, int val, int pe, unsigned int qp_id)
+{
+    if constexpr (enable_error_checking) {
+        validate_parameters(pe, (void *) dest, sizeof(int));
+    }
+#ifdef __SYCL_DEVICE_ONLY__
+    uint8_t local_index = ISHMEMI_LOCAL_PES[pe];
+    ishmemi_info_t *info = global_info;
+
+    /* Intra-node fast path: a local coherent store is QP-agnostic. */
+    if (local_index != 0 && info->only_intra_node && info->device_atomics) {
+        int *p = ISHMEMI_ADJUST_PTR(int, local_index, dest);
+        sycl::atomic_ref<int, sycl::memory_order::seq_cst, sycl::memory_scope::system,
+                         sycl::access::address_space::global_space>
+            atomic_p(*p);
+        atomic_p += val;
+        return;
+    }
+
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* GPU-direct IBGDA path, PINNED to qp_id (same QP as the matching warp put). */
+    if (info->ibgda_enabled) {
+        if (ishmemi_ibgda_device_amo_nonfetch<int, AMO_ADD>(dest, val, pe, qp_id)) {
+            return;
+        }
+    }
+#else
+    (void) qp_id; /* no IBGDA: the request is QP-agnostic */
+#endif
+
+    /* Fallback: proxy (QP-agnostic; only reached when direct doorbell is off). */
+    ishmemi_request_t req;
+    req.dest_pe = pe;
+    req.dst = dest;
+    req.op = AMO_ADD;
+    req.type = ishmemi_union_get_base_type<int, AMO_ADD>();
+    ishmemi_union_set_field_value<int, AMO_ADD>(req.value, val);
+    ishmemi_proxy_blocking_request(req);
+#else
+    (void) dest;
+    (void) val;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_int_atomic_add_qp is not callable from host\n");
+#endif
+}
+
+/* ================================================================
+ *  ishmemx_long_atomic_add_qp  (64-bit variant)
+ *  Same QP pinning / RC in-order "flag-after-payload" semantics as
+ *  ishmemx_int_atomic_add_qp, but on a full 8-byte word so the IBGDA
+ *  path posts a SINGLE native mlx5 fetch-add WQE (no 32-bit read-modify-
+ *  CAS emulation, no CAS-retry-exhaustion silent-drop under concurrency).
+ * ================================================================ */
+void ishmemx_long_atomic_add_qp(long *dest, long val, int pe, unsigned int qp_id)
+{
+    if constexpr (enable_error_checking) {
+        validate_parameters(pe, (void *) dest, sizeof(long));
+    }
+#ifdef __SYCL_DEVICE_ONLY__
+    uint8_t local_index = ISHMEMI_LOCAL_PES[pe];
+    ishmemi_info_t *info = global_info;
+
+    /* Intra-node fast path: a local coherent store is QP-agnostic. */
+    if (local_index != 0 && info->only_intra_node && info->device_atomics) {
+        long *p = ISHMEMI_ADJUST_PTR(long, local_index, dest);
+        sycl::atomic_ref<long, sycl::memory_order::seq_cst, sycl::memory_scope::system,
+                         sycl::access::address_space::global_space>
+            atomic_p(*p);
+        atomic_p += val;
+        return;
+    }
+
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* GPU-direct IBGDA path, PINNED to qp_id (same QP as the matching warp put).
+     * sizeof(long)==8 selects the native single-FADD path in amo_nonfetch. */
+    if (info->ibgda_enabled) {
+        if (ishmemi_ibgda_device_amo_nonfetch<long, AMO_ADD>(dest, val, pe, qp_id)) {
+            return;
+        }
+    }
+#else
+    (void) qp_id; /* no IBGDA: the request is QP-agnostic */
+#endif
+
+    /* Fallback: proxy (QP-agnostic; only reached when direct doorbell is off). */
+    ishmemi_request_t req;
+    req.dest_pe = pe;
+    req.dst = dest;
+    req.op = AMO_ADD;
+    req.type = ishmemi_union_get_base_type<long, AMO_ADD>();
+    ishmemi_union_set_field_value<long, AMO_ADD>(req.value, val);
+    ishmemi_proxy_blocking_request(req);
+#else
+    (void) dest;
+    (void) val;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_long_atomic_add_qp is not callable from host\n");
+#endif
+}
+
+/* QP-pinned atomic fetch_add: returns old value, targets a specific QP. */
+long ishmemx_long_atomic_fetch_add_qp(long *dest, long val, int pe, unsigned int qp_id)
+{
+    if constexpr (enable_error_checking) {
+        validate_parameters(pe, (void *) dest, sizeof(long));
+    }
+#ifdef __SYCL_DEVICE_ONLY__
+    uint8_t local_index = ISHMEMI_LOCAL_PES[pe];
+    ishmemi_info_t *info = global_info;
+
+    if (local_index != 0 && info->only_intra_node && info->device_atomics) {
+        long *p = ISHMEMI_ADJUST_PTR(long, local_index, dest);
+        sycl::atomic_ref<long, sycl::memory_order::seq_cst, sycl::memory_scope::system,
+                         sycl::access::address_space::global_space>
+            atomic_p(*p);
+        return atomic_p.fetch_add(val);
+    }
+
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (info->ibgda_enabled) {
+        long ret;
+        if (ishmemi_ibgda_device_amo_fetch_qp<long, AMO_FETCH_ADD>(dest, 0L, val, pe, &ret, qp_id))
+            return ret;
+    }
+#else
+    (void) qp_id; /* no IBGDA: the request is QP-agnostic */
+#endif
+
+    ishmemi_request_t req;
+    req.dest_pe = pe;
+    req.dst = dest;
+    req.op = AMO_FETCH_ADD;
+    req.type = ishmemi_union_get_base_type<long, AMO_FETCH_ADD>();
+    ishmemi_union_set_field_value<long, AMO_FETCH_ADD>(req.value, val);
+    ishmemi_proxy_blocking_request(req);
+    return ishmemi_union_get_field_value<long, AMO_FETCH_ADD>(req.value);
+#else
+    (void) dest;
+    (void) val;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_long_atomic_fetch_add_qp is not callable from host\n");
+    return 0;
+#endif
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+ * QP-pinned NBI atomic set — fire-and-forget inline RDMA Write on a specific QP.
+ * ═══════════════════════════════════════════════════════════════════════════════ */
+
+void ishmemx_uint64_atomic_set_nbi_qp(uint64_t *dest, uint64_t val, int pe, unsigned int qp_id)
+{
+    if constexpr (enable_error_checking) {
+        validate_parameters(pe, (void *) dest, sizeof(uint64_t));
+    }
+#ifdef __SYCL_DEVICE_ONLY__
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (global_info->ibgda_enabled) {
+        /* Inline RDMA Write on qp_id.  RC in-order delivery orders this after
+         * any NBI put already posted to the same QP. */
+        if (ishmemi_ibgda_device_post_signal_set_inline_qp(dest, val, pe,
+                                                           static_cast<uint32_t>(qp_id)))
+            return;
+        if (ishmemi_ibgda_device_amo_nonfetch<uint64_t, AMO_SET>(dest, val, pe,
+                                                                 static_cast<uint32_t>(qp_id)))
+            return;
+    }
+#else
+    (void) qp_id; /* no IBGDA: the store is QP-agnostic */
+#endif
+
+    /* Fallback: the QP-agnostic blocking set.  Blocking is stronger than NBI, so
+     * this is still correct; it is the only path when IBGDA is not active. */
+    ishmem_uint64_atomic_set(dest, val, pe);
+#else
+    (void) dest;
+    (void) val;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_uint64_atomic_set_nbi_qp is not callable from host\n");
+#endif
+}
+
+/* clang-format off */
+template void ishmemx_uint64_atomic_set_nbi_work_group_qp<sycl::group<1>>(uint64_t *, uint64_t, int, const sycl::group<1> &, unsigned int);
+template void ishmemx_uint64_atomic_set_nbi_work_group_qp<sycl::group<2>>(uint64_t *, uint64_t, int, const sycl::group<2> &, unsigned int);
+template void ishmemx_uint64_atomic_set_nbi_work_group_qp<sycl::group<3>>(uint64_t *, uint64_t, int, const sycl::group<3> &, unsigned int);
+template void ishmemx_uint64_atomic_set_nbi_work_group_qp<sycl::sub_group>(uint64_t *, uint64_t, int, const sycl::sub_group &, unsigned int);
+/* clang-format on */
+
+template <typename Group>
+void ishmemx_uint64_atomic_set_nbi_work_group_qp(uint64_t *dest, uint64_t val, int pe,
+                                                 const Group &grp, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+    sycl::group_barrier(grp);
+    if (grp.get_local_linear_id() == 0) {
+        ishmemx_uint64_atomic_set_nbi_qp(dest, val, pe, qp_id);
+    }
+    sycl::group_barrier(grp);
+#else
+    (void) dest;
+    (void) val;
+    (void) pe;
+    (void) qp_id;
+    (void) grp;
+    RAISE_ERROR_MSG("ishmemx_uint64_atomic_set_nbi_work_group_qp is not callable from host\n");
+#endif
+}
+
+template <typename T>
+static inline void ishmemx_atomic_add_nbi_qp_impl(T *dest, T val, int pe, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (global_info->ibgda_enabled) {
+        if (ishmemi_ibgda_device_amo_add_nbi_qp<T>(dest, val, pe, static_cast<uint32_t>(qp_id))) {
+            return;
+        }
+    }
+#else
+    (void) qp_id; /* no IBGDA: the add is QP-agnostic */
+#endif
+
+    /* Fallback: the QP-agnostic blocking add.  Blocking is stronger than NBI, so
+     * this is still correct; it is the only path when IBGDA is not active. */
+    amo_impl<T, AMO_ADD>(dest, val, pe);
+#else
+    (void) dest;
+    (void) val;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_<T>_atomic_add_nbi[_qp] is not callable from host\n");
+#endif
+}
+
+void ishmemx_long_atomic_add_nbi_qp(long *dest, long val, int pe, unsigned int qp_id)
+{
+    ishmemx_atomic_add_nbi_qp_impl<long>(dest, val, pe, qp_id);
+}
+
+void ishmemx_longlong_atomic_add_nbi_qp(long long *dest, long long val, int pe, unsigned int qp_id)
+{
+    ishmemx_atomic_add_nbi_qp_impl<long long>(dest, val, pe, qp_id);
+}
+
+void ishmemx_int64_atomic_add_nbi_qp(int64_t *dest, int64_t val, int pe, unsigned int qp_id)
+{
+    ishmemx_atomic_add_nbi_qp_impl<int64_t>(dest, val, pe, qp_id);
+}
+
+void ishmemx_uint64_atomic_add_nbi_qp(uint64_t *dest, uint64_t val, int pe, unsigned int qp_id)
+{
+    ishmemx_atomic_add_nbi_qp_impl<uint64_t>(dest, val, pe, qp_id);
+}
+
+void ishmemx_long_atomic_add_nbi(long *dest, long val, int pe)
+{
+    ishmemx_atomic_add_nbi_qp_impl<long>(dest, val, pe, 0u);
+}
+
+void ishmemx_longlong_atomic_add_nbi(long long *dest, long long val, int pe)
+{
+    ishmemx_atomic_add_nbi_qp_impl<long long>(dest, val, pe, 0u);
+}
+
+void ishmemx_int64_atomic_add_nbi(int64_t *dest, int64_t val, int pe)
+{
+    ishmemx_atomic_add_nbi_qp_impl<int64_t>(dest, val, pe, 0u);
+}
+
+void ishmemx_uint64_atomic_add_nbi(uint64_t *dest, uint64_t val, int pe)
+{
+    ishmemx_atomic_add_nbi_qp_impl<uint64_t>(dest, val, pe, 0u);
+}

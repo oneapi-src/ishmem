@@ -1,0 +1,254 @@
+#!/bin/bash
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: BSD-3-Clause
+
+set -euo pipefail
+
+script_name=$(basename "$0")
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo_root=$(cd "${script_dir}/.." && pwd)
+
+build_dir="${repo_root}/build/perf_ab"
+test_regex=".*"
+pe_counts="2"
+ibgda_batch="8"
+ibgda_strict="0"
+ctest_jobs="1"
+build_jobs=""
+perf_common_args="--csv -m 512 --test_modes device"
+skip_configure=0
+skip_build=0
+out_dir=""
+
+usage()
+{
+    cat << EOF
+Usage: ${script_name} [options]
+
+Run Intel(R) SHMEM performance tests in AB mode (baseline vs ibgda-like) and
+generate CSV comparisons.
+
+Options:
+  -h, --help                 Show this message
+  -B, --build-dir <dir>      Build directory (default: ${build_dir})
+  -o, --out-dir <dir>        Output directory (default: <build-dir>/performance/ab_results)
+  -R, --regex <regex>        CTest regex for selecting tests (default: .*)
+  -p, --pe-counts <list>     PE count list for perf tests (default: 2)
+  -b, --ibgda-batch <N>      ISHMEM_IBGDA_PROXY_BATCH (default: 8)
+  -s, --ibgda-strict <0|1>   ISHMEM_IBGDA_STRICT (default: 0)
+  -j, --ctest-jobs <N>       ctest -j value for execution (default: 1)
+  -J, --build-jobs <N>       cmake --build parallel jobs
+      --perf-args <args>     ISHMEM_PERF_TEST_COMMON_ARGS override
+      --skip-configure        Skip CMake configure step
+      --skip-build            Skip build step
+
+Outputs:
+  <out-dir>/raw_results.csv       Raw per-run CSV lines with variant/test tags
+  <out-dir>/compare_results.csv   Joined baseline/ibgda comparison table
+  <out-dir>/run.log               Full ctest logs
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -B|--build-dir)
+            build_dir="$2"
+            shift 2
+            ;;
+        -o|--out-dir)
+            out_dir="$2"
+            shift 2
+            ;;
+        -R|--regex)
+            test_regex="$2"
+            shift 2
+            ;;
+        -p|--pe-counts)
+            pe_counts="$2"
+            shift 2
+            ;;
+        -b|--ibgda-batch)
+            ibgda_batch="$2"
+            shift 2
+            ;;
+        -s|--ibgda-strict)
+            ibgda_strict="$2"
+            shift 2
+            ;;
+        -j|--ctest-jobs)
+            ctest_jobs="$2"
+            shift 2
+            ;;
+        -J|--build-jobs)
+            build_jobs="$2"
+            shift 2
+            ;;
+        --perf-args)
+            perf_common_args="$2"
+            shift 2
+            ;;
+        --skip-configure)
+            skip_configure=1
+            shift
+            ;;
+        --skip-build)
+            skip_build=1
+            shift
+            ;;
+        *)
+            echo "Error: unknown option '$1'" >&2
+            usage
+            exit 1
+            ;;
+    esac
+done
+
+if [[ -z "${out_dir}" ]]; then
+    out_dir="${build_dir}/performance/ab_results"
+fi
+
+perf_build_dir="${build_dir}/performance"
+run_log="${out_dir}/run.log"
+raw_csv="${out_dir}/raw_results.csv"
+compare_csv="${out_dir}/compare_results.csv"
+
+mkdir -p "${out_dir}"
+rm -f "${run_log}" "${raw_csv}" "${compare_csv}"
+
+echo "[1/4] Configure AB-mode performance tests"
+if [[ ${skip_configure} -eq 0 ]]; then
+    cmake -S "${repo_root}/test" -B "${build_dir}" \
+        -DBUILD_PERF_TESTS=ON \
+        -DISHMEM_IBGDA_PERF_MODE=AB \
+        -DISHMEM_IBGDA_PERF_BATCH="${ibgda_batch}" \
+        -DISHMEM_IBGDA_PERF_STRICT="${ibgda_strict}" \
+        -DISHMEM_PE_COUNTS_PERF_TESTS="${pe_counts}" \
+        "-DISHMEM_PERF_TEST_COMMON_ARGS=${perf_common_args}"
+else
+    echo "  skipped"
+fi
+
+echo "[2/4] Build performance tests"
+if [[ ${skip_build} -eq 0 ]]; then
+    if [[ -n "${build_jobs}" ]]; then
+        cmake --build "${build_dir}" --target all -j "${build_jobs}"
+    else
+        cmake --build "${build_dir}" --target all
+    fi
+else
+    echo "  skipped"
+fi
+
+echo "[3/4] Run selected AB tests"
+mapfile -t test_names < <(ctest -N --test-dir "${perf_build_dir}" -R "${test_regex}" | sed -n -E 's/^  Test #[0-9]+: (.*)$/\1/p')
+
+if [[ ${#test_names[@]} -eq 0 ]]; then
+    echo "No tests matched regex '${test_regex}' in ${perf_build_dir}" >&2
+    exit 1
+fi
+
+ab_count=0
+for test_name in "${test_names[@]}"; do
+    if [[ "${test_name}" != *-baseline && "${test_name}" != *-ibgda ]]; then
+        continue
+    fi
+
+    ab_count=$((ab_count + 1))
+    test_log="${out_dir}/${test_name}.log"
+    echo "  -> ${test_name}"
+
+    ctest --test-dir "${perf_build_dir}" -R "^${test_name}$" -V -j "${ctest_jobs}" \
+        | tee "${test_log}" \
+        | tee -a "${run_log}" >/dev/null
+
+    if [[ "${test_name}" == *-baseline ]]; then
+        variant="baseline"
+        base_test="${test_name%-baseline}"
+    else
+        variant="ibgda"
+        base_test="${test_name%-ibgda}"
+    fi
+
+    sed -n -E 's/^[0-9]+: (csv,.*)$/\1/p; s/^(csv,.*)$/\1/p' "${test_log}" \
+        | while IFS= read -r csv_line; do
+              echo "${variant},${base_test},${csv_line}" >> "${raw_csv}"
+          done
+done
+
+if [[ ${ab_count} -eq 0 ]]; then
+    echo "No AB tests found. Ensure ISHMEM_IBGDA_PERF_MODE=AB was configured." >&2
+    exit 1
+fi
+
+if [[ ! -s "${raw_csv}" ]]; then
+    echo "No CSV lines captured. Ensure tests emit --csv output." >&2
+    exit 1
+fi
+
+echo "[4/4] Build baseline/ibgda comparison CSV"
+awk -F',' -v out="${compare_csv}" '
+BEGIN {
+    OFS = ",";
+    print "test,pair,direction,type,type_size,size,work_groups,work_group_size,inner_loop,baseline_bw_MBps,ibgda_bw_MBps,bw_speedup,baseline_latency_s,ibgda_latency_s,latency_speedup" > out;
+}
+{
+    variant = $1;
+    test = $2;
+    n = NF;
+    key = test;
+    for (i = 4; i <= n - 2; ++i) {
+        key = key SUBSEP $i;
+    }
+
+    latency = $(n - 1) + 0.0;
+    bw = $n + 0.0;
+
+    if (variant == "baseline") {
+        base_bw[key] = bw;
+        base_lat[key] = latency;
+    } else if (variant == "ibgda") {
+        ib_bw[key] = bw;
+        ib_lat[key] = latency;
+    }
+    seen[key] = 1;
+}
+END {
+    for (k in seen) {
+        if (!(k in base_bw) || !(k in ib_bw)) {
+            continue;
+        }
+
+        parts = split(k, p, SUBSEP);
+        test = p[1];
+        pair = (parts >= 2) ? p[2] : "";
+        direction = (parts >= 3) ? p[3] : "";
+        type = (parts >= 4) ? p[4] : "";
+        type_size = (parts >= 5) ? p[5] : "";
+        size = (parts >= 6) ? p[6] : "";
+        work_groups = (parts >= 7) ? p[7] : "";
+        work_group_size = (parts >= 8) ? p[8] : "";
+        inner_loop = (parts >= 9) ? p[9] : "";
+
+        bb = base_bw[k];
+        ib = ib_bw[k];
+        bl = base_lat[k];
+        il = ib_lat[k];
+
+        bw_speedup = (bb > 0.0) ? (ib / bb) : 0.0;
+        lat_speedup = (il > 0.0) ? (bl / il) : 0.0;
+
+        print test, pair, direction, type, type_size, size, work_groups, work_group_size,
+              inner_loop, bb, ib, bw_speedup, bl, il, lat_speedup >> out;
+    }
+}
+' "${raw_csv}"
+
+echo
+echo "AB run complete"
+echo "  Raw CSV:      ${raw_csv}"
+echo "  Comparison:   ${compare_csv}"
+echo "  Full log:     ${run_log}"

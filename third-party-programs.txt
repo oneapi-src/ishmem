@@ -160,3 +160,64 @@ Portions of this code have been contributed under the above license by:
  - Institut Polytechnique de Bordeaux
  - Quobyte Corporation
  - ParTec AG
+
+___________________________________________________________________________________________________
+
+The mlx5 device interface definitions are included in this work at
+src/mlx5_ifc.h under the following license terms:
+
+Copyright (c) 2019 Mellanox Technologies, Inc.  All rights reserved.
+
+This software is available to you under a choice of one of two
+licenses.  You may choose to be licensed under the terms of the GNU
+General Public License (GPL) Version 2, available from the file
+COPYING in the main directory of this source tree, or the
+OpenIB.org BSD license below:
+
+    Redistribution and use in source and binary forms, with or
+    without modification, are permitted provided that the following
+    conditions are met:
+
+     - Redistributions of source code must retain the above
+       copyright notice, this list of conditions and the following
+       disclaimer.
+
+     - Redistributions in binary form must reproduce the above
+       copyright notice, this list of conditions and the following
+       disclaimer in the documentation and/or other materials
+       provided with the distribution.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+___________________________________________________________________________________________________
+
+The mlx5 programmer's reference manual structure definitions are included in
+this work at src/mlx5_prm.h under the following license terms:
+
+SPDX-License-Identifier: BSD-3-Clause
+Copyright 2016 6WIND S.A.
+Copyright 2016 Mellanox Technologies, Ltd
+
+The BSD-3-Clause license terms are reproduced in the LICENSE file in the main
+directory of this source tree.
+
+___________________________________________________________________________________________________
+
+The Broadcom bnxt_re Direct Verb and Hardware-Software Interface definitions
+are included in this work at src/bnxt_re_dv.h and src/bnxt_re_hsi.h under the
+following license terms:
+
+SPDX-License-Identifier: BSD-3-Clause OR GPL-2.0
+Copyright (C) 2025, Broadcom. All rights reserved.
+Copyright (C) 2026 Intel Corporation
+
+The BSD-3-Clause license terms are reproduced in the LICENSE file in the main
+directory of this source tree.  The GNU General Public License Version 2 is
+available from https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.

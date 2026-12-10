@@ -7,6 +7,7 @@
 
 #include "ishmem.h"
 #include "ishmemx.h"
+#include "ibgda_types.h"
 #include "proxy_types.h"
 #include "intrinsic.h"
 #include "ishmem/err.h"
@@ -117,7 +118,7 @@ class ishmemi_completion {
 /* Ring objects */
 class ishmemi_cpu_ring {
   public:
-    ishmemi_cpu_ring() : recvbuf(nullptr), next_receive(0), atomic_lock(0) {}
+    ishmemi_cpu_ring() : recvbuf(nullptr), next_receive(0), atomic_lock(0), host_waiting(0) {}
 
     /* Initialize the ring */
     inline void init(ishmemi_request_t *_recvbuf, unsigned int _next_receive)
@@ -125,6 +126,7 @@ class ishmemi_cpu_ring {
         recvbuf = _recvbuf;
         next_receive = _next_receive;
         atomic_lock = 0;
+        host_waiting = 0;
     }
 
     /* Cleanup the ring */
@@ -133,6 +135,7 @@ class ishmemi_cpu_ring {
         recvbuf = nullptr;
         next_receive = 0;
         atomic_lock = 0;
+        host_waiting = 0;
     }
 
     /* Poll for completion */
@@ -145,11 +148,15 @@ class ishmemi_cpu_ring {
     }
 
     friend void ishmemi_drain_ring();
+    friend int ishmemi_ibgda_host_quiet();
 
   private:
     ishmemi_request_t *recvbuf;
     unsigned int next_receive;
     std::atomic<int> atomic_lock;
+    /* Host threads waiting for atomic_lock in ishmemi_ibgda_host_quiet; the IBGDA poll does not
+     * take the lock while this is nonzero, so the waiter gets it */
+    std::atomic<int> host_waiting;
 };
 
 class ishmemi_gpu_ring {
@@ -192,16 +199,19 @@ class ishmemi_gpu_ring {
          * lag between the proxy thread and the GPU. Truncation includes 4 extra bits for safety. */
         msg.sequence = static_cast<uint16_t>(my_send_index);
 
-        /* Wait for previous use of buffer to be complete */
         ishmemi_completion_t *comp = &completions[my_send_index & (RING_SIZE - 1)];
-        uint32_t expected = (my_send_index - RING_SIZE) & 0xffff;
         sycl::atomic_ref<unsigned int, sycl::memory_order::acq_rel, sycl::memory_scope::system,
                          sycl::access::address_space::global_space>
             atomic_comp_sequence(comp->sequence);
+        /* Wait for previous use of buffer to be complete */
         /* This is subtle.  A sequence number that is carrying a return value will have the correct
          * low 16 bits, and bit 31 set.  This compare will fail until another thread clears bit 31
          */
-        while (atomic_comp_sequence != expected)
+        /* No first-use special case is needed: proxy_init seeds slot i with sequence i, which is
+         * exactly what this compare expects the first time next_send hands out RING_SIZE + i.
+         */
+        uint32_t prev_expected = (my_send_index - RING_SIZE) & 0xffff;
+        while (atomic_comp_sequence != prev_expected)
             ;
         ucs_ulong8(((ulong8 *) mp), *((ulong8 *) &msg));
         sycl::atomic_fence(sycl::memory_order::release, sycl::memory_scope::system);
@@ -228,20 +238,28 @@ class ishmemi_gpu_ring {
          * lag between the proxy thread and the GPU. Truncation includes 4 extra bits for safety. */
         rm.sequence = static_cast<uint16_t>(my_send_index);
         rm.completion = 0;
-        /* Wait for previous use of buffer to be complete */
         ishmemi_completion_t *comp = &completions[my_send_index & (RING_SIZE - 1)];
-        uint32_t expected = (my_send_index - RING_SIZE) & 0xffff;
         sycl::atomic_ref<unsigned int, sycl::memory_order::acq_rel, sycl::memory_scope::system,
                          sycl::access::address_space::global_space>
             atomic_comp_sequence(comp->sequence);
+        /* Wait for previous use of buffer to be complete */
         /* acquire order makes sure the sequence test happens before the message send */
         /* This is subtle.  A sequence number that is carrying a return value will have the correct
          * low 16 bits, and bit 31 set.  This compare will fail until another thread clears bit 31
          */
-        while (atomic_comp_sequence != expected)
+        /* No first-use special case is needed: proxy_init seeds slot i with sequence i, which is
+         * exactly what this compare expects the first time next_send hands out RING_SIZE + i.
+         */
+        uint32_t prev_expected = (my_send_index - RING_SIZE) & 0xffff;
+        while (atomic_comp_sequence != prev_expected)
             ;
         ucs_ulong8((ulong8 *) mp, *((ulong8 *) &rm));
-        expected = my_send_index & 0xffff;
+#if ISHMEM_ENABLE_IBGDA_BUILD
+        /* Ensure the request store is globally visible (host proxy) before
+         * waiting on the completion sequence for this slot. */
+        sycl::atomic_fence(sycl::memory_order::release, sycl::memory_scope::system);
+#endif
+        uint32_t expected = my_send_index & 0xffff;
         while (atomic_comp_sequence != expected)
             ;
 #endif
@@ -280,6 +298,7 @@ typedef struct ishmemi_cpu_info_t {
 } ishmemi_cpu_info_t;
 
 extern ishmemi_cpu_info_t *ishmemi_cpu_info;
+extern ishmemi_request_t *ishmemi_ring_host_sendbuf;
 
 typedef struct ishmemi_info_t {
     /* The first RING_SIZE completions are "built_in" and paired 1-1 with the send ring
@@ -301,16 +320,65 @@ typedef struct ishmemi_info_t {
     size_t heap_length;
     ishmemi_gpu_ring ring;
     ptrdiff_t ipc_buffer_delta[MAX_LOCAL_PES + 1] __attribute__((aligned(64)));
-    bool only_intra_node; /* Identifies if all PEs are on a single node (for sycl atomics) */
+    ptrdiff_t ipc_ptr_buffer_delta[MAX_LOCAL_PES + 1] __attribute__((aligned(64)));
+    bool only_intra_node;       /* Identifies if all PEs are on a single node (for sycl atomics) */
+    bool ibgda_enabled = false; /* Indicates IBGDA-like runtime mode is active */
+    bool ibgda_direct_doorbell = false; /* Indicates GPU direct NIC doorbell mode is active */
+    /* Own-PE AMOs go to the proxy, which runs them through the NIC like the peers' */
+    bool ibgda_own_pe_amo_via_proxy = false;
+
+    /* True when device poll loops must use uncached (UC) loads rather than
+     * sycl::atomic_ref, because a peer GPU's IPC writes or a NIC's inbound DMA
+     * land in LMEM without invalidating this GPU's L3.  Set from the GPU class
+     * and from whether IBGDA is active; see ishmemi_gpu_requires_uc_sync(). */
+    bool use_uc_sync = false;
+
+    ishmemi_ibgda_device_context_t *ibgda_device_ctx = nullptr; /* Device-visible IBGDA metadata */
 
     /* For printing from the GPU */
     unsigned int message_buffer_lock[NUM_MESSAGES];
     struct ishmemi_message_t *messages;
 
+    /* "Does the proxy still owe us a flush?", as a pair of monotonic counters:
+     * proxy_nbi_count counts non-blocking requests handed to the proxy, and
+     * proxy_flush_count records how many of those a *completed* proxy
+     * quiet/fence/barrier has covered.  They differ exactly when an NBI request
+     * may still be unflushed.
+     *
+     * ishmem_barrier_all()'s intra-node fast path consults this: that path is
+     * pure GPU work and never reaches the proxy, so without a quiet the proxy's
+     * MPI RMA for an NBI op stays unflushed and its result never lands (see
+     * src/collectives/barrier.cpp).  Configurations that never route an NBI op
+     * through the proxy -- device atomics on with IPC available -- leave the two
+     * equal and keep the old GPU-only barrier.
+     *
+     * A single "flush owed" boolean is not enough.  Clearing it before sending
+     * the quiet loses the debt of a request that slipped in behind; clearing it
+     * after lets a second work-group observe 0 and race past while the first
+     * work-group's flush is still in flight.  Counters have neither problem: the
+     * covered count is snapshotted before the send and published after the
+     * completion, so equality implies a flush has actually finished.
+     *
+     * Deliberately in device memory and written only by the GPU, so unlike the
+     * ring completions this needs no host/device coherence and none of the
+     * UC-load machinery in intrinsic.h applies. */
+    unsigned int proxy_nbi_count = 0;
+    unsigned int proxy_flush_count = 0;
+
     /* Other variables */
     bool device_atomics = true;
     size_t sync_last_idx_checked = 0;
     long debug[64]; /* For development convenice. TODO: remove */
+
+    /* Host-pinned quiet signaling for DD=0 (bypasses broken ring completions).
+     * Both pointers live in USM host memory — GPU reads/writes via PCIe,
+     * no L3 caching, always coherent with host.
+     *   quiet_request: GPU atomically increments to request a quiet
+     *   quiet_done:    proxy sets to match request after drain+flush */
+    int *quiet_request = nullptr;
+    int *quiet_done = nullptr;
+
+    uint8_t ipc_ptr_local_pes[MAX_LOCAL_PES] __attribute__((aligned(64)));
 
     /* NOTE: local_pes MUST BE LAST in ishmemi_info_t */
     /* local_pes is a larger array, depending on n_pes at runtime */
@@ -344,10 +412,57 @@ ISHMEM_DEVICE_ATTRIBUTES inline int ishmemi_proxy_get_status(const ishmemi_union
     return field.i;
 }
 
+/* Accessors for the proxy_nbi_count / proxy_flush_count pair in ishmemi_info_t.
+ * Only the GPU touches these, so device scope is sufficient; there is no host
+ * writer to be coherent with. */
+using ishmemi_proxy_counter_ref =
+    sycl::atomic_ref<unsigned int, sycl::memory_order::seq_cst, sycl::memory_scope::device,
+                     sycl::access::address_space::global_space>;
+
+ISHMEM_DEVICE_ATTRIBUTES inline unsigned int ishmemi_proxy_nbi_count(ishmemi_info_t *info)
+{
+    ishmemi_proxy_counter_ref nbi(info->proxy_nbi_count);
+    return nbi.load();
+}
+
+ISHMEM_DEVICE_ATTRIBUTES inline void ishmemi_proxy_count_nbi(ishmemi_info_t *info)
+{
+    ishmemi_proxy_counter_ref nbi(info->proxy_nbi_count);
+    nbi.fetch_add(1U);
+}
+
+/* fetch_max, not store: two flushes may complete out of order and the larger
+ * covered count must win. */
+ISHMEM_DEVICE_ATTRIBUTES inline void ishmemi_proxy_record_flush(ishmemi_info_t *info,
+                                                                unsigned int covered)
+{
+    ishmemi_proxy_counter_ref flushed(info->proxy_flush_count);
+    flushed.fetch_max(covered);
+}
+
+ISHMEM_DEVICE_ATTRIBUTES inline bool ishmemi_proxy_flush_owed(ishmemi_info_t *info)
+{
+    ishmemi_proxy_counter_ref nbi(info->proxy_nbi_count);
+    ishmemi_proxy_counter_ref flushed(info->proxy_flush_count);
+    /* Signed difference so the comparison survives counter wraparound. */
+    return static_cast<int>(nbi.load() - flushed.load()) > 0;
+}
+
 ISHMEM_DEVICE_ATTRIBUTES inline void ishmemi_proxy_blocking_request(ishmemi_request_t &req)
 {
     ishmemi_info_t *info = global_info;
+    /* QUIET, FENCE and BARRIER all land in a proxy handler that does a full
+     * window flush (see fence_impl/barrier_impl in runtime_mpi.cpp), which
+     * discharges every non-blocking request already in the ring.
+     *
+     * Snapshot the NBI count before the send: every request counted there has
+     * already taken a ring slot, and the ring is FIFO, so those slots are ahead
+     * of ours and our flush covers them.  Publish only after sendwait returns,
+     * so nobody can conclude "nothing owed" while this flush is still running. */
+    const bool flushes = (req.op == QUIET || req.op == FENCE || req.op == BARRIER);
+    const unsigned int covered = flushes ? ishmemi_proxy_nbi_count(info) : 0U;
     info->ring.sendwait(req);
+    if (flushes) ishmemi_proxy_record_flush(info, covered);
 }
 
 ISHMEM_DEVICE_ATTRIBUTES inline int ishmemi_proxy_blocking_request_status(ishmemi_request_t &req)
@@ -383,6 +498,10 @@ ISHMEM_DEVICE_ATTRIBUTES inline void ishmemi_proxy_nonblocking_request(ishmemi_r
 {
     ishmemi_info_t *info = global_info;
     info->ring.send(req);
+    /* Count after the send, never before: the snapshot a concurrent flush takes
+     * must only name requests already in the ring.  A flush that misses us goes
+     * uncredited for this request, which at worst costs one extra quiet later. */
+    ishmemi_proxy_count_nbi(info);
 }
 
 #define ISHMEMI_RUNTIME_REQUEST_HELPER(T, OP)                                                      \

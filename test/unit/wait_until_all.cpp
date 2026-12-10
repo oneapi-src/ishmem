@@ -257,9 +257,9 @@
                 cmp_value = 0;                                                                     \
                 break;                                                                             \
         }                                                                                          \
-        ishmemx_##                                                                                 \
-            typename##_##testname##_work_group(((type *) src) + ((cmp - 1) * nelems), nelems,      \
-                                               NULL, static_cast<int>(cmp), cmp_value, grp);       \
+        ishmemx_##typename##_##testname##_work_group(((type *) src) + ((cmp - 1) * nelems),        \
+                                                     nelems, NULL, static_cast<int>(cmp),          \
+                                                     cmp_value, grp);                              \
     }
 
 GEN_FNS(wait_until_all, NOP, nop)

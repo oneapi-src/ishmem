@@ -66,6 +66,8 @@ void *_cmp_values = nullptr;
     } while (0);
 
 #define ASSIGN_CMP_VALUES(type, _cmp_values, nelems, cmp)                                          \
+    /* One slice per comparison: earlier on_queue waits may still read theirs */                   \
+    type *cmp_slice = ((type *) _cmp_values) + (cmp - 1) * nelems;                                 \
     type val = 0;                                                                                  \
     switch (cmp) {                                                                                 \
         case ISHMEM_CMP_EQ:                                                                        \
@@ -86,12 +88,12 @@ void *_cmp_values = nullptr;
             break;                                                                                 \
     }                                                                                              \
     for (size_t i = 0; i < nelems; i++) {                                                          \
-        ((type *) _cmp_values)[i] = val;                                                           \
+        cmp_slice[i] = val;                                                                        \
     }                                                                                              \
     if (cmp == ISHMEM_CMP_NE) {                                                                    \
-        ((type *) _cmp_values)[nelems / 2] = 3;                                                    \
+        cmp_slice[nelems / 2] = 3;                                                                 \
     }                                                                                              \
-    const type *cmp_values = (const type *) _cmp_values;
+    const type *cmp_values = cmp_slice;
 
 #define TEST_HOST_FN(testname, suffix, typeenum, typename, type, op, opname)                       \
     void testname##_##opname##_##typename##_##suffix(                                              \
@@ -260,9 +262,9 @@ void *_cmp_values = nullptr;
     ishmem_quiet();
 
 #define TEST_BRANCH_ON_QUEUE(testname, typeenum, typename, type, op, opname)                       \
-    ishmemx_##                                                                                     \
-        typename##_##testname##_on_queue(((type *) src) + ((cmp - 1) * nelems), nelems, NULL,      \
-                                         static_cast<int>(cmp), cmp_values, (size_t *) res, q);    \
+    ishmemx_##typename##_##testname##_on_queue(((type *) src) + ((cmp - 1) * nelems), nelems,      \
+                                               NULL, static_cast<int>(cmp), cmp_values,            \
+                                               (size_t *) res, q);                                 \
     q.wait_and_throw();                                                                            \
                                                                                                    \
     /* Could use memcpy((size_t *) dest + (i - 1), &ret, sizeof(size_t)), but this will cause      \
@@ -273,9 +275,9 @@ void *_cmp_values = nullptr;
 
 #define TEST_BRANCH_WORK_GROUP(testname, typeenum, typename, type, op, opname)                     \
     size_t ret = 0;                                                                                \
-    ret = ishmemx_##                                                                               \
-        typename##_##testname##_work_group(((type *) src) + ((cmp - 1) * nelems), nelems, NULL,    \
-                                           static_cast<int>(cmp), cmp_values, grp);                \
+    ret = ishmemx_##typename##_##testname##_work_group(((type *) src) + ((cmp - 1) * nelems),      \
+                                                       nelems, NULL, static_cast<int>(cmp),        \
+                                                       cmp_values, grp);                           \
     if (grp.leader()) memcpy((size_t *) dest + (cmp - 1), &ret, sizeof(size_t));
 
 GEN_FNS(wait_until_any_vector, NOP, nop)

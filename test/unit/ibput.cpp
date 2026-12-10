@@ -23,11 +23,11 @@
                                                ((nelems > 1) ? nelems / 2 : 1), 1, 1,              \
                                                ((nelems > 1) ? 2 : 1), pe, q);                     \
     if (nelems > 2) {                                                                              \
-        ishmemx_##                                                                                 \
-            typename##_##testname##_on_queue((type *) dest + 1, (type *) src + 2, nelems / 2,      \
-                                             ((nelems / 2) - 1), ((nelems / 2) - 1), 2, pe, q);    \
+        ishmemx_##typename##_##testname##_on_queue((type *) dest + 1, (type *) src + 2,            \
+                                                   nelems / 2, ((nelems / 2) - 1),                 \
+                                                   ((nelems / 2) - 1), 2, pe, q);                  \
     }                                                                                              \
-    ishmem_quiet();
+    ishmemx_quiet_on_queue(q);
 
 #define TEST_BRANCH_WORK_GROUP(testname, typeenum, typename, type, op, opname)                     \
     int pe = (ishmem_my_pe() + 1) % ishmem_n_pes();                                                \
@@ -67,7 +67,7 @@ GEN_FNS(ibput, NOP, nop)
         ishmemx_##testname##_on_queue((type *) dest + 1, (type *) src + 2, nelems / 2,             \
                                       ((nelems / 2) - 1), ((nelems / 2) - 1), 2, pe, q);           \
     }                                                                                              \
-    ishmem_quiet();
+    ishmemx_quiet_on_queue(q);
 
 #define TEST_BRANCH_WORK_GROUP(testname, typeenum, typename, type, op, opname)                     \
     int pe = (ishmem_my_pe() + 1) % ishmem_n_pes();                                                \

@@ -1,0 +1,12 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Direct dependencies for building the documentation. This is the file to edit.
+# requirements.txt next to it is generated from this one and pins every
+# package, transitive ones included. See README.md for how to regenerate it.
+#
+# List only what the documentation actually uses, and add a version constraint
+# only where one is genuinely needed. Leave exact pinning to pip-compile.
+
+sphinx
+sphinx_book_theme

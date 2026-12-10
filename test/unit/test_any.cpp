@@ -36,8 +36,8 @@
                 cmp_value = 0;                                                                     \
                 break;                                                                             \
         }                                                                                          \
-        ret = ishmem_##                                                                            \
-            typename##_##testname((type *) src, nelems, NULL, static_cast<int>(cmp), cmp_value);   \
+        ret = ishmem_##typename##_##testname((type *) src, nelems, NULL, static_cast<int>(cmp),    \
+                                             cmp_value);                                           \
                                                                                                    \
         /* Could use memcpy((size_t *) dest + (cmp - 1), &ret, sizeof(size_t)), but this will      \
          * cause seg faults for host_host_device and host_device_device test modes. */             \

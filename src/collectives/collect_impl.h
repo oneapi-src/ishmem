@@ -140,7 +140,7 @@ sycl::event ishmemx_collect_on_queue(ishmem_team_t team, T *dest, const T *src, 
                              if (ret) *ret = tmp_ret;
                          });
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -457,7 +457,7 @@ sycl::event ishmemx_fcollect_on_queue(ishmem_team_t team, T *dest, const T *src,
                 cgh);
         }
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 

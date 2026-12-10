@@ -68,11 +68,13 @@ void *_cmp_values = nullptr;
     } while (0);
 
 #define ASSIGN_CMP_VALUES(type, _cmp_values, nelems, cmp)                                          \
+    /* One slice per comparison: earlier on_queue waits may still read theirs */                   \
+    type *cmp_slice = ((type *) _cmp_values) + (cmp - 1) * nelems;                                 \
     switch (cmp) {                                                                                 \
         case ISHMEM_CMP_EQ:                                                                        \
         case ISHMEM_CMP_NE:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
-                ((type *) _cmp_values)[i] = (type) i;                                              \
+                cmp_slice[i] = (type) i;                                                           \
             }                                                                                      \
             break;                                                                                 \
         case ISHMEM_CMP_GT:                                                                        \
@@ -81,13 +83,13 @@ void *_cmp_values = nullptr;
         case ISHMEM_CMP_LE:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
                 /* Values range from 2-11 */                                                       \
-                ((type *) _cmp_values)[i] = (i % 10) + 2;                                          \
+                cmp_slice[i] = (i % 10) + 2;                                                       \
             }                                                                                      \
             break;                                                                                 \
         default:                                                                                   \
             break;                                                                                 \
     }                                                                                              \
-    const type *cmp_values = (const type *) _cmp_values;
+    const type *cmp_values = cmp_slice;
 
 #define TEST_HOST_FN(testname, suffix, typeenum, typename, type, op, opname)                       \
     void testname##_##opname##_##typename##_##suffix(                                              \

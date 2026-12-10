@@ -41,7 +41,7 @@ int main(int argc, char **argv)
 
     sycl::queue q;
     /* To perform a sycl reduction of within a GPU */
-    auto sumr = sycl::reduction(inside, sycl::ext::oneapi::plus<>());
+    auto sumr = sycl::reduction(inside, sycl::plus<>());
     /* Launch a kernel to perform the experiment */
     q.parallel_for(sycl::range<1>(npoints), sumr, [=](sycl::item<1> id, auto &sum) {
          std::uint64_t offset = id.get_linear_id();

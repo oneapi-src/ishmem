@@ -17,14 +17,10 @@ long *mypsync;
 double runkernel_reduce(sycl::queue q, size_t threads, long *dest, long *source, size_t nreduce,
                         int count)
 {
-    auto e = q.submit([&](sycl::handler &h) {
-        h.parallel_for_work_group(sycl::range(1), sycl::range(threads), [=](sycl::group<1> grp) {
-            grp.parallel_for_work_item([&](sycl::h_item<1> it) {
-                for (int i = 0; i < count; i += 1) {
-                    ishmem_long_sum_reduce(dest, source, nreduce);
-                }
-            });
-        });
+    auto e = q.parallel_for(sycl::nd_range<1>{threads, threads}, [=](sycl::nd_item<1> it) {
+        for (int i = 0; i < count; i += 1) {
+            ishmem_long_sum_reduce(dest, source, nreduce);
+        }
     });
     e.wait_and_throw();
     return (getduration(e));
@@ -33,14 +29,11 @@ double runkernel_reduce(sycl::queue q, size_t threads, long *dest, long *source,
 double runkernel_reduce_work_group(sycl::queue q, size_t threads, long *dest, long *source,
                                    size_t nreduce, int count)
 {
-    auto e = q.submit([&](sycl::handler &h) {
-        h.parallel_for_work_group(sycl::range(1), sycl::range(threads), [=](sycl::group<1> grp) {
-            grp.parallel_for_work_item([&](sycl::h_item<1> it) {
-                for (int i = 0; i < count; i += 1) {
-                    ishmemx_long_sum_reduce_work_group(dest, source, nreduce, grp);
-                }
-            });
-        });
+    auto e = q.parallel_for(sycl::nd_range<1>{threads, threads}, [=](sycl::nd_item<1> it) {
+        auto grp = it.get_group();
+        for (int i = 0; i < count; i += 1) {
+            ishmemx_long_sum_reduce_work_group(dest, source, nreduce, grp);
+        }
     });
     e.wait_and_throw();
     return (getduration(e));

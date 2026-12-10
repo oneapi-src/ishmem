@@ -8,6 +8,9 @@
 #include "runtime_ipc.h"
 #include "nbi_impl.h"
 #include "on_queue.h"
+#if ISHMEM_ENABLE_IBGDA_BUILD
+#include "ibgda_device_impl.h"
+#endif
 
 /* Non-blocking Put */
 template <typename T>
@@ -33,7 +36,7 @@ sycl::event ishmemx_put_nbi_on_queue(T *dest, const T *src, size_t nelems, int p
         set_cmd_grp_dependencies(cgh, entry_already_exists, iter->second->event, deps);
         ishmemi_submit_on_queue<false>([=]() { ishmem_put_nbi(dest, src, nelems, pe); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -144,7 +147,7 @@ sycl::event ishmemx_get_nbi_on_queue(T *dest, const T *src, size_t nelems, int p
         set_cmd_grp_dependencies(cgh, entry_already_exists, iter->second->event, deps);
         ishmemi_submit_on_queue<false>([=]() { ishmem_get_nbi(dest, src, nelems, pe); }, cgh);
     });
-    ishmemi_on_queue_events_map[&q]->event = e;
+    iter->second->event = e;
     return e;
 }
 
@@ -230,3 +233,135 @@ ISHMEMI_API_IMPL_GETSIZE_NBI(64, 64)
 ISHMEMI_API_IMPL_GETSIZE_NBI(128, 64)
 #undef ISHMEM_INSTANTIATE_TYPE
 /* clang-format on */
+
+/* QP-pinned NBI PUT: posts on a specific QP, returns immediately. */
+void ishmemx_putmem_nbi_qp(void *dest, const void *src, size_t nelems, int pe, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    ishmemi_info_t *info = global_info;
+    if (info->ibgda_enabled) {
+        while (!ishmemi_ibgda_device_post_put_nbi_qp(src, dest, nelems, pe, qp_id))
+            ;
+        return;
+    }
+#else
+    (void) qp_id;
+#endif
+    /* No IBGDA, or IBGDA inactive: qp_id carries no meaning, so this
+     * degenerates to a plain non-blocking put routed through the proxy. */
+    ishmemi_request_t req;
+    req.dest_pe = pe;
+    req.src = src;
+    req.dst = dest;
+    req.nelems = nelems;
+    req.op = PUT_NBI;
+    req.type = UINT8;
+    ishmemi_proxy_blocking_request(req);
+#else
+    (void) dest;
+    (void) src;
+    (void) nelems;
+    (void) pe;
+    (void) qp_id;
+    RAISE_ERROR_MSG("ishmemx_putmem_nbi_qp is not callable from host\n");
+#endif
+}
+
+/* clang-format off */
+template void ishmemx_putmem_nbi_work_group_qp<sycl::group<1>>(void *, const void *, size_t, int, const sycl::group<1> &, unsigned int);
+template void ishmemx_putmem_nbi_work_group_qp<sycl::group<2>>(void *, const void *, size_t, int, const sycl::group<2> &, unsigned int);
+template void ishmemx_putmem_nbi_work_group_qp<sycl::group<3>>(void *, const void *, size_t, int, const sycl::group<3> &, unsigned int);
+template void ishmemx_putmem_nbi_work_group_qp<sycl::sub_group>(void *, const void *, size_t, int, const sycl::sub_group &, unsigned int);
+/* clang-format on */
+
+template <typename Group>
+void ishmemx_putmem_nbi_work_group_qp(void *dest, const void *src, size_t nelems, int pe,
+                                      const Group &grp, unsigned int qp_id)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    sycl::group_barrier(grp);
+    ishmemi_ibgda_device_context_t *ctx = ishmemi_ibgda_device_get_context();
+    const bool can_direct = (ctx != nullptr) && ishmemi_ibgda_device_can_direct_doorbell(ctx) &&
+                            (ctx->nic_vendor != ISHMEMI_IBGDA_NIC_VENDOR_BNXT);
+    if (can_direct) {
+        const uint32_t nqp = ctx->num_qps_per_pe;
+        const uint32_t qp_idx = (nqp <= 1u) ? 0u : (qp_id & (nqp - 1u));
+        ishmemi_ibgda_peer_context_t *peer_ctx =
+            ishmemi_ibgda_device_peer_context_qp(ctx, pe, qp_idx);
+        if (peer_ctx != nullptr) {
+            ishmemi_ibgda_device_put_nbi_batch(ctx, peer_ctx, src, dest, nelems, grp, false);
+        } else if (grp.leader()) {
+            while (!ishmemi_ibgda_device_post_put_nbi_qp(src, dest, nelems, pe, qp_id))
+                ;
+        }
+    } else {
+        if (grp.leader()) {
+            ishmemi_info_t *info = global_info;
+            if (info->ibgda_enabled) {
+                while (!ishmemi_ibgda_device_post_put_nbi_qp(src, dest, nelems, pe, qp_id))
+                    ;
+            } else {
+                ishmemi_request_t req;
+                req.dest_pe = pe;
+                req.src = src;
+                req.dst = dest;
+                req.nelems = nelems;
+                req.op = PUT_NBI;
+                req.type = UINT8;
+                ishmemi_proxy_blocking_request(req);
+            }
+        }
+    }
+    sycl::group_barrier(grp);
+#else
+    /* No IBGDA: qp_id carries no meaning, so this is the QP-agnostic
+     * work-group non-blocking put. */
+    (void) qp_id;
+    ishmemx_putmem_nbi_work_group(dest, src, nelems, pe, grp);
+#endif
+#else
+    (void) dest;
+    (void) src;
+    (void) nelems;
+    (void) pe;
+    (void) qp_id;
+    (void) grp;
+    RAISE_ERROR_MSG("ishmemx_putmem_nbi_work_group_qp is not callable from host\n");
+#endif
+}
+
+/* Sub-group cooperative NBI put on a specific QP. */
+void ishmemx_putmem_nbi_subgroup(void *dest, const void *src, size_t nbytes, int pe,
+                                 unsigned int qp_id, bool active, const sycl::sub_group &grp,
+                                 bool force_db)
+{
+#ifdef __SYCL_DEVICE_ONLY__
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    if (!ishmemi_ibgda_device_put_nbi_subgroup(src, dest, nbytes, pe, qp_id, active, grp,
+                                               force_db)) {
+        /* IBGDA is built but not usable at run time (inactive, or no QP for this
+         * peer), so fall back to the QP-agnostic put and keep the transfer.  Only
+         * lane 0 submits, matching the fallback inside put_nbi_subgroup itself. */
+        if (active && grp.get_local_id()[0] == 0) ishmem_putmem_nbi(dest, src, nbytes, pe);
+    }
+#else
+    /* No IBGDA: there is no cooperative WQE construction to do, so lane 0 of the
+     * sub-group issues the whole transfer.  qp_id and force_db carry no meaning. */
+    (void) qp_id;
+    (void) force_db;
+    if (active && grp.get_local_id()[0] == 0) ishmem_putmem_nbi(dest, src, nbytes, pe);
+#endif
+#else
+    (void) dest;
+    (void) src;
+    (void) nbytes;
+    (void) pe;
+    (void) qp_id;
+    (void) active;
+    (void) grp;
+    (void) force_db;
+    RAISE_ERROR_MSG("ishmemx_putmem_nbi_subgroup is not callable from host\n");
+#endif
+}

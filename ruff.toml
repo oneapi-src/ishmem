@@ -1,0 +1,41 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Repository-wide Python lint/format settings. Python sources live under
+# ishmem4py/ and docs/, so this config sits at the top level rather than inside
+# ishmem4py/python/pyproject.toml.
+
+# Matches ColumnLimit in .clang-format.
+line-length = 100
+
+# Matches requires-python in ishmem4py/python/pyproject.toml.
+target-version = "py310"
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "PIE", # flake8-pie
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+]
+
+[lint.isort]
+# Local build artifacts under src/triton must not affect import classification.
+known-third-party = ["triton"]
+
+[lint.per-file-ignores]
+# Preserve the existing Unicode prefixes and comment spacing in the Sphinx config.
+"docs/programming-guide/conf.py" = ["UP025", "E265"]
+# These modules re-export the public API with `import *` by design.
+"ishmem4py/python/ishmem4py/__init__.py" = ["F403"]
+"ishmem4py/python/ishmem4py/core.py" = ["F403"]
+
+[format]
+# Preserve the existing Sphinx configuration's formatting.
+exclude = ["docs/programming-guide/conf.py"]
