@@ -8,7 +8,7 @@ cfgv==3.5.0
     # via pre-commit
 distlib==0.4.3
     # via virtualenv
-filelock==4.2.1
+filelock==4.3.0
     # via
     #   python-discovery
     #   virtualenv
