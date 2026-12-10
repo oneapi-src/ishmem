@@ -7,6 +7,7 @@
 #include <level_zero/ze_api.h>
 #include <atomic>
 #include <new>
+#include <string>
 #include <vector>
 
 /* TODO: Workaround to resolve compiler limitation. Need to be fixed later */
@@ -21,15 +22,12 @@ namespace {
         ze_driver_handle_t driver = nullptr;
         ze_device_handle_t device = nullptr;
         ze_device_properties_t properties = {};
-        uint32_t driver_idx = 0;
     };
 
     /* L0 driver */
     ze_driver_handle_t *all_drivers = nullptr;
     ze_device_handle_t **all_devices = nullptr;
     uint32_t driver_count = 0;
-    uint32_t driver_idx = 0;
-    bool driver_found = false;
     std::vector<ishmemi_visible_gpu_t> visible_gpus;
     int selected_device_idx = -1;
 
@@ -84,6 +82,15 @@ static int sync_cq(ze_command_queue_handle_t &queue,
     cmd_lists.mtx.lock();
     size.store(cmd_lists.size());
     cmd_lists.mtx.unlock();
+
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* Fast path: skip expensive zeCommandQueueSynchronize when no commands
+     * have been submitted.  This avoids a ~1-2 us kernel ioctl roundtrip
+     * on every quiet/fence in IBGDA-only workloads (GPU IPC disabled). */
+    if (size.load() == 0) {
+        return 0;
+    }
+#endif
 
     ZE_CHECK(zeCommandQueueSynchronize(queue, UINT64_MAX));
     ISHMEMI_CHECK_RESULT(ret, 0, fn_exit);
@@ -183,7 +190,7 @@ int ishmemi_accelerator_preinit()
 
         all_devices[i] = (ze_device_handle_t *) ::malloc(device_count * sizeof(ze_device_handle_t));
         ISHMEM_CHECK_GOTO_MSG(all_devices[i] == nullptr, fn_fail,
-                              "Allocation of all_drivers[%d] failed\n", i);
+                              "Allocation of all_devices[%d] failed\n", i);
 
         ZE_CHECK(zeDeviceGet(all_drivers[i], &device_count, all_devices[i]));
         ISHMEMI_CHECK_RESULT(ret, 0, fn_fail);
@@ -198,7 +205,6 @@ int ishmemi_accelerator_preinit()
                     .driver = all_drivers[i],
                     .device = all_devices[i][j],
                     .properties = props,
-                    .driver_idx = i,
                 });
             }
         }
@@ -263,8 +269,6 @@ int ishmemi_accelerator_init(const ishmemx_attr_t *attr)
                 sycl::make_device<sycl::backend::ext_oneapi_level_zero>(ishmemi_gpu_device);
         }
         device_properties = selected_device.properties;
-        driver_idx = selected_device.driver_idx;
-        driver_found = true;
 
         ishmemi_ze_context_desc.stype = ZE_STRUCTURE_TYPE_CONTEXT_DESC;
         ZE_CHECK(
@@ -314,7 +318,9 @@ int ishmemi_accelerator_init(const ishmemx_attr_t *attr)
 
                 compute_ordinal = i;
             } else if (cq_group_prop[i].flags & ZE_COMMAND_QUEUE_GROUP_PROPERTY_FLAG_COPY &&
-                       cq_group_prop[i].numQueues == 1) {
+                       copy_queue == nullptr) {
+                /* The first copy-only group backs copy_queue.  PVC and BMG list a 1-queue
+                 * group first; on CRI the only copy group has 2 queues */
                 ZE_CHECK(zeCommandQueueCreate(ishmemi_ze_context, ishmemi_gpu_device, &desc,
                                               &copy_queue));
                 ISHMEMI_CHECK_RESULT(ret, 0, fn_fail);
@@ -406,8 +412,6 @@ int ishmemi_accelerator_fini(void)
 
     ishmemi_accelerator_preinitialized = false;
     ishmemi_accelerator_initialized = false;
-    driver_found = false;
-    driver_idx = 0;
     driver_count = 0;
     selected_device_idx = -1;
     ishmemi_gpu_driver = nullptr;
@@ -635,12 +639,45 @@ void ishmemi_level_zero_sync()
     }
 }
 
+bool ishmemi_gpu_requires_uc_sync()
+{
+    /* Whether device poll loops must read through uncached (UC) LSC loads instead
+     * of sycl::atomic_ref, because writes from another agent -- a peer GPU over
+     * IPC, or a NIC doing inbound DMA -- land in LMEM without invalidating this
+     * GPU's L3.  A cached read then spins on stale data.
+     *
+     * Datacenter parts (PVC, "Intel(R) Data Center GPU Max Series") snoop L3 for cross-GPU IPC,
+     * and integrated parts share memory with the host, so neither needs it.  Xe2
+     * client parts (Battlemage, Arc B-series) do not snoop, and do need it.
+     *
+     * Note the two choices fail in opposite directions, so neither is a safe
+     * default: a cached read misses a writer that bypassed the caches, and an
+     * uncached read misses a writer whose data is still in them.  Measured on
+     * PVC, a UC load does observe a store made by an already-completed kernel,
+     * but not one made concurrently by the host or by another queue -- so
+     * forcing UC on where cached polling already works does not merely cost
+     * bandwidth, it hangs.  For an unrecognized discrete GPU this returns true,
+     * which is a guess rather than a conservative choice; ISHMEM_ENABLE_UC_SYNC
+     * overrides it either way. */
+    if (!ishmemi_accelerator_initialized) return false;
+    if (device_properties.flags & ZE_DEVICE_PROPERTY_FLAG_INTEGRATED) return false;
+    if (std::string(device_properties.name).find("Data Center") != std::string::npos) return false;
+    return true;
+}
+
+/* Host allocations request dma-buf export so they can be registered with a NIC via
+ * ibv_reg_dmabuf_mr(). Device allocations also export dma-buf; see ishmemi_usm_alloc_device. */
 int ishmemi_usm_alloc_host(void **ptr, size_t size)
 {
     int ret = 0;
+    ze_external_memory_export_desc_t export_desc = {
+        .stype = ZE_STRUCTURE_TYPE_EXTERNAL_MEMORY_EXPORT_DESC,
+        .pNext = nullptr,
+        .flags = ZE_EXTERNAL_MEMORY_TYPE_FLAG_DMA_BUF,
+    };
     ze_host_mem_alloc_desc_t host_mem_desc = {
         .stype = ZE_STRUCTURE_TYPE_HOST_MEM_ALLOC_DESC,
-        .pNext = nullptr,
+        .pNext = &export_desc,
         .flags = 0,
     };
 
@@ -669,6 +706,37 @@ int ishmemi_usm_alloc_device(void **ptr, size_t size)
     ZE_CHECK(
         zeMemAllocDevice(ishmemi_ze_context, &device_mem_desc, size, 64, ishmemi_gpu_device, ptr));
     ISHMEMI_CHECK_RESULT(ret, 0, fn_exit);
+
+fn_exit:
+    return ret;
+}
+
+/* Retrieve the dma-buf file descriptor for an allocation made with a dma-buf export
+ * request.  Level Zero owns the descriptor: it is the one Level Zero keeps for the
+ * allocation and also returns in its IPC handles, so the caller must not close() it;
+ * doing so breaks every later IPC handle for the allocation, e.g. MPI's mmap of it. */
+int ishmemi_usm_get_dmabuf_fd(void *ptr, int *fd_out)
+{
+    int ret = 0;
+    ze_external_memory_export_fd_t export_fd = {
+        .stype = ZE_STRUCTURE_TYPE_EXTERNAL_MEMORY_EXPORT_FD,
+        .pNext = nullptr,
+        .flags = ZE_EXTERNAL_MEMORY_TYPE_FLAG_DMA_BUF,
+        .fd = -1,
+    };
+    ze_memory_allocation_properties_t props = {
+        .stype = ZE_STRUCTURE_TYPE_MEMORY_ALLOCATION_PROPERTIES,
+        .pNext = &export_fd,
+        .type = ZE_MEMORY_TYPE_UNKNOWN,
+        .id = 0,
+        .pageSize = 0,
+    };
+    ze_device_handle_t dev_out = nullptr;
+
+    ZE_CHECK(zeMemGetAllocProperties(ishmemi_ze_context, ptr, &props, &dev_out));
+    ISHMEMI_CHECK_RESULT(ret, 0, fn_exit);
+
+    *fd_out = export_fd.fd;
 
 fn_exit:
     return ret;

@@ -69,46 +69,48 @@ void *_cmp_values = nullptr;
     } while (0);
 
 #define ASSIGN_CMP_VALUES(type, _cmp_values, nelems, cmp)                                          \
+    /* One slice per comparison: earlier on_queue waits may still read theirs */                   \
+    type *cmp_slice = ((type *) _cmp_values) + (cmp - 1) * nelems;                                 \
     switch (cmp) {                                                                                 \
         case ISHMEM_CMP_EQ:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
                 /* Values range from 4-13 */                                                       \
-                ((type *) _cmp_values)[i] = (i % 10) + 4;                                          \
+                cmp_slice[i] = (i % 10) + 4;                                                       \
             }                                                                                      \
             break;                                                                                 \
         case ISHMEM_CMP_NE:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
-                ((type *) _cmp_values)[i] = 3;                                                     \
+                cmp_slice[i] = 3;                                                                  \
             }                                                                                      \
             break;                                                                                 \
         case ISHMEM_CMP_GT:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
                 /* Values range from 4-13 */                                                       \
-                ((type *) _cmp_values)[i] = (i % 10) + 4;                                          \
+                cmp_slice[i] = (i % 10) + 4;                                                       \
             }                                                                                      \
             break;                                                                                 \
         case ISHMEM_CMP_GE:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
                 /* Values range from 5-14 */                                                       \
-                ((type *) _cmp_values)[i] = (i % 10) + 5;                                          \
+                cmp_slice[i] = (i % 10) + 5;                                                       \
             }                                                                                      \
             break;                                                                                 \
         case ISHMEM_CMP_LT:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
                 /* Values range from 1-2 */                                                        \
-                ((type *) _cmp_values)[i] = (i % 2) + 1;                                           \
+                cmp_slice[i] = (i % 2) + 1;                                                        \
             }                                                                                      \
             break;                                                                                 \
         case ISHMEM_CMP_LE:                                                                        \
             for (size_t i = 0; i < nelems; i++) {                                                  \
                 /* Values range from 0-2 */                                                        \
-                ((type *) _cmp_values)[i] = (i % 3);                                               \
+                cmp_slice[i] = (i % 3);                                                            \
             }                                                                                      \
             break;                                                                                 \
         default:                                                                                   \
             break;                                                                                 \
     }                                                                                              \
-    const type *cmp_values = (const type *) _cmp_values;
+    const type *cmp_values = cmp_slice;
 
 #define TEST_HOST_FN(testname, suffix, typeenum, typename, type, op, opname)                       \
     void testname##_##opname##_##typename##_##suffix(                                              \

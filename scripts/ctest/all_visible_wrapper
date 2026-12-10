@@ -4,4 +4,7 @@ export ZE_FLAT_DEVICE_HIERARCHY=FLAT
 export ONEAPI_DEVICE_SELECTOR=level_zero:*
 unset ZE_AFFINITY_MASK
 
-exec "$@"
+# Replaces ishmrun as the launch script, so borrow its GPU-specific env
+# (e.g. ISHMEM_ENABLE_DEVICE_ATOMICS=0 on B-Series) without its binding
+script_dir=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+exec "${script_dir}/../ishmrun" --disable-bind "$@"

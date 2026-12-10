@@ -73,7 +73,12 @@
  * accessed from the host, so it is staged through a malloc'd host buffer; if
  * copy_in, the current device contents are copied into the staging buffer.
  * Staged buffers must be released with MAYBE_FREE_HOST_BUFFER on the success
- * path, which also copies staged results back to the device for outputs. */
+ * path, which also copies staged results back to the device for outputs.
+ *
+ * Staging failure does not jump: it sets ret = -1, and once ret is -1 later
+ * buffers are not staged.  Callers check ret == -1 after their last
+ * MAYBE_ALLOCATE_HOST_BUFFER and go to fn_fail, where every _needs_cleanup
+ * flag has been set and the buffers staged so far are freed. */
 #define MAYBE_ALLOCATE_HOST_BUFFER(QUALIFIER, TYPE, var, nelems, copy_in, constexpr_check)         \
     /* declared without initializers so error gotos may legally jump past them */                  \
     QUALIFIER TYPE *var##_host;                                                                    \
@@ -84,25 +89,28 @@
         if ((var) != nullptr && (nelems) > 0) {                                                    \
             if (ISHMEMI_HOST_IN_HEAP(var)) {                                                       \
                 var##_host = ISHMEMI_DEVICE_TO_MMAP_ADDR(TYPE, var);                               \
-            } else if (is_gpu_buffer(var)) {                                                       \
+            } else if (is_gpu_buffer(var) && ret != -1) {                                          \
                 TYPE *var##_staging = static_cast<TYPE *>(::malloc((nelems) * sizeof(TYPE)));      \
                 if (var##_staging != nullptr && (copy_in) &&                                       \
                     ishmemi_copy(var##_staging, var, (nelems) * sizeof(TYPE)) == nullptr) {        \
                     ::free(var##_staging);                                                         \
                     var##_staging = nullptr;                                                       \
                 }                                                                                  \
-                if (var##_staging == nullptr) ret = -1;                                            \
-                ISHMEM_CHECK_GOTO_MSG(var##_staging == nullptr, fn_exit,                           \
-                                      "Failed to stage device buffer '%s' on the host\n", #var);   \
-                var##_host = var##_staging;                                                        \
-                var##_needs_cleanup = true;                                                        \
+                if (var##_staging == nullptr) {                                                    \
+                    ret = -1;                                                                      \
+                    ISHMEM_WARN_MSG("Failed to stage device buffer '%s' on the host\n", #var);     \
+                } else {                                                                           \
+                    var##_host = var##_staging;                                                    \
+                    var##_needs_cleanup = true;                                                    \
+                }                                                                                  \
             }                                                                                      \
         }                                                                                          \
     }
 
 /* Release a staging buffer created by MAYBE_ALLOCATE_HOST_BUFFER; if
  * copy_out, first copy the staged results back to the device buffer.  The
- * staging buffer is freed before any error exit so failures cannot leak. */
+ * staging buffer is freed before any error exit, but a failed copy out jumps
+ * to fn_exit, so release copy_out buffers after the others. */
 #define MAYBE_FREE_HOST_BUFFER(TYPE, var, nelems, copy_out)                                        \
     if (var##_needs_cleanup) {                                                                     \
         bool var##_copy_failed = (copy_out) && ishmemi_copy((void *) (var), (void *) var##_host,   \
@@ -910,6 +918,7 @@ namespace impl {
         /* Get host buffers */
         MAYBE_ALLOCATE_HOST_BUFFER(const, int, status, nelems, /* copy_in */ true, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, T, cmp_values, nelems, /* copy_in */ true, VECTOR);
+        if (ret == -1) goto fn_fail;
 
         for (size_t i = 0; i < nelems; ++i) {
             if (status_host && status_host[i]) {
@@ -953,6 +962,7 @@ namespace impl {
         /* Get host buffers */
         MAYBE_ALLOCATE_HOST_BUFFER(const, int, status, nelems, /* copy_in */ true, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, T, cmp_values, nelems, /* copy_in */ true, VECTOR);
+        if (ret == -1) goto fn_fail;
 
         for (size_t i = 0; i < nelems; ++i) {
             if (status_host && status_host[i]) {
@@ -1000,6 +1010,7 @@ namespace impl {
         MAYBE_ALLOCATE_HOST_BUFFER(, size_t, indices, nelems, /* copy_in */ false, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, int, status, nelems, /* copy_in */ true, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, T, cmp_values, nelems, /* copy_in */ true, VECTOR);
+        if (ret == -1) goto fn_fail;
 
         if constexpr (VECTOR) {
             ret = test_multi_impl(cmp_values_host, cmp, dt, rank, disp, nelems, status_host,
@@ -1010,9 +1021,9 @@ namespace impl {
         }
         ISHMEM_CHECK_GOTO_MSG(ret == -1, fn_fail, "Failed to run multiple test ops\n");
 
-        MAYBE_FREE_HOST_BUFFER(size_t, indices, nelems, /* copy_out */ true);
         MAYBE_FREE_HOST_BUFFER(int, status, nelems, /* copy_out */ false);
         MAYBE_FREE_HOST_BUFFER(T, cmp_values, nelems, /* copy_out */ false);
+        MAYBE_FREE_HOST_BUFFER(size_t, indices, nelems, /* copy_out */ true);
 
         comp->completion.ret.szt = complete;
         ret = 0;
@@ -1084,6 +1095,7 @@ namespace impl {
         /* Get host buffers */
         MAYBE_ALLOCATE_HOST_BUFFER(const, int, status, nelems, /* copy_in */ true, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, T, cmp_values, nelems, /* copy_in */ true, VECTOR);
+        if (ret == -1) goto fn_fail;
 
         if (status_host) {
             for (size_t i = 0; i < nelems; ++i) {
@@ -1139,6 +1151,7 @@ namespace impl {
         /* Get host buffers */
         MAYBE_ALLOCATE_HOST_BUFFER(const, int, status, nelems, /* copy_in */ true, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, T, cmp_values, nelems, /* copy_in */ true, VECTOR);
+        if (ret == -1) goto fn_fail;
 
         if (status_host) {
             for (size_t i = 0; i < nelems; ++i) {
@@ -1204,6 +1217,7 @@ namespace impl {
         MAYBE_ALLOCATE_HOST_BUFFER(, size_t, indices, nelems, /* copy_in */ false, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, int, status, nelems, /* copy_in */ true, true);
         MAYBE_ALLOCATE_HOST_BUFFER(const, T, cmp_values, nelems, /* copy_in */ true, VECTOR);
+        if (ret == -1) goto fn_fail;
 
         if (status_host) {
             for (size_t i = 0; i < nelems; ++i) {
@@ -1242,9 +1256,9 @@ namespace impl {
             }
         }
 
-        MAYBE_FREE_HOST_BUFFER(size_t, indices, nelems, /* copy_out */ true);
         MAYBE_FREE_HOST_BUFFER(int, status, nelems, /* copy_out */ false);
         MAYBE_FREE_HOST_BUFFER(T, cmp_values, nelems, /* copy_out */ false);
+        MAYBE_FREE_HOST_BUFFER(size_t, indices, nelems, /* copy_out */ true);
 
         comp->completion.ret.szt = complete;
         ret = 0;
@@ -1318,6 +1332,9 @@ std::map<ishmemi_runtime_mpi_types::team_t, ishmemi_runtime_mpi::team_t> ishmemi
 MPI_Win ishmemi_runtime_mpi::global_win = MPI_WIN_NULL;
 void *ishmemi_runtime_mpi::global_win_base_addr = nullptr;
 size_t ishmemi_runtime_mpi::global_win_size = 0;
+#if ISHMEM_ENABLE_IBGDA_BUILD
+char ishmemi_runtime_mpi::global_win_dummy_byte = 0;
+#endif
 ishmemi_runtime_mpi::datatype_entry_t *ishmemi_runtime_mpi::datatype_map = nullptr;
 
 /* Class method implementations */
@@ -1542,19 +1559,32 @@ void ishmemi_runtime_mpi::heap_create(void *base, size_t size)
 {
     int ret __attribute__((unused)) = 0;
 
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* When IBGDA is enabled, data transport is handled entirely by ibverbs (not MPI RMA).
+     * MPI_Win is still needed for barrier/fence (Win_flush_all, Win_sync), but UCX cannot
+     * register GPU device memory (mmap'd GPU VA) via ibv_reg_mr.
+     * Use a 1-byte host dummy buffer for the window to avoid UCX GPU memory registration. */
+    const bool ibgda_enabled = ishmemi_params.IB_ENABLE_IBGDA;
+    void *win_base = ibgda_enabled ? (void *) &global_win_dummy_byte : base;
+    MPI_Aint win_size = ibgda_enabled ? 1 : (MPI_Aint) size;
+#else
+    void *win_base = base;
+    MPI_Aint win_size = (MPI_Aint) size;
+#endif
+
     /* Setup info hints for window */
     MPI_Info info = MPI_INFO_NULL;
     MPI_CHECK_GOTO(fn_exit, ishmemi_mpi_wrappers::Info_create(&info));
     MPI_CHECK_GOTO(fn_exit, ishmemi_mpi_wrappers::Info_set(info, "accumulate_ordering", "none"));
 
     /* Create the window */
-    MPI_CHECK_GOTO(fn_exit, ishmemi_mpi_wrappers::Win_create(base, (MPI_Aint) size, 1, info,
+    MPI_CHECK_GOTO(fn_exit, ishmemi_mpi_wrappers::Win_create(win_base, win_size, 1, info,
                                                              teams[world_team].comm, &global_win));
 
     /* Start an access epoch */
     MPI_CHECK_GOTO(fn_exit, ishmemi_mpi_wrappers::Win_lock_all(MPI_MODE_NOCHECK, global_win));
 
-    /* Store the window base */
+    /* Store the real heap base/size (used by ptr_accessible and DISP calculations) */
     global_win_base_addr = base;
     global_win_size = size;
 
@@ -2342,6 +2372,8 @@ void ishmemi_runtime_mpi::funcptr_init(void)
     /* Memory Ordering */
     proxy_funcs[FENCE][0] = impl::fence;
     proxy_funcs[QUIET][0] = impl::quiet;
+    /* MPI has no per-PE quiet; fall back to global */
+    proxy_funcs[QUIET_PE][0] = impl::quiet;
 
 fn_exit:
     return;

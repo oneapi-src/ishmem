@@ -1,0 +1,7 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Direct dependencies for developer/CI tooling used from the repository root.
+# requirements-dev.txt is generated from this file with pip-compile.
+
+pre-commit

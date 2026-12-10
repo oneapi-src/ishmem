@@ -19,5 +19,6 @@ typedef struct ishmemi_socket_payload_t {
 
 int ishmemi_ipc_init();
 int ishmemi_ipc_fini();
+extern bool ishmemi_ipc_initialized;
 
 #endif

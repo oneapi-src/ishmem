@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <unistd.h>
 #include <sys/types.h>
+#include <sys/mman.h>
 #include <level_zero/zet_api.h>
 #include <poll.h>
 
@@ -51,6 +52,9 @@ typedef ze_result_t (*fn_zexMemOpenIpcHandles)(ze_context_handle_t, ze_device_ha
 static fn_zexMemGetIpcHandles ishmemi_zexMemGetIpcHandles;
 static fn_zexMemOpenIpcHandles ishmemi_zexMemOpenIpcHandles;
 bool ishmemi_only_intra_node = false;
+bool ishmemi_ipc_initialized = false;
+uint8_t ishmemi_ipc_ptr_local_pes[MAX_LOCAL_PES] = {};
+ptrdiff_t ishmemi_ipc_ptr_buffer_delta[MAX_LOCAL_PES + 1] = {};
 
 /* Number of attempts to recv IPC handle from a remote rank */
 #define MAX_IPC_RETRIES 5
@@ -204,6 +208,8 @@ int ishmemi_ipc_init()
     /* Initialize the local ipc_buffer info */
     ishmemi_mmap_gpu_info->ipc_buffer_delta[local_rank + 1] = (ptrdiff_t) 0;
     ishmemi_ipc_buffer_delta[local_rank + 1] = (ptrdiff_t) 0;
+    ishmemi_mmap_gpu_info->ipc_ptr_buffer_delta[local_rank + 1] = (ptrdiff_t) 0;
+    ishmemi_ipc_ptr_buffer_delta[local_rank + 1] = (ptrdiff_t) 0;
     ishmemi_ipc_buffers[local_rank + 1] = ishmemi_heap_base;
     ISHMEM_DEBUG_MSG("ipc_buffer[%d] = %p\n", local_rank + 1, ishmemi_heap_base);
 
@@ -214,6 +220,8 @@ int ishmemi_ipc_init()
         if (local_idx == -1) {
             ishmemi_mmap_gpu_info->local_pes[i] = 0; /* For device use */
             ishmemi_local_pes[i] = 0;                /* For hose use */
+            ishmemi_mmap_gpu_info->ipc_ptr_local_pes[i] = 0;
+            ishmemi_ipc_ptr_local_pes[i] = 0;
             ISHMEM_DEBUG_MSG("local_pes[%d] = NA\n", i);
         } else {
             /* Validate local_idx */
@@ -225,6 +233,8 @@ int ishmemi_ipc_init()
             ishmemi_mmap_gpu_info->local_pes[i] =
                 static_cast<uint8_t>(local_idx + 1);                    /* For device use */
             ishmemi_local_pes[i] = static_cast<uint8_t>(local_idx + 1); /* For host use */
+            ishmemi_mmap_gpu_info->ipc_ptr_local_pes[i] = static_cast<uint8_t>(local_idx + 1);
+            ishmemi_ipc_ptr_local_pes[i] = static_cast<uint8_t>(local_idx + 1);
             ISHMEM_DEBUG_MSG("local_pes[%d] = %d\n", i, local_idx + 1);
         }
     }
@@ -256,6 +266,7 @@ int ishmemi_ipc_fini()
     ishmemi_runtime->node_barrier();
 
     ishmemi_cpu_info->use_ipc = false;
+    ishmemi_ipc_initialized = false;
 
     return ret;
 }
@@ -265,8 +276,6 @@ static int ipc_init_pidfd()
 {
     int ret = 0;
     int fd = -1, pidfd = -1, dupfd[2];
-    char file_template[] = "/tmp/ishmem-ipc-check-capability-XXXXXX";
-    char *temp_file = file_template;
     void *temp_ipc_buffer;
     ipc_data_t *local_heap_data = NULL, *heap_data = NULL, *local_data = NULL;
     ze_ipc_mem_handle_t remote_ipc_handle[2];
@@ -275,7 +284,8 @@ static int ipc_init_pidfd()
 
     /* Validate that pidfd functions are present */
     {
-        fd = mkstemp(temp_file);
+        /* Any descriptor will do; an anonymous one leaves nothing behind in /tmp */
+        fd = memfd_create("ishmem-ipc-check-capability", MFD_CLOEXEC);
         ISHMEMI_CHECK_RESULT((fd == -1), 0, fn_fail);
 
         pidfd = static_cast<int>(syscall(__NR_pidfd_open, ipc_data.pid, 0));
@@ -290,7 +300,6 @@ static int ipc_init_pidfd()
         close(dupfd[0]);
         close(pidfd);
         close(fd);
-        unlink(temp_file);
         dupfd[0] = pidfd = fd = -1;
     }
 
@@ -366,6 +375,10 @@ static int ipc_init_pidfd()
             ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
         ishmemi_ipc_buffer_delta[i + 1] =
             ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
+        ishmemi_mmap_gpu_info->ipc_ptr_buffer_delta[i + 1] =
+            ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
+        ishmemi_ipc_ptr_buffer_delta[i + 1] =
+            ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
         ishmemi_ipc_buffers[i + 1] = temp_ipc_buffer;
 
         /* Close dupfd as it is no longer needed */
@@ -390,10 +403,7 @@ fn_fail:
     if (dupfd[0] != -1) close(dupfd[0]);
     if (dupfd[1] != -1) close(dupfd[1]);
     if (pidfd != -1) close(pidfd);
-    if (fd != -1) {
-        close(fd);
-        unlink(temp_file);
-    }
+    if (fd != -1) close(fd);
 
     goto fn_exit;
 }
@@ -503,6 +513,10 @@ static int ipc_init_sockets()
         ishmemi_mmap_gpu_info->ipc_buffer_delta[i + 1] =
             ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
         ishmemi_ipc_buffer_delta[i + 1] =
+            ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
+        ishmemi_mmap_gpu_info->ipc_ptr_buffer_delta[i + 1] =
+            ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
+        ishmemi_ipc_ptr_buffer_delta[i + 1] =
             ((ptrdiff_t) temp_ipc_buffer - (ptrdiff_t) ishmemi_heap_base);
         ishmemi_ipc_buffers[i + 1] = temp_ipc_buffer;
     }

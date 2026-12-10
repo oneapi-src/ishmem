@@ -18,6 +18,12 @@ int ishmemi_proxy_uint8_put_up(ishmemi_request_t *msg, ishmemi_ringcompletion_t 
 {
     ISHMEMI_RUNTIME_REQUEST_HELPER(uint8_t, PUT);
     ishmem_uint8_put(dest, src, nelems, pe);
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* shmem_put is only locally complete (source buffer reusable) but the RDMA
+     * may still be in flight.  Issue a quiet so that the proxy does not signal
+     * GPU completion until the data has actually landed at the remote PE. */
+    ishmemi_runtime->proxy_funcs[QUIET][NONE](msg, nullptr);
+#endif
     return 0;
 }
 
@@ -25,6 +31,10 @@ int ishmemi_proxy_uint8_get_up(ishmemi_request_t *msg, ishmemi_ringcompletion_t 
 {
     ISHMEMI_RUNTIME_REQUEST_HELPER(uint8_t, GET);
     ishmem_uint8_get(dest, src, nelems, pe);
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* Ensure the RDMA read has fully completed before signalling the GPU. */
+    ishmemi_runtime->proxy_funcs[QUIET][NONE](msg, nullptr);
+#endif
     return 0;
 }
 

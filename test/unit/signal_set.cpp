@@ -74,6 +74,12 @@ int main(int argc, char *argv[])
         std::cerr << "Expected: " << 123 << "Received: " << sigval << std::endl;
         rc = EXIT_FAILURE;
     }
+    sigval = ishmem_signal_fetch(sgnl);
+    if (sigval != 123) {
+        std::cerr << "signal_fetch failed" << std::endl;
+        std::cerr << "Expected: " << 123 << "Received: " << sigval << std::endl;
+        rc = EXIT_FAILURE;
+    }
 
     sycl::free(errors, q);
     ishmem_free(src);

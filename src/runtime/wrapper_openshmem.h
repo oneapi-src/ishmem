@@ -873,7 +873,7 @@ return ulonglong_atomic_compare_swap_nbi;
     template <> inline auto exscan<long long>() -> scan_type<long long> { return longlong_sum_exscan; }
     template <> inline auto exscan<float>() -> scan_type<float> { return float_sum_exscan; }
     template <> inline auto exscan<double>() -> scan_type<double> { return double_sum_exscan; }
-    
+
 
     template <typename T> static constexpr test_type<T> test() { static_assert(assert_dependency<T>::value, "Undefined wrapper function"); }
     template <> inline auto test<uint32_t>() -> test_type<uint32_t> { return uint32_test; }

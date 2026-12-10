@@ -23,9 +23,8 @@ which_xpu_smi=1
 #   Functions
 # ================================================================================================ #
 
-usage()
-{
-    cat << EOF
+usage() {
+    cat <<EOF
 Usage: $script_name [-hcgn]
 
 Options:
@@ -34,48 +33,59 @@ Options:
     -g, --disable-gpu-bind     Don't perform GPU binding
     -n, --disable-bind         Don't perform CPU or GPU binding
     -x, --enable-xpu-smi       Use xpu-smi for CPU/GPU affinity checks
+
+Environment:
+    ISHMRUN_GPUS               ZE_AFFINITY_MASK value per local rank, comma separated,
+                               instead of the automatic GPU binding
+    ISHMRUN_NICS               ISHMEM_IB_DEV/ISHMEM_IBGDA_NIC value per local rank, comma
+                               separated, paired with the same entry of ISHMRUN_GPUS
+
+    Both lists are indexed by the local rank id and wrap around.  They are part of the GPU
+    binding, so --disable-gpu-bind and --disable-bind ignore them.
+
+    With GPU binding on, ZE_AFFINITY_MASK, ONEAPI_DEVICE_SELECTOR and SYCL_DEVICE_FILTER from
+    the environment are discarded and replaced per rank; use ISHMRUN_GPUS to choose the GPUs.
+    To keep a ZE_AFFINITY_MASK of your own, run with --disable-gpu-bind.
 EOF
 }
 
 # Parse long options
 #   Return value indicates if option consumed an argument
-parse_long_opt()
-{
+parse_long_opt() {
     local arg="$1"
     local next="$2"
 
     case "$arg" in
-        --help)
-            show_help=1
-            return 0
-            ;;
-        --disable-cpu-bind)
-            cpu_bind=0
-            return 0
-            ;;
-        --disable-gpu-bind)
-            gpu_bind=0
-            return 0
-            ;;
-        --disable-bind)
-            cpu_bind=0
-            gpu_bind=0
-            return 0
-            ;;
-        --enable-xpu-smi)
-            use_xpu_smi=1
-            return 0
-            ;;
-        *)
-            echo "Error: Unknown option '$arg'" >&2
-            usage
-            exit 1
-            ;;
+    --help)
+        show_help=1
+        return 0
+        ;;
+    --disable-cpu-bind)
+        cpu_bind=0
+        return 0
+        ;;
+    --disable-gpu-bind)
+        gpu_bind=0
+        return 0
+        ;;
+    --disable-bind)
+        cpu_bind=0
+        gpu_bind=0
+        return 0
+        ;;
+    --enable-xpu-smi)
+        use_xpu_smi=1
+        return 0
+        ;;
+    *)
+        echo "Error: Unknown option '$arg'" >&2
+        usage
+        exit 1
+        ;;
     esac
 }
 
-parse_short_opt()
-{
+parse_short_opt() {
     local arg="$1"
 
     i=0
@@ -83,34 +93,33 @@ parse_short_opt()
         char="${arg:$i:1}"
 
         case "$char" in
-            h)
-                show_help=1
-                ;;
-            c)
-                cpu_bind=0
-                ;;
-            g)
-                gpu_bind=0
-                ;;
-            n)
-                cpu_bind=0
-                gpu_bind=0
-                ;;
-            x)
-                use_xpu_smi=1
-                ;;
-            *)
-                echo "Error: Unknown option '$arg'" >&2
-                usage
-                exit 1
-                ;;
+        h)
+            show_help=1
+            ;;
+        c)
+            cpu_bind=0
+            ;;
+        g)
+            gpu_bind=0
+            ;;
+        n)
+            cpu_bind=0
+            gpu_bind=0
+            ;;
+        x)
+            use_xpu_smi=1
+            ;;
+        *)
+            echo "Error: Unknown option '$arg'" >&2
+            usage
+            exit 1
+            ;;
         esac
         i=$((i + 1))
     done
 }
 
-cpu_binding()
-{
+cpu_binding() {
     # Note: currently assumes round-robin core numbering
     local numactl_output=$(numactl -H)
     local cpu_numa_nodes=$(echo "$numactl_output" | grep -Po "^node [0-9]+ cpus: [0-9 ]+" | wc -l)
@@ -167,12 +176,66 @@ cpu_binding()
     prefix_command="numactl --all -C ${core_assignment}"
 }
 
-gpu_binding()
-{
+# GPU and NIC chosen through ISHMRUN_GPUS and ISHMRUN_NICS
+user_device_binding() {
+    local gpus nics
+    IFS=',' read -r -a gpus <<<"${ISHMRUN_GPUS}"
+    IFS=',' read -r -a nics <<<"${ISHMRUN_NICS}"
+
+    if [ ${#gpus[@]} -gt 0 ] && [ ${#nics[@]} -gt 0 ] && [ ${#gpus[@]} -ne ${#nics[@]} ]; then
+        echo "Error: ISHMRUN_GPUS (${#gpus[@]} entries) and ISHMRUN_NICS (${#nics[@]} entries) must have the same length" >&2
+        exit 1
+    fi
+
+    # Intel GPUs, i.e. the devices ZE_AFFINITY_MASK indexes
+    local num_gpus=0
+    for dev in /sys/class/drm/renderD*/device/vendor; do
+        [ "$(cat "${dev}" 2>/dev/null)" = "0x8086" ] && num_gpus=$((num_gpus + 1))
+    done
+
+    for gpu in "${gpus[@]}"; do
+        # "<gpu>" or "<gpu>.<tile>"; Level Zero checks the tile index
+        if ! [[ ${gpu} =~ ^([0-9]+)(\.[0-9]+)?$ ]]; then
+            echo "Error: GPU '${gpu}' in ISHMRUN_GPUS is not of the form <gpu> or <gpu>.<tile>" >&2
+            exit 1
+        fi
+        if [ "${BASH_REMATCH[1]}" -ge "${num_gpus}" ]; then
+            echo "Error: GPU '${gpu}' in ISHMRUN_GPUS is not one of the ${num_gpus} GPU(s) on this node (0..$((num_gpus - 1)))" >&2
+            exit 1
+        fi
+    done
+
+    for nic in "${nics[@]}"; do
+        if [ -z "${nic}" ] || [ ! -e "/sys/class/infiniband/${nic}" ]; then
+            local avail_nics=$(ls /sys/class/infiniband 2>/dev/null | paste -sd ' ')
+            echo "Error: NIC '${nic}' in ISHMRUN_NICS not found on this node, available: ${avail_nics:-none}" >&2
+            exit 1
+        fi
+    done
+
+    if [ ${#gpus[@]} -gt 0 ]; then
+        export ZE_AFFINITY_MASK=${gpus[$((local_id % ${#gpus[@]}))]}
+        export ONEAPI_DEVICE_SELECTOR="level_zero:0"
+    fi
+
+    if [ ${#nics[@]} -gt 0 ]; then
+        export ISHMEM_IB_DEV=${nics[$((local_id % ${#nics[@]}))]}
+        export ISHMEM_IBGDA_NIC=${ISHMEM_IB_DEV}
+    fi
+}
+
+gpu_binding() {
     # Reset Level-zero/SYCL environment
     unset ZE_AFFINITY_MASK
     unset ONEAPI_DEVICE_SELECTOR
     unset SYCL_DEVICE_FILTER
+
+    if [ -n "${ISHMRUN_GPUS}${ISHMRUN_NICS}" ]; then
+        user_device_binding
+        if [ -n "${ISHMRUN_GPUS}" ]; then
+            return
+        fi
+    fi
 
     local root_count=0
     local sub_count=0
@@ -184,7 +247,7 @@ gpu_binding()
     elif [ $which_clinfo -eq 0 ]; then
         local platforms=$(clinfo -l | grep -i Platform | wc -l)
 
-        for ((platform=0; platform < $platforms; platform++)); do
+        for ((platform = 0; platform < $platforms; platform++)); do
             if [ "$(clinfo -d ${platform}:0 --prop DEVICE_TYPE 2>/dev/null | grep -Po GPU | wc -l)" -gt 0 ]; then
                 break
             fi
@@ -219,7 +282,7 @@ gpu_binding()
     fi
 
     local idx=0
-    local leftover_devs_per_numa=$(((${#all_devs[@]} - local_size ) / 2))
+    local leftover_devs_per_numa=$(((${#all_devs[@]} - local_size) / 2))
 
     # Use xpu-smi to match GPU and CPU affinity
     if [ $which_xpu_smi -eq 0 ]; then
@@ -275,51 +338,105 @@ gpu_binding()
     export ONEAPI_DEVICE_SELECTOR="level_zero:0"
 }
 
-gpu_env()
-{
+gpu_env() {
     export NEOReadDebugKeys=1
-    export ZE_ENABLE_PCI_ID_DEVICE_ORDER=1
+    export ZE_ENABLE_PCI_ID_DEVICE_ORDER="${ZE_ENABLE_PCI_ID_DEVICE_ORDER-1}"
 
     # Determine which utilities are available for device detection and topology
-    which clinfo > /dev/null 2>&1
+    which clinfo >/dev/null 2>&1
     which_clinfo=$?
-    which sycl-ls > /dev/null 2>&1
+    which sycl-ls >/dev/null 2>&1
     which_sycl_ls=$?
     if [ $use_xpu_smi -eq 1 ]; then
-        which xpu-smi > /dev/null 2>&1
+        which xpu-smi >/dev/null 2>&1
         which_xpu_smi=$?
     else
         which_xpu_smi=1
     fi
 
-    local output=""
+    local arch=""
 
     if [ $which_sycl_ls -eq 0 ]; then
-        local output=$(ONEAPI_DEVICE_SELECTOR=level_zero:* sycl-ls 2>/dev/null)
-    elif [ $which_clinfo -eq 0 ]; then
-        local platforms=$(clinfo -l | grep -i Platform | wc -l)
-        for ((platform=0; platform < $platforms; platform++)); do
-            if [ "$(clinfo -d ${platform}:0 --prop DEVICE_TYPE 2>/dev/null | grep -Po GPU | wc -l)" -gt 0 ]; then
-                local output=$(clinfo -d ${platform}:0 --prop DEVICE_NAME 2>/dev/null)
-                break
-            fi
-        done
-    elif [ $which_xpu_smi -eq 0 ]; then
-        # Property ID 2 is Device Name
-        local output=$(xpu-smi discovery --dump 2 2>/dev/null)
+        # The high byte of the PCI device ID (printed in decimal) identifies the architecture
+        local device_id=$(ONEAPI_DEVICE_SELECTOR=level_zero:* sycl-ls --verbose 2>/dev/null | grep -Po -m 1 "^\s*DeviceID\s*: \K[0-9]+")
+        if [ -n "$device_id" ]; then
+            case $(printf "%02x" $((device_id >> 8))) in
+            0b) arch=pvc ;;
+            e2) arch=bmg ;;
+            67) arch=cri ;;
+            esac
+        fi
+    else
+        local output=""
+        if [ $which_clinfo -eq 0 ]; then
+            local platforms=$(clinfo -l | grep -i Platform | wc -l)
+            for ((platform = 0; platform < $platforms; platform++)); do
+                if [ "$(clinfo -d ${platform}:0 --prop DEVICE_TYPE 2>/dev/null | grep -Po GPU | wc -l)" -gt 0 ]; then
+                    local output=$(clinfo -d ${platform}:0 --prop DEVICE_NAME 2>/dev/null)
+                    break
+                fi
+            done
+        elif [ $which_xpu_smi -eq 0 ]; then
+            # Property ID 2 is Device Name
+            local output=$(xpu-smi discovery --dump 2 2>/dev/null)
+        fi
+
+        if [ $(echo $output | grep -Po "Intel.*Arc.*B[0-9]+ Graphics" | wc -l) -gt 0 ]; then
+            arch=bmg
+        elif [ $(echo $output | grep -Po "Intel.*Data.*Center.*GPU" | wc -l) -gt 0 ]; then
+            arch=pvc
+        fi
     fi
 
-    if [ $(echo $output | grep -Po "Intel.*Arc.*B[0-9]+ Graphics" | wc -l) -gt 0 ]; then
-        # Intel(R) Arc(TM) B-Series GPU Family
+    case "$arch" in
+    bmg | cri)
+        # Intel(R) Arc(TM) B-Series GPU Family, and CRI with the same settings
         # Necessary for GPU IPC
         export RenderCompressedBuffersEnabled=0
         # Atomic ops from the GPU require Xe-Links - instead route atomic ops through the host
         export ISHMEM_ENABLE_DEVICE_ATOMICS=0
-    elif [ $(echo $output | grep -Po "Intel.*Data.*Center.*GPU" | wc -l) -gt 0 ]; then
+        ;;
+    pvc)
         # Intel(R) Data Center GPU Max Series
         # No support for Implicit Scaling
         export EnableImplicitScaling=0
+        ;;
+    esac
+}
+
+# Same rule ishmem uses for boolean environment variables: set, and not "0" or "false"
+env_is_true() {
+    local name="$1"
+
+    [ -n "${!name+set}" ] || return 1
+    case "${!name,,}" in
+    0 | false)
+        return 1
+        ;;
+    esac
+    return 0
+}
+
+ibgda_env() {
+    # The NIC's atomics are not atomic with GPU atomics over IPC on the same memory, so IBGDA
+    # and GPU IPC are not used together
+    if env_is_true ISHMEM_ENABLE_GPU_IPC; then
+        echo -e "\033[33mWARNING: Overriding ISHMEM_ENABLE_GPU_IPC=${ISHMEM_ENABLE_GPU_IPC} to 0, GPU IPC is not supported with IBGDA.\033[0m" >&2
     fi
+    export ISHMEM_ENABLE_GPU_IPC=0
+
+    # Some GPU driver environment setups export this debug key, which takes effect with
+    # NEOReadDebugKeys=1.  It changes the L1 cache policy for stateless accesses, so GPU writes
+    # may not reach the memory the NIC reads, and IBGDA runs hang.
+    unset OverrideL1CachePolicyInSurfaceStateAndStateless
+
+    # Reference IBGDA configuration, unless already set.  A variable set to an empty value is
+    # kept: ishmem reads an empty boolean as true.
+    export ISHMEM_IBGDA_DIRECT_DOORBELL="${ISHMEM_IBGDA_DIRECT_DOORBELL-1}"
+    export ISHMEM_IBGDA_QPS_PER_PE="${ISHMEM_IBGDA_QPS_PER_PE-1}"
+    export ISHMEM_IBGDA_DB_BATCH_SIZE="${ISHMEM_IBGDA_DB_BATCH_SIZE-1}"
+    export ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP="${ISHMEM_ENABLE_ACCESSIBLE_HOST_HEAP-0}"
+    export ISHMEM_SYMMETRIC_SIZE="${ISHMEM_SYMMETRIC_SIZE-268435456}"
 }
 
 # ================================================================================================ #
@@ -329,31 +446,31 @@ gpu_env()
 # Parse input arguments
 while [ $# -gt 0 ]; do
     case "$1" in
-        # Long options
-        --*)
-            if parse_long_opt "$1" "$2"; then
-                shift 1
-            else
-                shift 2
-            fi
-            ;;
+    # End of options marker (before --*, which would match it)
+    --)
+        shift
+        break
+        ;;
 
-        # Short options
-        -*)
-            parse_short_opt "${1#-}"
-            shift
-            ;;
+    # Long options
+    --*)
+        if parse_long_opt "$1" "$2"; then
+            shift 1
+        else
+            shift 2
+        fi
+        ;;
 
-        # End of options marker
-        --)
-            shift
-            break
-            ;;
+    # Short options
+    -*)
+        parse_short_opt "${1#-}"
+        shift
+        ;;
 
-        # Non-option args
-        *)
-            break
-            ;;
+    # Non-option args
+    *)
+        break
+        ;;
     esac
 done
 
@@ -365,7 +482,7 @@ fi
 # Detect process manager
 parent_process=$(ps -p $PPID -o comm=)
 
-if [ $parent_process  = "slurmstepd" ]; then
+if [ $parent_process = "slurmstepd" ]; then
     local_id=$SLURM_LOCALID
     local_size=$(echo $SLURM_STEP_TASKS_PER_NODE | awk -F "(" '{print $1}')
 elif [ $parent_process = "hydra_pmi_proxy" ]; then
@@ -388,9 +505,14 @@ fi
 # Even if gpu binding is disabled, some environment variables may need to be set for specific GPUs
 gpu_env
 
+if env_is_true ISHMEM_IB_ENABLE_IBGDA; then
+    ibgda_env
+fi
+
 if [ "$gpu_bind" -eq 1 ]; then
     gpu_binding
 fi
 
-# Invoke the main program
-${prefix_command} $*
+# Invoke the main program.  prefix_command is a command line and is split into words; the
+# program's arguments are passed unchanged.
+${prefix_command} "$@"

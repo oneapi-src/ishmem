@@ -111,6 +111,10 @@ class ishmemi_runtime_mpi : public ishmemi_runtime_type {
     static MPI_Win global_win;
     static void *global_win_base_addr;
     static size_t global_win_size;
+#if ISHMEM_ENABLE_IBGDA_BUILD
+    /* Stand-in window buffer used only on the IBGDA path, see heap_create() */
+    static char global_win_dummy_byte;
+#endif
 
   public:
     /* Functions that are needed outside of class methods that aren't overrides of the base class */

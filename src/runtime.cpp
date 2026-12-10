@@ -59,8 +59,14 @@ int ishmemi_runtime_init(ishmemx_attr_t *attr)
             break;
         case ISHMEMX_RUNTIME_OPENSHMEM:
 #if defined(ENABLE_OPENSHMEM)
-            ishmemi_runtime = new ishmemi_runtime_openshmem(
-                attr->initialize_runtime, std::get<bool>(ishmemi_env["RUNTIME_USE_OSHMPI"].first));
+            if (attr->use_uid) {
+                ishmemi_runtime = new ishmemi_runtime_openshmem(attr->initialize_runtime, attr->uid,
+                                                                attr->nranks, attr->rank);
+            } else {
+                ishmemi_runtime = new ishmemi_runtime_openshmem(
+                    attr->initialize_runtime,
+                    std::get<bool>(ishmemi_env["RUNTIME_USE_OSHMPI"].first));
+            }
             ISHMEM_CHECK_GOTO_MSG(ishmemi_runtime == nullptr, fn_fail,
                                   "SHMEM runtime instance allocation failed\n");
 #else

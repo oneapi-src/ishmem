@@ -37,6 +37,7 @@
 class ishmemi_runtime_openshmem : public ishmemi_runtime_type {
   public:
     ishmemi_runtime_openshmem(bool, bool = false);
+    ishmemi_runtime_openshmem(bool, ishmemx_uniqueid_t *, int, int);
 
     ~ishmemi_runtime_openshmem(void);
 
@@ -91,6 +92,7 @@ class ishmemi_runtime_openshmem : public ishmemi_runtime_type {
     int rank = -1;
     int size = 0;
     bool initialized = false;
+    bool pmi_server_running = false;
     bool oshmpi = false;
 };
 

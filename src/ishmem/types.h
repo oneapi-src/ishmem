@@ -89,6 +89,7 @@ typedef enum : uint16_t {
     SIGNAL_WAIT_UNTIL,
     FENCE,
     QUIET,
+    QUIET_PE,
     TEAM_MY_PE,
     TEAM_N_PES,
     TEAM_SYNC,
@@ -171,6 +172,7 @@ constexpr ishmemi_op_t ISHMEMI_OP_test_some_vector = TEST_SOME_VECTOR;
 constexpr ishmemi_op_t ISHMEMI_OP_signal_wait_until = SIGNAL_WAIT_UNTIL;
 constexpr ishmemi_op_t ISHMEMI_OP_fence = FENCE;
 constexpr ishmemi_op_t ISHMEMI_OP_quiet = QUIET;
+constexpr ishmemi_op_t ISHMEMI_OP_quiet_pe = QUIET_PE;
 constexpr ishmemi_op_t ISHMEMI_OP_team_my_pe = TEAM_MY_PE;
 constexpr ishmemi_op_t ISHMEMI_OP_team_n_pes = TEAM_N_PES;
 constexpr ishmemi_op_t ISHMEMI_OP_team_sync = TEAM_SYNC;

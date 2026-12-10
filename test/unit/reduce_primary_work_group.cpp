@@ -55,13 +55,15 @@ static void free_pair(T *dest, T *src)
 
 /* Call both the no-team and the explicit-team primary-template overloads. */
 #define DEFINE_OP_INVOKER(opname)                                                                  \
-    struct opname##_invoker{template <typename T, typename Group> static void call(                \
-        T * dest, const T *src, const Group &grp){                                                 \
-        (void) ishmemx_##opname##_reduce_work_group<T, Group>(dest, src, 1, grp);                  \
-    (void) ishmemx_##opname##_reduce_work_group<T, Group>(ISHMEM_TEAM_WORLD, dest, src, 1, grp);   \
-    }                                                                                              \
-    }                                                                                              \
-    ;
+    struct opname##_invoker {                                                                      \
+        template <typename T, typename Group>                                                      \
+        static void call(T *dest, const T *src, const Group &grp)                                  \
+        {                                                                                          \
+            (void) ishmemx_##opname##_reduce_work_group<T, Group>(dest, src, 1, grp);              \
+            (void) ishmemx_##opname##_reduce_work_group<T, Group>(ISHMEM_TEAM_WORLD, dest, src, 1, \
+                                                                  grp);                            \
+        }                                                                                          \
+    };
 
 DEFINE_OP_INVOKER(and)
 DEFINE_OP_INVOKER(or)

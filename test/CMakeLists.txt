@@ -3,7 +3,7 @@
 #
 # Common CMakeLists.txt to build ishmem, tests, examples
 
-cmake_minimum_required(VERSION 3.17)
+cmake_minimum_required(VERSION 3.20)
 
 set(PROJECT_NAME "ishmem tests")
 set(PROJECT_FULL_NAME "Intel(R) SHMEM tests")
@@ -14,6 +14,7 @@ project(${PROJECT_NAME})
 # Configuration Options
 option(BUILD_UNIT_TESTS "Build unit tests" FALSE)
 option(BUILD_PERF_TESTS "Build performance tests" FALSE)
+option(BUILD_FUZZ_TESTS "Build Fuzz Tests" OFF)
 option(BUILD_APPS "Build apps" FALSE)
 option(ENABLE_AOT_COMPILATION "Enables AOT compilation for GPU kernels" TRUE)
 
@@ -38,3 +39,7 @@ endif()
 if (BUILD_APPS)
     add_subdirectory(apps)
 endif()
+
+if (BUILD_FUZZ_TESTS)
+  add_subdirectory(fuzz)
+endif ()

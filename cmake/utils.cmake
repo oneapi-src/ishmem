@@ -22,37 +22,65 @@ endfunction(check_compiler_flag)
 
 function(setup_compiler_options)
     # Set compiler requirements
-    set(CMAKE_CXX_STANDARD 17 PARENT_SCOPE)
+    set(CMAKE_CXX_STANDARD 20 PARENT_SCOPE)
     set(CMAKE_CXX_STANDARD_REQUIRED ON PARENT_SCOPE)
 
     # Check compiler support for required flags
     check_compiler_flag(-mmovdir64b COMPILER_FLAG_MOVDIR64B TRUE)
-    check_compiler_flag(-mavx512f COMPILER_FLAG_AVX512F TRUE)
     check_compiler_flag(-mwaitpkg COMPILER_FLAG_WAITPKG TRUE)
 
     separate_arguments(ISHMEM_SYCL_COMPILE_OPTIONS UNIX_COMMAND "${SYCL_FLAGS}")
     separate_arguments(ISHMEM_SYCL_LINK_OPTIONS UNIX_COMMAND "${SYCL_LINK_FLAGS}")
 
-    set(ISHMEM_CMAKE_REQUIRED_FLAGS_SAVE "${CMAKE_REQUIRED_FLAGS}")
-    string(REPLACE ";" " " ISHMEM_SYCL_REQUIRED_FLAGS "${ISHMEM_SYCL_COMPILE_OPTIONS}")
-    set(CMAKE_REQUIRED_FLAGS "${CMAKE_REQUIRED_FLAGS} ${ISHMEM_SYCL_REQUIRED_FLAGS}")
-    check_cxx_compiler_flag(-fsycl-host-only COMPILER_FLAG_FSYCL_HOST_ONLY)
-    if (COMPILER_FLAG_FSYCL_HOST_ONLY)
-        set(ISHMEM_SYCL_HOST_ONLY_FLAG -fsycl-host-only PARENT_SCOPE)
-    else()
-        check_cxx_compiler_flag(--offload-host-only COMPILER_FLAG_OFFLOAD_HOST_ONLY)
-        if (NOT COMPILER_FLAG_OFFLOAD_HOST_ONLY)
-            message(FATAL_ERROR
-                "Neither '-fsycl-host-only' nor '--offload-host-only' is supported by your compiler")
-        endif()
-        set(ISHMEM_SYCL_HOST_ONLY_FLAG --offload-host-only PARENT_SCOPE)
+    # The host objects must carry device code for the kernels they submit themselves (e.g. the
+    # *_on_queue APIs). The SYCL device link keeps only the libishmem_device.a members that the
+    # linked objects reference, and a host-only object references none. Up to oneAPI 2026.1,
+    # -fsycl-host-only still emitted a spir64 device bundle, so host-only objects work; from
+    # 2026.2 it emits pure host code, those kernels are dropped from the application's device
+    # image, and submitting one crashes in the SYCL runtime. So the default is OFF with oneAPI
+    # 2026.2 and later, and stays host-only (ON) with earlier compilers. OFF also works with
+    # earlier compilers, where it produces the same objects.
+    set(ISHMEM_HOST_ONLY_COMPILE_DEFAULT TRUE)
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "IntelLLVM"
+        AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 2026.2)
+        set(ISHMEM_HOST_ONLY_COMPILE_DEFAULT FALSE)
     endif()
-    set(CMAKE_REQUIRED_FLAGS "${ISHMEM_CMAKE_REQUIRED_FLAGS_SAVE}")
+    option(ISHMEM_HOST_ONLY_COMPILE
+        "Compile the host library host-only (default OFF with oneAPI >= 2026.2)"
+        ${ISHMEM_HOST_ONLY_COMPILE_DEFAULT})
+    # Set explicitly, or cached by a build directory configured before the default changed
+    if (ISHMEM_HOST_ONLY_COMPILE AND NOT ISHMEM_HOST_ONLY_COMPILE_DEFAULT)
+        message(WARNING " ISHMEM_HOST_ONLY_COMPILE=ON with oneAPI ${CMAKE_CXX_COMPILER_VERSION}:\n"
+                        " host-submitted kernels (e.g. the *_on_queue APIs) will be missing from\n"
+                        " application device images and crash at submit.\n"
+                        " Configure with -DISHMEM_HOST_ONLY_COMPILE=OFF.")
+    endif()
+    set(ISHMEM_SYCL_HOST_ONLY_FLAG "" PARENT_SCOPE)
+    if (ISHMEM_HOST_ONLY_COMPILE)
+        set(ISHMEM_CMAKE_REQUIRED_FLAGS_SAVE "${CMAKE_REQUIRED_FLAGS}")
+        string(REPLACE ";" " " ISHMEM_SYCL_REQUIRED_FLAGS "${ISHMEM_SYCL_COMPILE_OPTIONS}")
+        set(CMAKE_REQUIRED_FLAGS "${CMAKE_REQUIRED_FLAGS} ${ISHMEM_SYCL_REQUIRED_FLAGS}")
+        check_cxx_compiler_flag(-fsycl-host-only COMPILER_FLAG_FSYCL_HOST_ONLY)
+        if (COMPILER_FLAG_FSYCL_HOST_ONLY)
+            set(ISHMEM_SYCL_HOST_ONLY_FLAG -fsycl-host-only PARENT_SCOPE)
+        else()
+            check_cxx_compiler_flag(--offload-host-only COMPILER_FLAG_OFFLOAD_HOST_ONLY)
+            if (NOT COMPILER_FLAG_OFFLOAD_HOST_ONLY)
+                message(FATAL_ERROR
+                    "Neither '-fsycl-host-only' nor '--offload-host-only' is supported by your compiler")
+            endif()
+            set(ISHMEM_SYCL_HOST_ONLY_FLAG --offload-host-only PARENT_SCOPE)
+        endif()
+        set(CMAKE_REQUIRED_FLAGS "${ISHMEM_CMAKE_REQUIRED_FLAGS_SAVE}")
+    endif()
 
     # Set compiler settings
+    # Note: no global -mavx512f. No host code needs it (the proxy.cpp poll path that would use it is
+    # disabled), but with the flag the compiler auto-vectorizes arbitrary host code - e.g. static
+    # initializers - with 512-bit instructions, so every ishmem program dies with SIGILL at startup on CPUs
+    # that lack them (e.g. Raptor Lake / Arrow Lake desktops and workstations hosting Arc Pro GPUs).
     set(ISHMEM_CPU_COMPILE_OPTIONS
         -mmovdir64b
-        -mavx512f
         -mwaitpkg)
     set(ISHMEM_WARN_COMPILE_OPTIONS
         -Wall
@@ -78,24 +106,12 @@ function(setup_compiler_options)
         LINKER:-z,noexecstack
         LINKER:-z,nodlopen)
 
-    set(ISHMEM_AOT_COMPILE_OPTIONS)
     set(ISHMEM_AOT_INTERFACE_OPTIONS)
     if (ENABLE_AOT_COMPILATION)
-        list(APPEND ISHMEM_AOT_COMPILE_OPTIONS
-            -fsycl-targets=spir64_gen
-            --start-no-unused-arguments
-            -Xs
-            "-device ${ISHMEM_AOT_DEVICE_TYPES}"
-            --end-no-unused-arguments)
         list(APPEND ISHMEM_AOT_INTERFACE_OPTIONS
             -fsycl-targets=spir64_gen
             "SHELL:--start-no-unused-arguments -Xs \"-device ${ISHMEM_AOT_DEVICE_TYPES}\" --end-no-unused-arguments")
         # Suppress the `Compilation from IR - skipping loading of FCL` outputs:
-        list(APPEND ISHMEM_AOT_COMPILE_OPTIONS
-            --start-no-unused-arguments
-            -Xsycl-target-backend
-            -q
-            --end-no-unused-arguments)
         list(APPEND ISHMEM_AOT_INTERFACE_OPTIONS
             "SHELL:--start-no-unused-arguments -Xsycl-target-backend -q --end-no-unused-arguments")
     endif()
@@ -109,7 +125,6 @@ function(setup_compiler_options)
     set(ISHMEM_RELEASE_LINK_OPTIONS ${ISHMEM_RELEASE_LINK_OPTIONS} PARENT_SCOPE)
     set(ISHMEM_SYCL_COMPILE_OPTIONS ${ISHMEM_SYCL_COMPILE_OPTIONS} PARENT_SCOPE)
     set(ISHMEM_SYCL_LINK_OPTIONS ${ISHMEM_SYCL_LINK_OPTIONS} PARENT_SCOPE)
-    set(ISHMEM_AOT_COMPILE_OPTIONS ${ISHMEM_AOT_COMPILE_OPTIONS} PARENT_SCOPE)
     set(ISHMEM_AOT_INTERFACE_OPTIONS ${ISHMEM_AOT_INTERFACE_OPTIONS} PARENT_SCOPE)
 endfunction(setup_compiler_options)
 

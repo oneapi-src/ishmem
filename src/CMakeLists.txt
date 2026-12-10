@@ -38,6 +38,22 @@ if (ENABLE_PMI)
     list(APPEND ISHMEM_SRC_LINK_LIBS pmi-simple)
 endif()
 
+# Optional: hwloc for PCIe topology-aware GPU-NIC affinity scoring in IBGDA.
+# Only looked up when IBGDA is built, so a non-IBGDA build never links hwloc.
+if (ENABLE_IBGDA)
+    find_package(PkgConfig QUIET)
+    if(PkgConfig_FOUND)
+        pkg_check_modules(HWLOC QUIET hwloc)
+        if(HWLOC_FOUND)
+            message(STATUS "hwloc ${HWLOC_VERSION} found -- enabling topology-aware NIC selection in IBGDA")
+            list(APPEND ISHMEM_SRC_LINK_LIBS ${HWLOC_LIBRARIES})
+            list(APPEND ISHMEM_SRC_INCLUDE_DIRS ${HWLOC_INCLUDE_DIRS})
+        else()
+            message(STATUS "hwloc not found -- IBGDA NIC selection will use NUMA/sysfs heuristics")
+        endif()
+    endif()
+endif()
+
 set(ISHMEM_DEVICE_SRC
     ishmem.cpp
     rma.cpp
@@ -74,7 +90,15 @@ set(ISHMEM_HOST_ONLY_SRC
     proxy_func.cpp
     runtime.cpp
     uid.cpp
+    pmi_server.cpp
     ${ISHMEM_SRC_EXTRAS})
+
+# The IBGDA host backend is only compiled when the feature is built.  It is the
+# only translation unit that includes the ibverbs/mlx5dv/bnxt_re provisioning
+# code, so a default (ENABLE_IBGDA=OFF) build never preprocesses those headers.
+if (ENABLE_IBGDA)
+    list(APPEND ISHMEM_HOST_ONLY_SRC ibgda.cpp ibgda_host_rma.cpp)
+endif()
 
 set(ISHMEM_SRC
     ${ISHMEM_DEVICE_SRC}
@@ -118,7 +142,23 @@ target_compile_options(ishmem-host-objects PRIVATE
     "$<$<CONFIG:Release>:${ISHMEM_RELEASE_COMPILE_OPTIONS}>"
     "$<$<CONFIG:RelWithDebInfo>:${ISHMEM_RELWITHDEBINFO_COMPILE_OPTIONS}>")
 target_compile_definitions(ishmem-host-objects PRIVATE ISHMEM_GIT_HASH="${ISHMEM_GIT_HASH}")
+target_compile_definitions(ishmem-host-objects PRIVATE ISHMEM_IB_ENABLE_IBGDA_DEFAULT=$<BOOL:${ENABLE_IBGDA}>)
+# Compile-time gate for IBGDA device codegen; keeps device kernels identical to
+# pre-IBGDA codegen when the feature is not built, independent of the runtime default above.
+target_compile_definitions(ishmem-host-objects PRIVATE ISHMEM_ENABLE_IBGDA_BUILD=$<BOOL:${ENABLE_IBGDA}>)
 target_include_directories(ishmem-host-objects PRIVATE ${ISHMEM_SRC_INCLUDE_DIRS})
+
+# Forces noinline on the BNXT SQ/CQ helpers, which otherwise inline into fused
+# kernels and drive register pressure high enough to hang on occupancy.
+option(ISHMEMI_IBGDA_BNXT_NOINLINE
+    "Force noinline on BNXT SQ/CQ helpers to avoid fused-kernel occupancy hangs" OFF)
+if (ENABLE_IBGDA)
+    message(STATUS "ISHMEMI_IBGDA_BNXT_NOINLINE=${ISHMEMI_IBGDA_BNXT_NOINLINE}")
+endif()
+if (ISHMEMI_IBGDA_BNXT_NOINLINE)
+    target_compile_definitions(ishmem-host-objects PRIVATE
+        "ISHMEMI_IBGDA_BNXT_NOINLINE=__attribute__((noinline))")
+endif()
 
 execute_process(
     COMMAND ${CMAKE_CXX_COMPILER} -print-prog-name=clang-offload-bundler
@@ -146,34 +186,44 @@ else()
 endif()
 set(ISHMEM_HOST_TARGET_TRIPLE host-${ISHMEM_HOST_TARGET_TRIPLE})
 
-string(TOUPPER "${CMAKE_BUILD_TYPE}" ISHMEM_BUILD_TYPE_UPPER)
-set(ISHMEM_BUILD_TYPE_COMPILE_OPTIONS)
-if (ISHMEM_BUILD_TYPE_UPPER STREQUAL "DEBUG")
-    list(APPEND ISHMEM_BUILD_TYPE_COMPILE_OPTIONS ${ISHMEM_DEBUG_COMPILE_OPTIONS})
-elseif (ISHMEM_BUILD_TYPE_UPPER STREQUAL "RELEASE")
-    list(APPEND ISHMEM_BUILD_TYPE_COMPILE_OPTIONS ${ISHMEM_RELEASE_COMPILE_OPTIONS})
-elseif (ISHMEM_BUILD_TYPE_UPPER STREQUAL "RELWITHDEBINFO")
-    list(APPEND ISHMEM_BUILD_TYPE_COMPILE_OPTIONS ${ISHMEM_RELWITHDEBINFO_COMPILE_OPTIONS})
-endif()
-
 set(ISHMEM_DEVICE_COMPILE_FLAGS
     ${ISHMEM_SYCL_COMPILE_OPTIONS}
     ${ISHMEM_WARN_COMPILE_OPTIONS}
     ${ISHMEM_DEFAULT_COMPILE_OPTIONS}
-    ${ISHMEM_AOT_COMPILE_OPTIONS}
-    ${ISHMEM_BUILD_TYPE_COMPILE_OPTIONS})
+    "$<$<CONFIG:Debug>:${ISHMEM_DEBUG_COMPILE_OPTIONS}>"
+    "$<$<CONFIG:Release>:${ISHMEM_RELEASE_COMPILE_OPTIONS}>"
+    "$<$<CONFIG:RelWithDebInfo>:${ISHMEM_RELWITHDEBINFO_COMPILE_OPTIONS}>")
 list(APPEND ISHMEM_DEVICE_COMPILE_FLAGS
     -fPIC
     -fsycl-device-only
-    "-DISHMEM_GIT_HASH=\"${ISHMEM_GIT_HASH}\"")
+    -fsycl-targets=spir64
+    -std=c++${CMAKE_CXX_STANDARD}
+    "-DISHMEM_GIT_HASH=\"${ISHMEM_GIT_HASH}\""
+    "-DISHMEM_ENABLE_IBGDA_BUILD=$<BOOL:${ENABLE_IBGDA}>")
 
+# The device flag list is assembled by hand, so it does not pick up the
+# directory-scope add_compile_definitions() from the top-level CMakeLists.
+# Restate the vendor selection here or the device half of ibgda_device_impl.h
+# would silently compile the wrong vendor's WQE path.
+foreach(nic_def IN LISTS ISHMEM_IBGDA_NIC_DEFS)
+    list(APPEND ISHMEM_DEVICE_COMPILE_FLAGS "-D${nic_def}")
+endforeach()
+if (ISHMEMI_IBGDA_BNXT_NOINLINE)
+    list(APPEND ISHMEM_DEVICE_COMPILE_FLAGS
+        "-DISHMEMI_IBGDA_BNXT_NOINLINE=__attribute__((noinline))")
+endif()
+
+# Skip empty entries (e.g. MPI_CXX_INCLUDE_DIRS with an MPI compiler wrapper): a bare -I
+# would take the next flag as its directory.
 foreach(include_dir IN LISTS ISHMEM_SRC_INCLUDE_DIRS)
-    list(APPEND ISHMEM_DEVICE_COMPILE_FLAGS "-I${include_dir}")
+    if (NOT include_dir STREQUAL "")
+        list(APPEND ISHMEM_DEVICE_COMPILE_FLAGS "-I${include_dir}")
+    endif()
 endforeach()
 
 set(ISHMEM_EMPTY_HOST_SRC ${CMAKE_CURRENT_BINARY_DIR}/ishmem_empty_host.cpp)
 set(ISHMEM_EMPTY_HOST_OBJ ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ishmem-device-bundles.dir/ishmem_empty_host.cpp.o)
-file(WRITE ${ISHMEM_EMPTY_HOST_SRC} "")
+file(GENERATE OUTPUT ${ISHMEM_EMPTY_HOST_SRC} CONTENT "")
 add_custom_command(OUTPUT ${ISHMEM_EMPTY_HOST_OBJ}
     COMMAND ${CMAKE_COMMAND} -E make_directory
             ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ishmem-device-bundles.dir
@@ -182,18 +232,28 @@ add_custom_command(OUTPUT ${ISHMEM_EMPTY_HOST_OBJ}
     COMMENT "Building empty host object for ishmem device bundles"
     VERBATIM)
 
+# Device sources are target-independent, so the IR is generic even in AOT builds.
+# The sycl-spir64_gen bundle label is only a lookup key for consumers using
+# -fsycl-targets=spir64_gen; their final SYCL link options select the GPU target.
+# The same IR feeds both library formats.
+set(ISHMEM_DEVICE_IR_FILES)
 set(ISHMEM_DEVICE_BUNDLE_OBJECTS)
+set(ISHMEM_DEVICE_IR_DIR ${CMAKE_CURRENT_BINARY_DIR}/device/$<CONFIG>)
 foreach(src IN LISTS ISHMEM_DEVICE_SRC)
     string(REPLACE "/" "_" src_id "${src}")
-    set(device_ir ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ishmem-device-bundles.dir/${src_id}.bc)
-    set(device_obj ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ishmem-device-bundles.dir/${src_id}.o)
+    set(device_ir ${ISHMEM_DEVICE_IR_DIR}/${src_id}.bc)
+    set(device_obj ${ISHMEM_DEVICE_IR_DIR}/${src_id}.o)
 
     add_custom_command(OUTPUT ${device_ir}
         COMMAND ${CMAKE_COMMAND} -E make_directory
-                ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ishmem-device-bundles.dir
-        COMMAND ${CMAKE_CXX_COMPILER} ${ISHMEM_DEVICE_COMPILE_FLAGS}
+                ${ISHMEM_DEVICE_IR_DIR}
+        COMMAND ${CMAKE_CXX_COMPILER} "${ISHMEM_DEVICE_COMPILE_FLAGS}"
+                -MMD -MF ${device_ir}.d -MT ${device_ir}
                 -c ${CMAKE_CURRENT_SOURCE_DIR}/${src} -o ${device_ir}
-        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${src}
+        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${src} copy-install-headers
+        # Rebuild the device IR when a header it includes changes, not only its source file.
+        DEPFILE ${device_ir}.d
+        COMMAND_EXPAND_LISTS
         COMMENT "Building ishmem device IR ${src}"
         VERBATIM)
 
@@ -207,11 +267,47 @@ foreach(src IN LISTS ISHMEM_DEVICE_SRC)
         COMMENT "Bundling ishmem device object ${src}"
         VERBATIM)
 
+    list(APPEND ISHMEM_DEVICE_IR_FILES ${device_ir})
     list(APPEND ISHMEM_DEVICE_BUNDLE_OBJECTS ${device_obj})
 endforeach()
 
 add_custom_target(ishmem-device-bundle-objects DEPENDS ${ISHMEM_DEVICE_BUNDLE_OBJECTS})
 add_dependencies(ishmem-device-bundle-objects copy-install-headers)
+
+if (ISHMEM_BUILD_DEVICE_BITCODE)
+    # Link the compiler's original IR without final-image processing, symbol
+    # internalization, or textual rewriting. Discover tools from this compiler,
+    # rather than an unrelated LLVM installation on PATH.
+    execute_process(COMMAND ${CMAKE_CXX_COMPILER} -print-prog-name=llvm-link
+        OUTPUT_VARIABLE ISHMEM_LLVM_LINK_DEFAULT OUTPUT_STRIP_TRAILING_WHITESPACE
+        COMMAND_ERROR_IS_FATAL ANY)
+    get_filename_component(ISHMEM_LLVM_TOOLS_DIR "${ISHMEM_LLVM_LINK_DEFAULT}" DIRECTORY)
+    find_program(ISHMEM_LLVM_LINK NAMES llvm-link
+        HINTS "${ISHMEM_LLVM_TOOLS_DIR}" NO_DEFAULT_PATH)
+    if (NOT ISHMEM_LLVM_LINK)
+        message(FATAL_ERROR
+            "llvm-link was not found for ${CMAKE_CXX_COMPILER}. "
+            "Set ISHMEM_LLVM_LINK to a compatible tool, or configure with "
+            "-DISHMEM_BUILD_DEVICE_BITCODE=OFF to build without device bitcode.")
+    endif()
+    set(ISHMEM_DEVICE_BITCODE ${ISHMEM_DEVICE_IR_DIR}/libishmem_device.bc)
+    add_custom_command(OUTPUT ${ISHMEM_DEVICE_BITCODE}
+        COMMAND ${ISHMEM_LLVM_LINK} ${ISHMEM_DEVICE_IR_FILES} -o ${ISHMEM_DEVICE_BITCODE}
+        DEPENDS ${ISHMEM_DEVICE_IR_FILES} ${ISHMEM_LLVM_LINK}
+        COMMENT "Linking ishmem device bitcode library"
+        COMMAND_EXPAND_LISTS VERBATIM)
+    add_custom_target(ishmem-device-bitcode ALL DEPENDS ${ISHMEM_DEVICE_BITCODE})
+    # Both consumers reach the per-source IR commands. Order them so parallel
+    # Makefile builds cannot compile the same IR and depfiles concurrently.
+    add_dependencies(ishmem-device-bitcode ishmem-device-bundle-objects)
+    # Consumers that share compiler-private SYCL state need to reject toolchain
+    # mismatches before launching. This records the producer, not an ABI promise.
+    set(ISHMEM_DEVICE_COMPILER_FILE ${ISHMEM_DEVICE_IR_DIR}/libishmem_device.compiler)
+    file(GENERATE OUTPUT ${ISHMEM_DEVICE_COMPILER_FILE}
+        CONTENT "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}\n")
+    install(FILES ${ISHMEM_DEVICE_BITCODE} ${ISHMEM_DEVICE_COMPILER_FILE}
+        DESTINATION ${ISHMEM_INSTALL_LIB})
+endif()
 
 # -------------------------------------------------------------------
 # Build static libraries
@@ -246,10 +342,11 @@ set_target_properties(ishmem-device-static PROPERTIES ARCHIVE_OUTPUT_DIRECTORY $
 set_target_properties(ishmem-device-static PROPERTIES ENABLE_EXPORTS TRUE)
 set_target_properties(ishmem-device-static PROPERTIES LINKER_LANGUAGE CXX)
 
-# The host library does not provide usable device IR to the SYCL device-link step:
-# host-static is compiled host-only, and host-shared is a .so. Link libishmem_device.a
-# twice so device-library dependencies introduced by the first archive scan can be
-# resolved by a second scan.
+# The host library carries device code only for the kernels it submits itself (in host-static's
+# objects, or in host-shared's own device image), and none at all when compiled host-only with
+# oneAPI >= 2026.2 (see ISHMEM_HOST_ONLY_COMPILE); the device-side APIs that application kernels
+# call come from libishmem_device.a. Link libishmem_device.a twice so device-library
+# dependencies introduced by the first archive scan can be resolved by a second scan.
 # This keeps extraction demand-driven, unlike --whole-archive, while still resolving
 # device-side symbols used by applications.
 # Spell the second path differently so CMake does not de-duplicate the archive entries.

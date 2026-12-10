@@ -1,0 +1,56 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Signs public releases (SDL306). When a release is published on the public
+# repository, this attaches a source archive of the tagged commit and a
+# Sigstore bundle for it. Signing is keyless: the certificate identifies this
+# workflow in oneapi-src/ishmem, so no signing key or secret is stored.
+#
+# The job runs only in oneapi-src/ishmem. In this repository and in forks the
+# release event still triggers the workflow, but the job is skipped.
+#
+# Verify a download of release X.Y.Z with the identity bound to its tag, so a
+# signature made for another release is rejected:
+#   cosign verify-blob --bundle ishmem-X.Y.Z.tar.gz.sigstore.json \
+#     --certificate-identity https://github.com/oneapi-src/ishmem/.github/workflows/sign-release.yml@refs/tags/vX.Y.Z \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+#     ishmem-X.Y.Z.tar.gz
+name: Sign Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  sign:
+    name: Sign
+    if: github.repository == 'oneapi-src/ishmem'
+    runs-on: ubuntu-latest
+    permissions:
+      # Upload the archive and its bundle to the release.
+      contents: write
+      # Request the OIDC token that Sigstore turns into a signing certificate.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Create, sign, and upload the source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          name="ishmem-${TAG#v}"
+          git archive --format=tar.gz --prefix="${name}/" -o "${name}.tar.gz" HEAD
+          sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256"
+          cosign sign-blob --yes --bundle "${name}.tar.gz.sigstore.json" "${name}.tar.gz"
+          gh release upload "${TAG}" "${name}.tar.gz" "${name}.tar.gz.sha256" "${name}.tar.gz.sigstore.json"

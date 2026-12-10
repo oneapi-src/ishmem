@@ -53,6 +53,7 @@ ishmemx_runtime_type_t ishmemx_runtime_get_type();
 void ishmemx_query_initialized(int *initialized);
 sycl::device ishmemx_my_device();
 int ishmemx_get_uniqueid(ishmemx_uniqueid_t *uid);
+ISHMEM_DEVICE_ATTRIBUTES void *ishmemx_ipc_ptr(const void *dest, int pe);
 
 /* clang-format off */
 /* put_on_queue */
@@ -752,6 +753,7 @@ template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_signal_nb
 /* Signal OPs */
 ISHMEM_DEVICE_ATTRIBUTES void ishmemx_signal_add(uint64_t *, uint64_t, int);
 ISHMEM_DEVICE_ATTRIBUTES void ishmemx_signal_set(uint64_t *, uint64_t, int);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_signal_set_nbi(uint64_t *, uint64_t, int);
 
 /* alltoall_on_queue */
 template <typename T> sycl::event ishmemx_alltoall_on_queue(T *, const T *, size_t, int *, sycl::queue &, const std::vector<sycl::event> & = {});
@@ -2245,6 +2247,11 @@ sycl::event ishmemx_barrier_all_on_queue(sycl::queue &, const std::vector<sycl::
 
 /* barrier_all_work_group */
 template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_barrier_all_work_group(const Group &);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_barrier_all_subgroup(const sycl::sub_group &grp);
+
+/* barrier on a team */
+template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_barrier_work_group(ishmem_team_t team, const Group &grp);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_barrier_subgroup(ishmem_team_t team, const sycl::sub_group &grp);
 
 /* sync_on_queue */
 sycl::event ishmemx_sync_all_on_queue(sycl::queue &, const std::vector<sycl::event> & = {});
@@ -2257,11 +2264,23 @@ template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_team_sync_work_g
 /* fence_work_group */
 template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_fence_work_group(const Group &);
 
+/* Per-QP fence — doorbell only the specified QP's pending WQEs. Device-only. */
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_fence_qp(int pe, unsigned int qp_id);
+template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_fence_work_group_qp(int pe, const Group &grp, unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_fence_subgroup_qp(int pe, const sycl::sub_group &grp, unsigned int qp_id);
+
 /* quiet_on_queue */
 sycl::event ishmemx_quiet_on_queue(sycl::queue &, const std::vector<sycl::event> & = {});
 
 /* quiet_work_group */
 template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_quiet_work_group(const Group &);
+
+/* per-PE quiet — extension for fine-grained completion.
+ * pe < 0 falls back to global quiet (all PEs). */
+#define ISHMEMX_PE_ALL (-1)
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_quiet_pe(int pe);
+sycl::event ishmemx_quiet_pe_on_queue(int pe, sycl::queue &, const std::vector<sycl::event> & = {});
+template <typename Group> ISHMEM_DEVICE_ATTRIBUTES void ishmemx_quiet_pe_work_group(int pe, const Group &);
 
 /* clang-format on */
 /* Debugging APIs */
@@ -2297,5 +2316,88 @@ static inline ishmemx_ts_handle_t ishmemx_ts_handle(unsigned long *pointer)
 /* timestamp waits for a completion signal from the proxy, timestamp_nbi does not */
 ISHMEM_DEVICE_ATTRIBUTES void ishmemx_timestamp(ishmemx_ts_handle_t dst);
 ISHMEM_DEVICE_ATTRIBUTES void ishmemx_timestamp_nbi(ishmemx_ts_handle_t dst);
+
+/* Per-QP extensions — device-only, for QP-pinned flag-after-payload ordering. */
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_qp(void *dest, const void *src, size_t nelems, int pe,
+                                                unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_nbi_qp(void *dest, const void *src, size_t nelems,
+                                                    int pe, unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_int_atomic_add_qp(int *dest, int val, int pe,
+                                                        unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_long_atomic_add_qp(long *dest, long val, int pe,
+                                                         unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES long ishmemx_long_atomic_fetch_add_qp(long *dest, long val, int pe,
+                                                               unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_signal_qp(void *dest, const void *src, size_t nelems,
+                                                       uint64_t *sig_addr, uint64_t signal,
+                                                       int sig_op, int pe, unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_quiet_qp(int pe, unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_uint64_wait_until_qp(uint64_t *ivar, int cmp,
+                                                           uint64_t cmp_value, int pe,
+                                                           unsigned int qp_id);
+
+/* Per-QP work_group variants */
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_work_group_qp(void *dest, const void *src,
+                                                           size_t nelems, int pe, const Group &grp,
+                                                           unsigned int qp_id);
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_nbi_work_group_qp(void *dest, const void *src,
+                                                               size_t nelems, int pe,
+                                                               const Group &grp,
+                                                               unsigned int qp_id);
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_signal_work_group_qp(void *dest, const void *src,
+                                                                  size_t nelems, uint64_t *sig_addr,
+                                                                  uint64_t signal, int sig_op,
+                                                                  int pe, const Group &grp,
+                                                                  unsigned int qp_id);
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_quiet_work_group_qp(int pe, const Group &grp,
+                                                          unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_quiet_subgroup_qp(int pe, const sycl::sub_group &grp,
+                                                        unsigned int qp_id);
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_uint64_wait_until_work_group_qp(uint64_t *ivar, int cmp,
+                                                                      uint64_t cmp_value, int pe,
+                                                                      const Group &grp,
+                                                                      unsigned int qp_id);
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES uint64_t ishmemx_signal_wait_until_work_group_qp(
+    uint64_t *sig_addr, int cmp, uint64_t cmp_value, int pe, const Group &grp, unsigned int qp_id);
+
+/* QP-pinned NBI atomic set — fire-and-forget inline RDMA Write on a specific QP.
+ * RC in-order delivery guarantees this arrives after prior NBI puts on the same QP. */
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_uint64_atomic_set_nbi_qp(uint64_t *dest, uint64_t val, int pe,
+                                                               unsigned int qp_id);
+template <typename Group>
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_uint64_atomic_set_nbi_work_group_qp(uint64_t *dest,
+                                                                          uint64_t val, int pe,
+                                                                          const Group &grp,
+                                                                          unsigned int qp_id);
+
+/* NBI atomic add — completion is guaranteed by a later quiet/fence on the same QP. */
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_long_atomic_add_nbi_qp(long *dest, long val, int pe,
+                                                             unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_longlong_atomic_add_nbi_qp(long long *dest, long long val,
+                                                                 int pe, unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_int64_atomic_add_nbi_qp(int64_t *dest, int64_t val, int pe,
+                                                              unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_uint64_atomic_add_nbi_qp(uint64_t *dest, uint64_t val, int pe,
+                                                               unsigned int qp_id);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_long_atomic_add_nbi(long *dest, long val, int pe);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_longlong_atomic_add_nbi(long long *dest, long long val,
+                                                              int pe);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_int64_atomic_add_nbi(int64_t *dest, int64_t val, int pe);
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_uint64_atomic_add_nbi(uint64_t *dest, uint64_t val, int pe);
+
+/* Sub-group cooperative NBI put on a specific QP.
+ * All lanes must call, with the same arguments: active=false skips the call and must have the
+ * same value in every lane (lanes that skip do not take part in the sub-group barriers).
+ * On Broadcom (bnxt) NICs qp_id is not used: the put goes on a QP chosen round-robin. */
+ISHMEM_DEVICE_ATTRIBUTES void ishmemx_putmem_nbi_subgroup(void *dest, const void *src,
+                                                          size_t nbytes, int pe, unsigned int qp_id,
+                                                          bool active, const sycl::sub_group &grp,
+                                                          bool force_db = false);
 
 #endif /* I_SHMEMX_H */

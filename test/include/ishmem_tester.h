@@ -12,6 +12,9 @@
 #include "common.h"
 #include <unistd.h>
 #include <map>
+#include <cctype>
+#include <string>
+#include <vector>
 #include <ishmem/types.h>
 #include <ishmem/err.h>
 
@@ -19,7 +22,7 @@ constexpr size_t x_size = 16;
 constexpr size_t y_size = 2;
 constexpr size_t z_size = 2;
 constexpr size_t num_wg = 4;
-constexpr size_t max_wg = 16;
+constexpr size_t max_wg = 512;
 
 /* Iterator class derived from this question[1] and answer[2] on stackoverflow.com
  * Copyright (C) 2015 Francesco Chemolli[3]
@@ -200,6 +203,20 @@ class ishmem_tester {
     void print_bw_header();
     void print_bw_result(ishmemi_type_t t, ishmemi_op_t op, testmode_t mode, size_t nelems,
                          size_t groups, size_t threads, int pe, double lat_us, double bw_mb);
+    /* Where each PE's GPU is, gathered once at start, so that results name a
+     * PE pair by where the two PEs run, not by PE number: the launch script
+     * decides placement (ishmrun spreads local ranks over CPU sockets) */
+    struct pe_device_info {
+        unsigned char uuid[16];
+        char pci[32]; /* PCI address; the tiles of one card share it */
+        int socket;   /* CPU socket (physical package) of the PCI device, -1 if unknown */
+        int has_uuid;
+        int has_pci;
+    };
+    std::vector<pe_device_info> pe_devices;
+    void gather_pe_devices();
+    /* "self", "tile", "card", "xsocket", "xnode" or "unknown" */
+    const char *pe_relation(int pe);
     /* check results.  The default version uses the pattern created by create_check_pattern */
     virtual size_t check(ishmemi_type_t t, ishmemi_op_t op, testmode_t mode, size_t nelems);
     /* return byte size of the source pattern */
@@ -294,6 +311,7 @@ class ishmem_tester {
         assert(devcmd != nullptr);
         psync = (long int *) ishmemi_test_runtime->calloc((size_t) n_pes, sizeof(long int));
         assert(psync != nullptr);
+        gather_pe_devices();
         setbuf(stdout, NULL); /* turn off buffering */
         setbuf(stderr, NULL);
         ishmem_sync_all();
@@ -978,9 +996,9 @@ void ishmem_tester::parse_tester_args(int argc, char *argv[])
             case 'g':
                 if (val > 0 && val <= max_wg) max_groups = val;
                 else {
-                    std::cerr << "Error: The argument for the max work group size must be "
-                                 "a positive integer that is no greater than 256"
-                              << std::endl;
+                    std::cerr << "Error: The argument for max groups (-g) must be "
+                                 "a positive integer that is no greater than "
+                              << max_wg << std::endl;
                 }
                 break;
             case 'w':
@@ -1058,6 +1076,7 @@ void ishmem_tester::alloc_memory(size_t bufsize)
 
     test_return = sycl::malloc_host<int>(1, q);
     assert(test_return != nullptr);
+    *test_return = 0;
 }
 
 #define check_free(fn, x)                                                                          \
@@ -1194,6 +1213,10 @@ size_t ishmem_tester::do_test(ishmemi_type_t t, ishmemi_op_t op, testmode_t mode
     test_source = (void *) (((uintptr_t) test_source) + source_offset);
     test_dest = (void *) (((uintptr_t) test_dest) + dest_offset);
     int *local_test_return = test_return; /* local variable needed for sycl lambda capture */
+    /* Not every test writes res (e.g. put has no return value), so clear it before each
+     * dispatch. Otherwise the check below reports a stale value from a previous iteration,
+     * or uninitialized memory on the first one. */
+    *local_test_return = 0;
     if (source_is_device(mode)) {
         q.memcpy(test_source, aligned_source, source_size).wait_and_throw();
     } else {
@@ -1212,6 +1235,49 @@ size_t ishmem_tester::do_test(ishmemi_type_t t, ishmemi_op_t op, testmode_t mode
     ishmem_test_fn_t fnp_grp3 = test_map_fns_grp3[std::make_pair(t, op)];
     ishmem_test_fn_t fnp_subgroup = test_map_fns_subgroup[std::make_pair(t, op)];
     ishmem_test_fn_t fnp_multi_wg = test_map_fns_multi_wg[std::make_pair(t, op)];
+    /* A test that does not implement a mode leaves a null entry in the map (e.g. inscan/exscan
+     * have no work-group variant, so nothing is registered for device_grp*). Dispatching nothing
+     * and then checking the destination anyway reports the prefill pattern as errors, so skip
+     * such combinations instead. */
+    ishmem_test_fn_t fnp_mode = nullptr;
+    switch (mode) {
+        case host_host_host:
+        case host_host_device:
+        case host_device_host:
+        case host_device_device:
+            fnp_mode = fnp_host;
+            break;
+        case on_queue:
+            fnp_mode = fnp_on_queue;
+            break;
+        case device:
+            fnp_mode = fnp_single;
+            break;
+        case device_subgroup:
+            fnp_mode = fnp_subgroup;
+            break;
+        case device_grp1:
+            fnp_mode = fnp_grp1;
+            break;
+        case device_grp2:
+            fnp_mode = fnp_grp2;
+            break;
+        case device_grp3:
+            fnp_mode = fnp_grp3;
+            break;
+        case device_multi_wg:
+            fnp_mode = fnp_multi_wg;
+            break;
+        default:
+            break;
+    }
+    if (fnp_mode == nullptr) {
+        if (verboseflag) {
+            printf("[%d] Test %s datatype %s op %s not implemented, skipped\n", my_pe,
+                   mode_to_desc(mode), type_to_str(t), op_to_str(op));
+        }
+        return (0);
+    }
     switch (mode) {
         case host_host_host:
         case host_host_device:
@@ -1452,16 +1518,109 @@ void ishmem_tester::print_bw_header()
         printf("csv,testname,ipc,npes,type,op,mode,groups,threads,bytes,pe,latency_us,bw_mb\n");
 }
 
+/* The CPU socket (physical package) a PCI device is attached to, or -1. From
+ * the device's local CPUs rather than its NUMA node: with Sub-NUMA Clustering
+ * one socket has several NUMA nodes. A device without locality lists every
+ * CPU; that spans sockets on a multi-socket node, so it gives -1 too. */
+static int pci_device_socket(const std::string &pci)
+{
+    auto read_int = [](const std::string &path) {
+        int v = -1;
+        FILE *f = fopen(path.c_str(), "r");
+        if (f != nullptr) {
+            if (fscanf(f, "%d", &v) != 1) v = -1;
+            fclose(f);
+        }
+        return v;
+    };
+    std::string list;
+    FILE *f = fopen(("/sys/bus/pci/devices/" + pci + "/local_cpulist").c_str(), "r");
+    if (f == nullptr) return -1;
+    char buf[4096];
+    if (fgets(buf, sizeof(buf), f) != nullptr) list = buf;
+    fclose(f);
+    /* e.g. "0-47,96-143": the first and the last CPU must share a package */
+    size_t first_end = list.find_first_not_of("0123456789");
+    size_t last_start = list.find_last_of(",-");
+    if (list.empty() || first_end == 0) return -1;
+    std::string first = list.substr(0, first_end);
+    std::string last = (last_start == std::string::npos) ? first : list.substr(last_start + 1);
+    while (!last.empty() && !isdigit((unsigned char) last.back()))
+        last.pop_back();
+    if (last.empty()) return -1;
+    const std::string cpu = "/sys/devices/system/cpu/cpu";
+    int a = read_int(cpu + first + "/topology/physical_package_id");
+    int b = read_int(cpu + last + "/topology/physical_package_id");
+    return (a >= 0 && a == b) ? a : -1;
+}
+
+/* Record this PE's GPU (UUID, PCI address, CPU socket of the PCI device) and
+ * learn every other PE's, with one sum-reduction through the test runtime */
+void ishmem_tester::gather_pe_devices()
+{
+    pe_device_info mine;
+    memset(&mine, 0, sizeof(mine));
+    mine.socket = -1;
+
+    sycl::device dev = q.get_device();
+    if (dev.has(sycl::aspect::ext_intel_device_info_uuid)) {
+        auto uuid = dev.get_info<sycl::ext::intel::info::device::uuid>();
+        memcpy(mine.uuid, uuid.data(), sizeof(mine.uuid));
+        mine.has_uuid = 1;
+    }
+    if (dev.has(sycl::aspect::ext_intel_pci_address)) {
+        std::string pci = dev.get_info<sycl::ext::intel::info::device::pci_address>();
+        for (auto &c : pci)
+            c = (char) tolower((unsigned char) c); /* as in /sys/bus/pci/devices */
+        snprintf(mine.pci, sizeof(mine.pci), "%s", pci.c_str());
+        mine.has_pci = 1;
+        mine.socket = pci_device_socket(pci);
+    }
+
+    /* Every PE puts its record in its own slot of a zeroed array, so a sum
+     * gives every PE all records. (Not a broadcast per PE: with the OpenSHMEM
+     * runtime, a broadcast rooted at a PE other than 0 did not reach PE 0.)
+     * Symmetric buffers, as the OpenSHMEM runtime requires. */
+    constexpr size_t words = (sizeof(pe_device_info) + sizeof(uint64_t) - 1) / sizeof(uint64_t);
+    size_t total = words * (size_t) n_pes;
+    auto *src = (uint64_t *) ishmemi_test_runtime->calloc(total, sizeof(uint64_t));
+    auto *dst = (uint64_t *) ishmemi_test_runtime->calloc(total, sizeof(uint64_t));
+    assert((src != nullptr) && (dst != nullptr));
+    memcpy(src + words * (size_t) my_pe, &mine, sizeof(mine));
+    ishmemi_test_runtime->uint64_sum_reduce(dst, src, total);
+    pe_devices.resize((size_t) n_pes);
+    for (int p = 0; p < n_pes; p++) {
+        memcpy(&pe_devices[(size_t) p], dst + words * (size_t) p, sizeof(pe_device_info));
+    }
+    pe_devices[(size_t) my_pe] = mine;
+    ishmemi_test_runtime->free(src);
+    ishmemi_test_runtime->free(dst);
+}
+
+/* How PE pe's GPU relates to this PE's: on another node, the same device, the
+ * other tile of the same card, another card on the same CPU socket, or a card
+ * on another socket; "unknown" when the devices cannot tell */
+const char *ishmem_tester::pe_relation(int pe)
+{
+    if (pe == my_pe) return "self";
+    /* PCI addresses and sockets are per host: compare them only on one node */
+    if (ishmem_team_translate_pe(ISHMEM_TEAM_WORLD, pe, ISHMEMX_TEAM_NODE) < 0) return "xnode";
+    const pe_device_info &a = pe_devices[(size_t) my_pe];
+    const pe_device_info &b = pe_devices[(size_t) pe];
+    if (a.has_uuid && b.has_uuid && (memcmp(a.uuid, b.uuid, sizeof(a.uuid)) == 0)) return "self";
+    if (!a.has_pci || !b.has_pci) return "unknown";
+    if (strcmp(a.pci, b.pci) == 0) return "tile";
+    if ((a.socket < 0) || (b.socket < 0)) return "unknown";
+    return (a.socket == b.socket) ? "card" : "xsocket";
+}
+
 void ishmem_tester::print_bw_result(ishmemi_type_t t, ishmemi_op_t op, testmode_t mode,
                                     size_t nelems, size_t groups, size_t threads, int pe,
                                     double lat_us, double bw_mb)
 {
     assert((pe >= 0) && (pe < n_pes));
 
-    const char *pe_str;
-    if (pe == 0) pe_str = "self";
-    if (pe == 1) pe_str = "tile";
-    if (pe > 1) pe_str = "xe";
+    const char *pe_str = pe_relation(pe);
     if (csvflag && (my_pe == 0)) {
         printf("csv,%s,%d,%d,%s,%s,%s,%lu,%lu,%lu,%s,%f,%f\n", testname, enable_ipc, n_pes,
                type_to_str(t), op_to_str(op), mode_to_str(mode), groups, threads, nelems, pe_str,

@@ -7,12 +7,12 @@
 
 // call with reduce, etc
 #define TEST_BRANCH_SINGLE(testname, typeenum, typename, type, op, opname)                         \
-    ishmem_##                                                                                      \
-        typename##_##opname##_##testname(ISHMEM_TEAM_WORLD, (type *) dest, (type *) src, nelems)
+    ishmem_##typename##_##opname##_##testname(ISHMEM_TEAM_WORLD, (type *) dest, (type *) src,      \
+                                              nelems)
 
 #define TEST_BRANCH_ON_QUEUE(testname, typeenum, typename, type, op, opname)                       \
-    ishmemx_##                                                                                     \
-        typename##_##opname##_##testname##_on_queue((type *) dest, (type *) src, nelems, res, q)
+    ishmemx_##typename##_##opname##_##testname##_on_queue((type *) dest, (type *) src, nelems,     \
+                                                          res, q)
 
 #define TEST_BRANCH_WORK_GROUP(testname, typeenum, typename, type, op, opname)                     \
     ishmemx_##typename##_##opname##_##testname##_work_group(team, (type *) dest, (type *) src,     \
@@ -120,8 +120,11 @@
     void testname##_##opname##_##typename##_##suffix(                                              \
         sycl::queue q, ishmem_team_t *p_wg_teams, int *res, void *dest, void *src, size_t nelems)  \
     {                                                                                              \
-        ishmem_team_t wg_teams[max_wg];                                                            \
-        for (size_t wg = 0; wg < max_wg; wg += 1)                                                  \
+        /* Only num_wg groups are launched below, so copy just those team handles.                 \
+         * The array is captured by value into the kernel and therefore consumes                   \
+         * kernel argument space, which is limited to 2KB on some devices. */                      \
+        ishmem_team_t wg_teams[num_wg];                                                            \
+        for (size_t wg = 0; wg < num_wg; wg += 1)                                                  \
             wg_teams[wg] = p_wg_teams[wg];                                                         \
         ishmem_sync_all();                                                                         \
         q.parallel_for(sycl::nd_range<1>(sycl::range<1>(x_size * num_wg), sycl::range<1>(x_size)), \

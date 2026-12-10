@@ -8,13 +8,24 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <chrono>
+#include <string>
+#include <thread>
+#include <arpa/inet.h>
+#include <netdb.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#include <vector>
 
 #include "runtime.h"
 #include "runtime_openshmem.h"
 #include "wrapper.h"
 #include "collectives.h"
+#include "ishmem/env_utils.h"
 #include "ishmem/err.h"
 #include "proxy_impl.h"
+#include "pmi_server.h"
 
 /* Operations that need multiple function pointers:
  * - p          (uint8, uint16, uint32, uint64, ulonglong)
@@ -63,12 +74,139 @@ fn_fail:
     return;
 }
 
+// UID-aware constructor for launcher-independent initialization
+ishmemi_runtime_openshmem::ishmemi_runtime_openshmem(bool initialize_runtime,
+                                                     ishmemx_uniqueid_t *uid, int nranks, int rank)
+{
+    int ret = 0, tl_provided;
+
+    // Setup OpenSHMEM dlsym links
+    ret = ishmemi_openshmem_wrappers::init_wrappers();
+    ISHMEM_CHECK_GOTO_MSG(ret, fn_fail, "Failed to load SHMEM library\n");
+
+    {
+        // Parse hostname:port from UID
+        std::string uid_str(uid->uniqueid);
+        size_t colon_pos = uid_str.find(':');
+        if (colon_pos == std::string::npos) {
+            ISHMEM_ERROR_MSG("Invalid UID format, expected hostname:port\n");
+            goto fn_fail;
+        }
+        std::string hostname = uid_str.substr(0, colon_pos);
+        int port = std::stoi(uid_str.substr(colon_pos + 1));
+
+        /* Set PMI environment variables for OpenSHMEM client */
+        /* PMI_PORT expects format "hostname:port", not just port number */
+        std::string pmi_rank_var = "PMI_RANK=" + std::to_string(rank);
+        std::string pmi_size_var = "PMI_SIZE=" + std::to_string(nranks);
+        std::string pmi_port_var = "PMI_PORT=" + hostname + ":" + std::to_string(port);
+
+        putenv(strdup(pmi_rank_var.c_str()));
+        putenv(strdup(pmi_size_var.c_str()));
+        putenv(strdup(pmi_port_var.c_str()));
+
+        if (rank == 0) {
+            // Rank 0 starts embedded PMI server
+            ret = ishmemi_pmi_server::start_server(hostname, port, nranks);
+            ISHMEM_CHECK_GOTO_MSG(ret, fn_fail, "Failed to start PMI server\n");
+            this->pmi_server_running = true;
+            // Give server a moment to start listening
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        } else {
+            // Other ranks wait for the PMI server to be ready before
+            // proceeding with shmem_init.
+            //
+            // Normally, the launcher starts the PMI server and then launches
+            // the processes, so shmem_init assumes the PMI server is ready For
+            // launcher-independent initialization. We cannot assume the PMI
+            // server is ready because rank 0 starts the server. Instead, the
+            // other ranks attempt to connect to the PMI server with retries
+            // before proceeding with shmem_init.
+            int max_retries = 50; /* 50 * 100ms = 5 seconds max */
+            bool server_ready = false;
+            struct sockaddr_in server_addr;
+            memset(&server_addr, 0, sizeof(server_addr));
+            server_addr.sin_family = AF_INET;
+            // ports must fit in 16 bits
+            if (port < 0 || port > 65535) {
+                ISHMEM_ERROR_MSG("Invalid port number in UID: %d\n", port);
+                goto fn_fail;
+            }
+            server_addr.sin_port = htons(static_cast<uint16_t>(port));
+
+            if (hostname == "localhost" || hostname == "127.0.0.1") {
+                server_addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+            } else {
+                struct hostent *he = gethostbyname(hostname.c_str());
+                if (he == nullptr || he->h_addr_list == nullptr || he->h_addr_list[0] == nullptr) {
+                    ISHMEM_ERROR_MSG("Rank %d: Failed to resolve PMI server hostname '%s'\n", rank,
+                                     hostname.c_str());
+                    goto fn_fail;
+                }
+                memcpy(&server_addr.sin_addr, he->h_addr_list[0],
+                       static_cast<size_t>(he->h_length));
+            }
+            for (int retry = 0; retry < max_retries; retry++) {
+                int test_socket = socket(AF_INET, SOCK_STREAM, 0);
+                if (test_socket < 0) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                    continue;
+                }
+                if (connect(test_socket, (struct sockaddr *) &server_addr, sizeof(server_addr)) ==
+                    0) {
+                    server_ready = true;
+                    close(test_socket);
+                    break;
+                }
+                close(test_socket);
+                // Wait before retry
+                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            }
+
+            if (!server_ready) {
+                ISHMEM_ERROR_MSG(
+                    "Rank %d: Failed to connect to PMI server at %s:%d after %d retries\n", rank,
+                    hostname.c_str(), port, max_retries);
+                ishmemi_openshmem_wrappers::global_exit(EXIT_FAILURE);
+            }
+        }
+
+        // Initialize the runtime if requested
+        if (initialize_runtime && !this->initialized) {
+            ret = ishmemi_openshmem_wrappers::heap_preinit_thread(SHMEM_THREAD_MULTIPLE,
+                                                                  &tl_provided);
+            ISHMEM_CHECK_GOTO_MSG(
+                ret | (tl_provided != SHMEM_THREAD_MULTIPLE), fn_fail,
+                "SHMEM initialization failed with ret = %d and thread level provided = %d\n", ret,
+                tl_provided);
+            this->initialized = true;
+        }
+
+        // Setup internal runtime info
+        this->oshmpi = false;  // Launcher-independent initialization does not use OSHMPI
+        this->rank = rank;
+        this->size = nranks;
+
+        // Initialize the function pointer table
+        this->funcptr_init();
+    }
+
+fn_fail:
+    return;
+}
+
 ishmemi_runtime_openshmem::~ishmemi_runtime_openshmem(void)
 {
     /* Finalize the runtime if necessary */
     if (this->initialized) {
         ishmemi_openshmem_wrappers::finalize();
         this->initialized = false;
+    }
+
+    /* Stop PMI server if we started it */
+    if (this->pmi_server_running) {
+        ishmemi_pmi_server::stop_server();
+        this->pmi_server_running = false;
     }
 
     /* Cleanup the function pointer table */
@@ -617,9 +755,26 @@ int ishmemi_openshmem_atomic_xor(ishmemi_request_t *msg, ishmemi_ringcompletion_
 }
 
 /* Signaling */
+/* Stage small heap sources for CPU-based inject/bounce paths; the host mapping
+ * cannot be registered directly. Larger sources retain registered device addresses.
+ * Returns true when staged; complete the put before reusing the thread-local copy. */
+static bool stage_put_signal_source(const uint8_t *&src, size_t nbytes)
+{
+    if (nbytes == 0 || nbytes > ishmemi_params.OPENSHMEM_PUT_SIGNAL_STAGING_SIZE ||
+        !ISHMEMI_HOST_IN_HEAP(src))
+        return false;
+
+    static thread_local std::vector<uint8_t> staging;
+    if (staging.size() < nbytes) staging.resize(nbytes);
+    memcpy(staging.data(), ISHMEMI_DEVICE_TO_MMAP_ADDR(const uint8_t, src), nbytes);
+    src = staging.data();
+    return true;
+}
+
 int ishmemi_openshmem_uint8_put_signal(ishmemi_request_t *msg, ishmemi_ringcompletion_t *comp)
 {
     ISHMEMI_RUNTIME_REQUEST_HELPER(uint8_t, PUT_SIGNAL);
+    stage_put_signal_source(src, nelems);
     ishmemi_openshmem_wrappers::uint8_put_signal(dest, src, nelems, sig_addr, signal, sig_op, pe);
     return 0;
 }
@@ -627,8 +782,15 @@ int ishmemi_openshmem_uint8_put_signal(ishmemi_request_t *msg, ishmemi_ringcompl
 int ishmemi_openshmem_uint8_put_signal_nbi(ishmemi_request_t *msg, ishmemi_ringcompletion_t *comp)
 {
     ISHMEMI_RUNTIME_REQUEST_HELPER(uint8_t, PUT_SIGNAL_NBI);
-    ishmemi_openshmem_wrappers::uint8_put_signal_nbi(dest, src, nelems, sig_addr, signal, sig_op,
+
+    /* Blocking completion permits staging reuse and satisfies nbi semantics. */
+    if (stage_put_signal_source(src, nelems)) {
+        ishmemi_openshmem_wrappers::uint8_put_signal(dest, src, nelems, sig_addr, signal, sig_op,
                                                      pe);
+    } else {
+        ishmemi_openshmem_wrappers::uint8_put_signal_nbi(dest, src, nelems, sig_addr, signal,
+                                                         sig_op, pe);
+    }
     return 0;
 }
 
@@ -1695,6 +1857,8 @@ void ishmemi_runtime_openshmem::funcptr_init()
     /* Memory Ordering */
     proxy_funcs[FENCE][NONE] = ishmemi_openshmem_fence;
     proxy_funcs[QUIET][NONE] = ishmemi_openshmem_quiet;
+    /* OpenSHMEM has no per-PE quiet; fall back to global */
+    proxy_funcs[QUIET_PE][NONE] = ishmemi_openshmem_quiet;
 
 fn_exit:
     return;

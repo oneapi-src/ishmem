@@ -43,6 +43,8 @@
 #     ishmem host static library path.
 # ISHMEM_HOST_SHARED_LIBRARY
 #     ishmem host shared library path.
+# ISHMEM_DEVICE_BITCODE_LIBRARY
+#     Generic LLVM device module for compiler/JIT consumers (not a host link input).
 # ISHMEM_DEVICE_LIBRARY
 #     ishmem device library path.
 # ISHMEM_LIBRARY
@@ -212,9 +214,14 @@ get_filename_component(ISHMEM_LIBRARY_DIR "${ISHMEM_ROOT}/lib" ABSOLUTE)
 get_filename_component(ISHMEM_HOST_STATIC_LIBRARY "${ISHMEM_LIBRARY_DIR}/libishmem_host.a" ABSOLUTE)
 get_filename_component(ISHMEM_HOST_SHARED_LIBRARY "${ISHMEM_LIBRARY_DIR}/libishmem_host.so" ABSOLUTE)
 get_filename_component(ISHMEM_DEVICE_LIBRARY "${ISHMEM_LIBRARY_DIR}/libishmem_device.a" ABSOLUTE)
+unset(ISHMEM_DEVICE_BITCODE_LIBRARY)
+if (EXISTS "${ISHMEM_LIBRARY_DIR}/libishmem_device.bc")
+    set(ISHMEM_DEVICE_BITCODE_LIBRARY "${ISHMEM_LIBRARY_DIR}/libishmem_device.bc")
+endif()
 set(ISHMEM_DEVICE_LIBRARY_SECOND_SCAN "${ISHMEM_LIBRARY_DIR}/./libishmem_device.a")
-# The host library does not provide usable device IR to the SYCL device-link step:
-# host-static is compiled host-only, and host-shared is a .so. List libishmem_device.a
+# The host library carries device code only for the kernels it submits itself (none when
+# compiled host-only with oneAPI >= 2026.2, see ISHMEM_HOST_ONLY_COMPILE); the device-side
+# APIs that application kernels call come from libishmem_device.a. List it
 # twice so icpx gets a second archive scan for device-library dependencies introduced
 # by objects extracted in the first scan, without forcing every archive member into
 # every executable.

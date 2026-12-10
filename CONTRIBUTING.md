@@ -34,11 +34,28 @@ Contributed code must be:
 
 ### Coding style
 
-The code style and consistency is maintained using `clang-format`. When submitting a contribution, please ensure it adheres to the existing coding style by using the following command from the top-level directory of the repository:
+Code style and consistency checks are maintained through `pre-commit` hooks (including `clang-format`, `ruff` for Python, `shfmt`, and standard file checks). Before submitting a contribution, run the same checks locally from the top-level directory of the repository:
 
 ```
-clang-format -style=file -i <FILE>
+pip install -r requirements-dev.txt
+pre-commit run --all-files
 ```
+
+Optionally, you can install the hooks so they run automatically on each commit:
+
+```
+pre-commit install
+```
+
+In many cases, pre-commit will fix issues automatically. If a commit is blocked by hook changes, review what was updated, stage it, and retry the commit:
+
+```
+git diff
+git add -A
+git commit
+```
+
+CI runs `pre-commit run --all-files` in the `PR Test` workflow, so running pre-commit locally helps catch issues before pushing.
 
 ### Unit tests
 
@@ -95,3 +112,22 @@ Signed-off-by: Kris Smith <kris.smith@email.com>
 **Note**: Use your real name.
 
 If you set your `user.name` and `user.email` git configurations, your commit can be signed automatically with `git commit -s` or `git commit -S`.
+
+## Branches, tags, and releases
+
+Intel® SHMEM is developed in an internal repository, and this repository is updated at each release. Each release is prepared on a `release/X.Y.Z` branch, merged into `main` through a pull request, and tagged `vX.Y.Z` on `main`. Release notes are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
+### Verifying a release
+
+Starting with release 1.6.1, each GitHub release includes a source archive `ishmem-X.Y.Z.tar.gz`, its SHA-256 checksum, and a [Sigstore](https://www.sigstore.dev/) bundle `ishmem-X.Y.Z.tar.gz.sigstore.json`. The archive is signed by the release workflow of this repository, without a long-lived key. To verify it, install [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) and run the following, replacing `X.Y.Z` with the release you downloaded:
+
+```
+cosign verify-blob --bundle ishmem-X.Y.Z.tar.gz.sigstore.json \
+  --certificate-identity https://github.com/oneapi-src/ishmem/.github/workflows/sign-release.yml@refs/tags/vX.Y.Z \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  ishmem-X.Y.Z.tar.gz
+```
+
+The certificate identity names the release tag, so a signature made for any other release is rejected.
+
+Use the signed archive rather than the "Source code" archives that GitHub generates automatically, which are not signed.

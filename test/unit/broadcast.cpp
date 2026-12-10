@@ -15,8 +15,8 @@
     ishmemx_##typename##_##testname##_on_queue((type *) dest, (type *) src, nelems, 0, res, q);
 
 #define TEST_BRANCH_WORK_GROUP(testname, typeenum, typename, type, op, opname)                     \
-    *res = ishmemx_##                                                                              \
-        typename##_##testname##_work_group(team, (type *) dest, (type *) src, nelems, 0, grp);
+    *res = ishmemx_##typename##_##testname##_work_group(team, (type *) dest, (type *) src, nelems, \
+                                                        0, grp);
 
 GEN_FNS_ALL(broadcast, NOP, nop)
 

@@ -11,4 +11,3 @@ if [ -n "${JOB_QUEUE}" ]; then
 fi
 
 qsub ${Q_FLAG} -V -Wblock=true -- $(which mpirun) -n $num_pes $launch_script $test_exe $test_args
-

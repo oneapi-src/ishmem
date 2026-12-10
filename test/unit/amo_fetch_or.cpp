@@ -82,7 +82,7 @@ constexpr int N = 5;
         e_verify.wait_and_throw();                                                                 \
         if (*errors > 0) {                                                                         \
             rc = EXIT_FAILURE;                                                                     \
-            q.memcpy(host_fetched_val, fetched_val, N *static_cast<size_t>(npes) * sizeof(TYPE))   \
+            q.memcpy(host_fetched_val, fetched_val, N * static_cast<size_t>(npes) * sizeof(TYPE))  \
                 .wait_and_throw();                                                                 \
             q.memcpy(host_remote, remote, N * sizeof(TYPE)).wait_and_throw();                      \
             for (int i = 0; i < N * npes; ++i) {                                                   \
